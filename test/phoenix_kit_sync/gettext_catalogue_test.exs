@@ -33,6 +33,15 @@ defmodule PhoenixKitSync.GettextCatalogueTest do
     assert Enum.sort(Gettext.known_locales(@backend)) == ["en", "et", "ru"]
   end
 
+  test "the backend compiles one module per locale and domain (split_module_by)" do
+    # The catalogue compiles split: one module per locale and domain compiles in
+    # parallel instead of one long serial compile. Lookups through the backend
+    # are unchanged.
+    for locale <- ["en" | @locales] do
+      assert Code.ensure_loaded?(Module.concat([@backend, :"T_#{locale}_default"]))
+    end
+  end
+
   for locale <- @locales do
     test "#{locale}: every string of the catalogue has a translation" do
       untranslated =
