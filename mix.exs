@@ -92,6 +92,8 @@ defmodule PhoenixKitSync.MixProject do
       {:phoenix_live_view, "~> 1.1"},
       {:phoenix, "~> 1.8.1"},
       {:ecto_sql, "~> 3.10"},
+      # Carry the CVE-2026-133555 fix into host dependency resolution.
+      {:db_connection, ">= 2.10.3 and < 3.0.0"},
       # Hex consumers do not inherit mix.lock. Carry the patched Decimal
       # floor into the published requirements (CVE-2026-97853).
       {:decimal, ">= 3.1.2 and < 4.0.0"},

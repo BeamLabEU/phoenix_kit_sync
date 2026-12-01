@@ -16,7 +16,7 @@ a WebSocket protocol for cross-site communication, and Oban-backed batch
 import. Implements `PhoenixKit.Module`; it is a library and borrows the host's
 Repo, Endpoint and Settings.
 
-- **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex; floor 3.5.0, ceiling open through every core 3.x). No sibling `phoenix_kit_*` deps. Other runtime deps: `decimal` `>= 3.1.2 and < 4.0.0` (the advisory floor ships to Hex consumers), `websockex` (WebSocket client towards a remote sender), `websock_adapter` (server-side upgrade), `oban` (import jobs), `jason`, `gettext`.
+- **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex; floor 3.5.0, ceiling open through every core 3.x). No sibling `phoenix_kit_*` deps. Other runtime deps: `db_connection` `>= 2.10.3 and < 3.0.0`, `decimal` `>= 3.1.2 and < 4.0.0` (the advisory floor ships to Hex consumers), `websockex` (WebSocket client towards a remote sender), `websock_adapter` (server-side upgrade), `oban` (import jobs), `jason`, `gettext`.
 - **Consumed by:** nothing yet.
 - **Admin surface:** tab `:admin_sync` "Sync" at `sync` (group `:admin_modules`, priority 640, `match: :prefix`) with subtabs Overview `sync` (`Web.Index`), Connections `sync/connections` (`Web.ConnectionsLive`), History `sync/history` (`Web.History`). Public: REST API under `<url_prefix>/sync/api/*` and a WebSocket forward at `<url_prefix>/sync/websocket`, both from `route_module/0`.
 - **Module key** `"sync"`; settings prefix `sync_`; permission key `"sync"`.
