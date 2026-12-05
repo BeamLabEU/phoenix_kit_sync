@@ -1,9 +1,32 @@
+## 0.5.0 - 2026-12-05
+
+**Upgrade note:** requires `phoenix_kit` 3.10.0 or later; core 2.x and
+3.0–3.9 are no longer supported. Run `mix deps.update phoenix_kit` if your lock
+holds an older core. No migration.
+
+### Changed
+
+- **Requires `phoenix_kit` `>= 3.10.0 and < 4.0.0`** (was `>= 2.65.0 and < 4.0.0`).
+  3.10.0 is the first core with the declarative `data-pk-copy` listener and
+  `PhoenixKitWeb.CSP`, which the module now relies on instead of shipping
+  JavaScript of its own.
+- **Works under a nonce-only Content-Security-Policy** (`script-src 'self' 'nonce-…'`):
+  the connection-code copy button of the code-based flow (`Web.Sender`) no longer
+  carries an inline `onclick`, which such a policy blocks. It copies through
+  core's `data-pk-copy` and swaps its icon with a LiveView `JS` command. A test
+  keeps `lib/` free of inline handlers and un-nonced inline tags, and checks that
+  every `data-pk-*` attribute is one core handles.
+- **Requires `db_connection` `>= 2.10.3 and < 3.0.0`** (CVE-2026-133555) and keeps
+  `decimal` `>= 3.1.2`: Hex consumers do not inherit this repo's `mix.lock`, so the
+  patched floors are carried in the published requirements. A host pinned below
+  2.10.3 must update db_connection.
+- Dependency updates (ecto 3.15.0, websock_adapter 0.7.2 and others); `mix hex.audit` clean.
+
 ## 0.4.0 - 2026-10-27
 
 ### Changed
 
 - **Core pin widened to `>= 2.65.0 and < 4.0.0`:** works with core 3.x (core 3.0 stops creating the module tables; this module's own chain builds its tables). The floor is the first core with the `file_references/0` and `expected_schema/0` callbacks, which now carry `@impl PhoenixKit.Module`.
-
 - Tests no longer need core to create another module's tables (core 3.0 does not): the sample table is core's `phoenix_kit_media_folders` instead of `phoenix_kit_staff_skills`, and the array-column test builds its own table. The transitional "core's ExpectedSchema manifest" test is removed; the module's own manifest test covers it.
 
 ### Added
@@ -16,11 +39,6 @@
   install but the marker; from now on a change to these tables ships here
   instead of in core. A test proves the chain builds the tables without core
   (core's `PhoenixKit.TestSupport.ModuleChainCheck`).
-
-### Changed
-
-- Requires `phoenix_kit` `>= 2.63.0 and < 3.0.0` (was `>= 2.38.0`): V1 re-states
-  the tables as core 2.63.0's V218 left them.
 - `PhoenixKitSync.Migration` (singular) is marked superseded by the chain. It
   still works for host migration files that call it.
 
