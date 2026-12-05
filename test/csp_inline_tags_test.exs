@@ -3,8 +3,8 @@ defmodule PhoenixKitSync.CSPInlineTagsTest do
   The pages of this module work under a host Content-Security-Policy that allows inline code
   by nonce only (`script-src 'self' 'nonce-…'`): an inline `<style>` / `<script>` must carry
   the page's nonce, and there is no inline event handler at all (no nonce can cover an
-  attribute; a `phx-` binding or a `data-pks-*` attribute handled by the listener in
-  `phoenix_kit_sync.js` does that work).
+  attribute; a `phx-` binding or one of core's `data-pk-*` attributes, handled by the
+  listener in core's `phoenix_kit.js`, does that work).
 
   The module renders no inline tag today. This test keeps it that way.
 
@@ -13,8 +13,6 @@ defmodule PhoenixKitSync.CSPInlineTagsTest do
   use ExUnit.Case, async: true
 
   @doc_heredoc ~r/@(?:moduledoc|doc|typedoc|shortdoc)\s+(?:~[sS])?"""\n.*?\n\s*"""/s
-
-  @bundles ["priv/static/assets/phoenix_kit_sync.js"]
 
   @tag_opening ~r/<(script|style)\b[^>]*>/s
 
@@ -56,8 +54,8 @@ defmodule PhoenixKitSync.CSPInlineTagsTest do
           do: "#{path}:#{number}"
 
     assert offenders == [],
-           "inline handlers (no nonce covers them; use a `phx-` binding or a `data-pks-*` " <>
-             "attribute handled in phoenix_kit_sync.js):\n" <> Enum.join(offenders, "\n")
+           "inline handlers (no nonce covers them; use a `phx-` binding or one of core's " <>
+             "`data-pk-*` attributes):\n" <> Enum.join(offenders, "\n")
   end
 
   test "the handler pattern matches what it is meant to" do
@@ -70,98 +68,27 @@ defmodule PhoenixKitSync.CSPInlineTagsTest do
     refute ~s(only = "x") =~ @handler
   end
 
-  test "the bundle builds no markup with an inline event handler" do
-    offenders =
-      for {path, line, number} <- bundle_lines(),
-          line =~ ~r/\son[a-z]+=\\?["']/ or line =~ ~r/javascript:/i,
-          do: "#{path}:#{number}"
+  # Core's declarative handlers (phoenix_kit.js, "DECLARATIVE HANDLERS"), all present in core
+  # 3.10.0, this module's floor. An attribute outside the list is behaviour nothing performs.
+  @core_handlers ~w(data-pk-blur data-pk-copy data-pk-copy-from data-pk-img-error
+                    data-pk-no-submit data-pk-no-enter data-pk-zero-clear)
 
-    assert offenders == [], Enum.join(offenders, "\n")
-  end
-
-  # A `<style>` / `<script>` the bundle creates is checked against the page's policy like any
-  # other: it is stamped with the page's nonce (core's `PhoenixKitInternals.adoptStyle`, when
-  # there) before it is inserted, and never written as a string for `innerHTML`. No `eval`
-  # either: `script-src` without 'unsafe-eval' blocks it.
-  test "the bundle creates no unstamped <style>/<script>, and evaluates no strings" do
-    lines = bundle_lines()
-
-    offenders =
-      for {{path, line, number}, index} <- Enum.with_index(lines),
-          next = lines |> Enum.slice(index + 1, 6) |> Enum.map(&elem(&1, 1)),
-          problem = bundle_problem(line, next),
-          do: "#{path}:#{number} #{problem}"
-
-    assert offenders == [], Enum.join(offenders, "\n")
-  end
-
-  defp bundle_problem(line, next_lines) do
-    cond do
-      line =~ ~r/createElement\(["'](?:style|script)["']\)/ and
-          not Enum.any?(next_lines, &(&1 =~ "adoptStyle")) ->
-        "creates a <style>/<script> that is not stamped in the next lines"
-
-      line =~ ~r/["'`]<(?:style|script)\b/ ->
-        "builds a <style>/<script> tag as a string"
-
-      line =~ ~r/\beval\(|new Function\(/ ->
-        "evaluates a string"
-
-      true ->
-        nil
-    end
-  end
-
-  # The attributes that replaced the inline handlers are only as good as the listener behind
-  # them: each one the markup uses is handled in the bundle, and the other way round.
-  test "every data-pks-* attribute in the markup has its listener in the bundle" do
+  test "every data-pk-* attribute in the markup is one core's listener handles" do
     used =
       for path <- Path.wildcard("lib/**/*.{ex,heex}"),
-          [name] <- Regex.scan(~r/data-pks-[a-z-]+/, path |> File.read!() |> markup_source()),
+          [name] <- Regex.scan(~r/\bdata-pks?-[a-z-]+/, path |> File.read!() |> markup_source()),
           uniq: true,
           do: name
 
-    handled =
-      for {_path, line, _number} <- bundle_lines(),
-          [name] <- Regex.scan(~r/data-pks-[a-z-]+/, line),
-          uniq: true,
-          do: name
-
-    assert Enum.sort(used) == ["data-pks-copy"]
-    assert Enum.sort(handled) == Enum.sort(used)
+    assert "data-pk-copy" in used
+    assert used -- @core_handlers == []
   end
 
-  # Core's `data-pk-*` listeners exist only in cores newer than this module's core floor: a
-  # behaviour hung on one would be dead on the published core.
-  test "the markup hangs no behaviour on core's data-pk-* listeners" do
-    offenders =
-      for path <- Path.wildcard("lib/**/*.{ex,heex}"),
-          {line, number} <- path |> File.read!() |> code_lines(),
-          line =~ ~r/\sdata-pk-(?:blur|copy|copy-from|img-error|no-submit|no-enter|zero-clear)\b/,
-          do: "#{path}:#{number}"
-
-    assert offenders == [], Enum.join(offenders, "\n")
-  end
-
-  test "the bundle is declared by js_sources/0 and ships in the package" do
-    assert [%{app: :phoenix_kit_sync, file: file, global: "PhoenixKitSyncHooks"}] =
-             PhoenixKitSync.js_sources()
-
-    assert Path.join("priv", file) in @bundles
-    assert File.read!(Path.join("priv", file)) =~ "window.PhoenixKitSyncHooks"
-    assert "priv" in Mix.Project.config()[:package][:files]
-  end
-
-  test "the scanned bundle is the only JavaScript the module ships" do
-    assert Enum.sort(Path.wildcard("{lib,priv}/**/*.{js,ts}")) == Enum.sort(@bundles)
-  end
-
-  # The bundles' lines without their comment lines.
-  defp bundle_lines do
-    for path <- @bundles,
-        {line, number} <- path |> File.read!() |> String.split("\n") |> Enum.with_index(1),
-        not (line =~ ~r{^\s*(//|\*|/\*)}),
-        do: {path, line, number}
+  # The module relies on core's bundle; a JavaScript file of its own would reach the browser
+  # only through the host's `:phoenix_kit_js_sources` compiler, and nothing here declares it.
+  test "the module ships no JavaScript of its own" do
+    assert Path.wildcard("{lib,priv}/**/*.{js,ts}") == []
+    assert PhoenixKitSync.js_sources() == []
   end
 
   # Every opening `<script …>` / `<style …>` of the file with the line it starts on.

@@ -6,7 +6,7 @@
 
 alias PhoenixKitSync.Test.Repo, as: TestRepo
 
-# Check if the test database exists before trying to connect
+# Check that the test database is reachable before anything connects
 db_config = Application.get_env(:phoenix_kit_sync, TestRepo, [])
 db_name = db_config[:database] || "phoenix_kit_sync_test"
 

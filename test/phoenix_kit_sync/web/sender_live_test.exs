@@ -14,8 +14,8 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
 
   describe "connection code" do
     # An inline `onclick` is blocked by a nonce Content-Security-Policy: the button names
-    # the copy with `data-pks-copy` and the listener in phoenix_kit_sync.js does it.
-    test "the copy button carries the code in data-pks-copy, with no inline handler",
+    # the copy with core's `data-pk-copy` and core's listener (phoenix_kit.js) does it.
+    test "the copy button carries the code in data-pk-copy, with no inline handler",
          %{conn: conn} do
       conn = put_test_scope(conn, fake_scope())
       {:ok, view, _html} = live(conn, "/en/admin/sync/send")
@@ -23,7 +23,7 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
       html = render_click(view, "generate_code")
 
       assert [_, code] =
-               Regex.run(~r/<button[^>]*id="copy-code-btn"[^>]*data-pks-copy="([^"]+)"/, html)
+               Regex.run(~r/<button[^>]*id="copy-code-btn"[^>]*data-pk-copy="([^"]+)"/, html)
 
       assert html =~ ~r/<code[^>]*>\s*#{Regex.escape(code)}\s*<\/code>/
       refute html =~ "onclick"

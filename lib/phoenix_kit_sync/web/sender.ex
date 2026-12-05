@@ -338,7 +338,12 @@ defmodule PhoenixKitSync.Web.Sender do
             </code>
             <button
               id="copy-code-btn"
-              data-pks-copy={@session.code}
+              type="button"
+              data-pk-copy={@session.code}
+              phx-click={
+                Phoenix.LiveView.JS.add_class("hidden", to: "#copy-code-btn .copy-icon")
+                |> Phoenix.LiveView.JS.remove_class("hidden", to: "#copy-code-btn .check-icon")
+              }
               class="btn btn-ghost btn-sm"
               title="Copy to clipboard"
             >

@@ -16,7 +16,7 @@ a WebSocket protocol for cross-site communication, and Oban-backed batch
 import. Implements `PhoenixKit.Module`; it is a library and borrows the host's
 Repo, Endpoint and Settings.
 
-- **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex; floor 3.5.0, ceiling open through every core 3.x). No sibling `phoenix_kit_*` deps. Other runtime deps: `db_connection` `>= 2.10.3 and < 3.0.0`, `decimal` `>= 3.1.2 and < 4.0.0` (the advisory floor ships to Hex consumers), `websockex` (WebSocket client towards a remote sender), `websock_adapter` (server-side upgrade), `oban` (import jobs), `jason`, `gettext`.
+- **Depends on:** `phoenix_kit` `>= 3.10.0 and < 4.0.0` (Hex; floor 3.10.0 for core's `data-pk-copy` listener and `PhoenixKitWeb.CSP`, ceiling open through every core 3.x). No sibling `phoenix_kit_*` deps. Other runtime deps: `db_connection` `>= 2.10.3 and < 3.0.0`, `decimal` `>= 3.1.2 and < 4.0.0` (the advisory floor ships to Hex consumers), `websockex` (WebSocket client towards a remote sender), `websock_adapter` (server-side upgrade), `oban` (import jobs), `jason`, `gettext`.
 - **Consumed by:** nothing yet.
 - **Admin surface:** tab `:admin_sync` "Sync" at `sync` (group `:admin_modules`, priority 640, `match: :prefix`) with subtabs Overview `sync` (`Web.Index`), Connections `sync/connections` (`Web.ConnectionsLive`), History `sync/history` (`Web.History`). Public: REST API under `<url_prefix>/sync/api/*` and a WebSocket forward at `<url_prefix>/sync/websocket`, both from `route_module/0`.
 - **Module key** `"sync"`; settings prefix `sync_`; permission key `"sync"`.
@@ -75,7 +75,7 @@ Repo-local aliases:
 - Every admin LiveView is `use PhoenixKitWeb, :live_view` followed by `use Gettext, backend: PhoenixKitSync.Gettext`; templates never wrap in `LayoutWrapper`. `ApiController` is `use PhoenixKitWeb, :controller`.
 - Gettext: the module's own backend `PhoenixKitSync.Gettext`, catalogues in `priv/gettext` (`default.pot`, `en`, `et`, `ru`), macro form only (`gettext/1`, `ngettext/3`). After adding or changing a string: `mix gettext.extract --merge`, fill `et` and `ru`, clear every `#, fuzzy`, and diff the `.po` files for msgstrs the merge changed. Keep every argument a literal string so the extractor and grep can see it; do not refactor `Errors.message/1` into a lookup map. Tab and permission labels are plain strings translated by core through `gettext_backend:`/`gettext_domain:`; `PhoenixKitSync.translatable_labels/0` pins them in the catalogue, so a new tab label goes there too. A status shown to a user goes through `status_label/1` (`Web.ConnectionsLive`, `Web.History`), one literal `gettext` clause per value. `test/phoenix_kit_sync/gettext_catalogue_test.exs` fails on an untranslated string.
 - No rendered string names the kit: the catalogue test fails on a msgid containing "PhoenixKit".
-- JS hooks: none; `js_sources/0` ships the one prebuilt bundle (`priv/static/assets/phoenix_kit_sync.js`, the delegated `data-pks-*` listeners — see "Content-Security-Policy"). `css_sources/0` returns `[:phoenix_kit_sync]` so the host's `:phoenix_kit_css_sources` compiler scans this module's templates for Tailwind classes.
+- JS: none of its own (no hooks, no `js_sources/0`, nothing under `priv/static`); client behaviour uses core's `data-pk-*` listeners — see "Content-Security-Policy". `css_sources/0` returns `[:phoenix_kit_sync]` so the host's `:phoenix_kit_css_sources` compiler scans this module's templates for Tailwind classes.
 - `enabled?/0` rescues and catches `:exit`, returning `false` (a sandbox-owner exit in a non-DataCase test surfaces as `:exit`, not an exception).
 - Activity logging: every state-changing operation in `Connections` calls `log_sync_activity/4`, which persists `sync.connection.<verb>` (created, updated, deleted, approved, suspended, revoked, reactivated; `resource_type: "sync_connection"`, `mode: "manual"`, actor via the `actor_uuid:` opt, which every status function takes; a status the peer reported is logged with no actor and `"reason" => "remote_site"`). `Transfers` logs `sync.transfer.<verb>` (created, approved, denied, cancelled, completed, failed; `resource_type: "sync_transfer"`), on a failed write too (`"db_pending" => true`); a pull's transfer carries the admin who started it (`actor_uuid:` in the pull opts → `initiated_by_uuid`). `SchemaInspector.create_table/3` logs `sync.table.created` (`actor_uuid:` opt; `mode: "auto"` without one). `ImportWorker` logs `sync.import.batch_completed` with `mode: "auto"` and a `session_ref` (a tag derived from the session code; never the code). All three call core's `PhoenixKit.Activity.log/3`, which never raises, so a missing activities table never fails the primary operation. **PII rule:** metadata carries `connection_name`, `direction`, `status`, `reason` (transfers: `table_name`, `direction`, `status`, record counts) and never `site_url` or any token field; the audit feed is visible to other admins.
 - Soft-delete: none. Deletes are hard.
@@ -123,7 +123,7 @@ Repo-local aliases:
 - `PhoenixKitSync.Migration.up/1` is built on `Ecto.Migration` macros and raises outside a migrator process; call it from a host migration file or via `Ecto.Migrator.up/4`.
 - `SessionStore` owns one global ETS table: tests start it in `setup_all` and accept `{:error, {:already_started, _}}`; a per-test `start_link` fails.
 - `enabled?/0` and `get_config/0` hit the DB. Without `config :phoenix_kit, repo: ...` every `PhoenixKit.RepoHelper` call dies with "No repository configured"; in unit tests assert on `function_exported?/3` or tag `:integration`.
-- The `:phoenix_kit` requirement is `>= 3.5.0 and < 4.0.0` and `core_pin_conformance_test.exs` asserts it; `mix.lock` is not published to Hex, so the requirement is the only thing that protects a consumer. A local checkout whose lock predates the floor fails to compile in ways that read as an attribute typo, not a version problem (e.g. `nav_tabs` rejecting `variant={:border}`): `mix deps.update phoenix_kit`.
+- The `:phoenix_kit` requirement is `>= 3.10.0 and < 4.0.0` and `core_pin_conformance_test.exs` asserts it (below 3.10.0 core has no `data-pk-copy` listener: the copy button compiles and silently does nothing); `mix.lock` is not published to Hex, so the requirement is the only thing that protects a consumer. A local checkout whose lock predates the floor fails to compile in ways that read as an attribute typo, not a version problem (e.g. `nav_tabs` rejecting `variant={:border}`): `mix deps.update phoenix_kit`.
 - `sync_channel_test.exs` replies are served by a live Postgres introspection query, so `assert_push`'s default 100 ms deadline loses the race on a loaded machine and reports an empty mailbox as a protocol failure. Those assertions carry an explicit `@reply_timeout`; keep it on any new DB-backed reply.
 - A receiver connection is created `pending` by default and under the default incoming mode; a test (or a fixture) that syncs through one needs `"status" => "active"`, or the sync page redirects with "not active" and nothing is requested.
 - The module's own tables and `phoenix_kit_settings` are never synced, so they cannot be the table a test exports or pulls: every such call answers `:table_excluded` / 403. Use `PhoenixKitSync.SyncableTable` or a table the test creates.
@@ -246,7 +246,9 @@ table-backed schemas (`test/schema_prefix_conformance_test.exs` enforces it).
 Test DB `phoenix_kit_sync_test` (suffix `MIX_TEST_PARTITION` if set);
 `PGUSER`, `PGPASSWORD`, `PGHOST` are honoured (defaults `postgres`/`postgres`/
 `localhost`). `test_helper.exs`
-probes `psql -lqt` for the DB, and without it excludes `:integration`. Pure
+runs core's `PhoenixKit.TestSupport.PostgresPreflight.check/1` (one connection
+attempt with the repo's own credentials), and when it fails prints why and
+excludes `:integration`. Pure
 unit tests (schemas, changesets, SessionStore, Errors, Paths, worker job
 building, pure LiveView helpers) run regardless; DB-backed tests are every
 file under `test/integration/` plus the `LiveCase`/`ChannelCase`/`DataCase`
@@ -276,7 +278,7 @@ Support modules (`test/support/`):
 - `StubRemote`: a canned sender behind `Test.Router`'s `/stub-remote` forward, answering `list-tables`, `pull-data` and `table-schema` from `put_tables/1` / `put_data/2` / `put_schema/2` (app env, so `async: false`); `put_response_extra/2` adds fields such as `"filtered"` to a pull-data answer, `put_page_size/2` makes it page by `"id"` with cursors, and `last_pull_body/1` / `pull_bodies/1` / `pull_count/1` show what the receiver sent. It also answers `table-records` from the same data, `register-connection` with what `put_registration/1` set, counts every request per endpoint (`request_count/1`, the way to prove a page made no request), and `put_rate_limited/3` makes an endpoint answer `429` with a given `Retry-After`.
 - `SyncableTable`: a real, empty, plain table (`name/0`, `insert!/1`) for tests that list, export or pull one. Receiver-side pull tests use it as the connection's `site_url` because the real `ApiController` reads the same DB the receiver writes to. It sends values as given; a uuid column goes on the wire as the sender serialises it, `%{"__phoenix_kit_binary__" => base64}`.
 - `TestActor.uuid/0`: a real registered user for actor FKs. `ActivityLogAssertions.assert_activity_logged/2`: exactly one activity row for an action, with `:resource_uuid`, `:actor_uuid`, `:metadata_has` filters.
-- `core_pin_conformance_test.exs` asserts the `:phoenix_kit` floor (3.5.0, see Landmines) and that the upper bound still admits every later 3.x — a requirement pinned to one minor breaks `mix deps.get` for hosts.
+- `core_pin_conformance_test.exs` asserts the `:phoenix_kit` floor (3.10.0, see Landmines) and that the upper bound still admits every later 3.x — a requirement pinned to one minor breaks `mix deps.get` for hosts.
 - Authorization is tested as a product, and a new restriction or entry point joins it: `test/integration/remote_authorization_test.exs` crosses every restriction with every REST action, the socket upgrade and an open socket, and every {status, requested status, direction} for `update-status`. `pull_cursor_sender_test.exs` walks a table of every supported key type page by page; `pull_value_shapes_test.exs` crosses column types with value shapes on all three import paths; `http_array_values_test.exs` crosses array element types with array shapes through the real `pull-data` action and the real pull; `ws_keyset_paging_test.exs` covers `request:records` by position against peers with and without it; `extension_types_round_trip_test.exs` crosses the struct-valued column types with both protocols; `register_connection_test.exs` holds the table of URL spellings and races registrations on connections outside the sandbox (it deletes what it commits); `transfer_limits_test.exs` reads a table through every action that serves rows against both limits, and races reservations the same way; `untrusted_names_and_shapes_test.exs` holds the spellings of never-synced names, the names outside the identifier rule on every `DataExporter` function, and the malformed answers of each endpoint and socket event; `secrets_in_logs_test.exs` joins a real socket and mounts `Routes.generate/1` in a router of its own; `rate_limit_test.exs` crosses the requests-per-minute limit with every REST action, the upgrade and every socket request, and hostile `Retry-After` values with the receiving paths. A new key type or element type joins the matching table.
 
 ```bash
@@ -296,28 +298,22 @@ The module works under a host policy that allows inline code by nonce only
 (`script-src 'self' 'nonce-…'`); core's guide is `guides/content-security-policy.md`.
 It renders no inline `<script>` / `<style>` and no inline event handler.
 
-- No inline event handlers (`onclick=`, `onerror=` …), in markup or in HTML the
-  bundle builds: no nonce covers an attribute. Use a `phx-` binding, or name the
-  behaviour with a `data-pks-*` attribute handled by the one delegated listener in
-  `priv/static/assets/phoenix_kit_sync.js` ("DECLARATIVE HANDLERS"; declared by
-  `js_sources/0`, global `PhoenixKitSyncHooks`). `data-pks-copy="text"` copies the
-  text and swaps the button's `.copy-icon` / `.check-icon` for two seconds (the
-  connection code of `Web.Sender`). Not core's `data-pk-*`: cores below the one
-  that introduced them do not listen, and the module's core floor is older.
-- The bundle reaches the browser only through the host's `:phoenix_kit_js_sources`
-  compiler and its `phoenix_kit_modules.js` tag; a host without them has a copy
-  button that does nothing.
-- A new inline `<style>` / `<script>` carries the page's nonce. Core's
-  `PhoenixKitWeb.CSP.nonce/1` is newer than this module's core floor, so read it
-  through a feature-detecting helper (`Code.ensure_loaded?/1` +
-  `function_exported?/3` + `apply/3`, answering `nil` on an older core; reference:
-  `PhoenixKitComments.Web.CSP`). Never raise the core floor for it.
-- A `<style>` / `<script>` the bundle creates is stamped before insertion:
-  `window.PhoenixKitInternals && window.PhoenixKitInternals.adoptStyle && window.PhoenixKitInternals.adoptStyle(el)`.
-- `test/csp_inline_tags_test.exs` enforces all of it; `test/js/copy_code.test.cjs`
-  runs the listener under node (the Elixir suite starts it from
-  `test/phoenix_kit_sync/web/copy_code_js_test.exs`). Inline `style="…"` attributes
-  are not covered yet.
+- No inline event handlers (`onclick=`, `onerror=` …): no nonce covers an
+  attribute. Use a `phx-` binding (a `Phoenix.LiveView.JS` command is not inline
+  script), or one of core's declarative attributes, handled by the delegated
+  listener in core's `phoenix_kit.js` ("DECLARATIVE HANDLERS"; all in core 3.10.0):
+  `data-pk-copy="text"`, `data-pk-copy-from`, `data-pk-blur`, `data-pk-img-error`,
+  `data-pk-no-submit`, `data-pk-no-enter`, `data-pk-zero-clear`. The connection
+  code of `Web.Sender` copies with `data-pk-copy`; its icon swap is a `phx-click`
+  `JS` command.
+- The module ships no JavaScript of its own. Behaviour core does not offer goes in
+  a `phx-` binding first; a bundle of the module's own would need `js_sources/0`
+  and the host's `:phoenix_kit_js_sources` compiler.
+- A new inline `<style>` / `<script>` carries the page's nonce from core's
+  `PhoenixKitWeb.CSP.nonce/1` (in the floor; call it directly).
+- `test/csp_inline_tags_test.exs` enforces all of it, including that every
+  `data-pk-*` attribute in the markup is one core handles. Inline `style="…"`
+  attributes are not covered yet.
 
 ## Versioning & releases
 

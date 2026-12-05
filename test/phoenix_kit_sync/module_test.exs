@@ -73,9 +73,8 @@ defmodule PhoenixKitSync.ModuleTest do
 
   describe "admin_tabs/0" do
     test "returns a list of Tab structs" do
-      tabs = PhoenixKitSync.admin_tabs()
-      assert is_list(tabs)
-      assert tabs != []
+      assert [_ | _] = tabs = PhoenixKitSync.admin_tabs()
+      assert Enum.all?(tabs, &is_struct(&1, PhoenixKit.Dashboard.Tab))
     end
 
     test "main tab has required fields" do

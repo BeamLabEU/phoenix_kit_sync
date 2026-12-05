@@ -8,7 +8,7 @@ defmodule PhoenixKitSync.Migrations do
   ## What V1 is
 
   An ADOPTION step for the two tables core's chain creates for this module:
-  `phoenix_kit_sync_connections` and `phoenix_kit_sync_transfers`. Their shape is core's V135 baseline plus V218, which sets the default of `phoenix_kit_sync_connections.rate_limit_requests_per_minute` to 600. The statements below re-state what a fresh core install builds today, with core's exact object names. V218 is why the package requires core 2.63.0 or later.
+  `phoenix_kit_sync_connections` and `phoenix_kit_sync_transfers`. Their shape is core's V135 baseline plus V218, which sets the default of `phoenix_kit_sync_connections.rate_limit_requests_per_minute` to 600. The statements below re-state what a fresh core install builds today, with core's exact object names. V218 first shipped in core 2.63.0; the package now requires core 3.5.0 or later.
 
   `PhoenixKitSync.Migration` (singular) predates this chain: a fallback a host may still call from its own migration file. It is not the chain, and `mix phoenix_kit.update` never runs it.
 
