@@ -562,7 +562,8 @@ defmodule PhoenixKitSync.Web.ConnectionsLiveTest do
       refute patch =~ "action="
     end
 
-    test "show, edit and sync keep the connection in the trail", %{conn: conn} do
+    test "show and sync keep the connection in the trail; edit names it in the header",
+         %{conn: conn} do
       connection =
         create_connection(%{
           "name" => "Trail Peer",
@@ -586,11 +587,10 @@ defmodule PhoenixKitSync.Web.ConnectionsLiveTest do
         live(conn, "/en/admin/sync/connections?action=edit&id=#{connection.uuid}")
 
       assert %{
-               page_title: "Edit",
-               page_crumbs: [
-                 %{label: "Connections"},
-                 %{label: "Trail Peer", patch: show_patch}
-               ]
+               page_title: "Edit Trail Peer",
+               page_heading: "Trail Peer",
+               page_heading_path: show_patch,
+               page_crumbs: [%{label: "Connections"}]
              } = header(edit)
 
       assert show_patch =~ "action=show"
@@ -617,9 +617,11 @@ defmodule PhoenixKitSync.Web.ConnectionsLiveTest do
       {:ok, view, _html} =
         live(conn, "/en/admin/sync/connections?action=edit&id=#{connection.uuid}")
 
+      assert %{page_heading: "Cancel Trail"} = header(view)
+
       view |> element("button[phx-click='cancel']") |> render_click()
 
-      assert %{page_title: "Connections", page_crumbs: []} = header(view)
+      assert %{page_title: "Connections", page_crumbs: [], page_heading: nil} = header(view)
     end
 
     test "a missing connection falls back to the list trail", %{conn: conn} do
@@ -637,6 +639,13 @@ defmodule PhoenixKitSync.Web.ConnectionsLiveTest do
   defp header(view) do
     %{socket: %{assigns: assigns}} = :sys.get_state(view.pid)
 
-    Map.take(assigns, [:page_section, :page_section_path, :page_title, :page_crumbs])
+    Map.take(assigns, [
+      :page_section,
+      :page_section_path,
+      :page_title,
+      :page_crumbs,
+      :page_heading,
+      :page_heading_path
+    ])
   end
 end
