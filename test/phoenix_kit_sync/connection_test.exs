@@ -502,6 +502,26 @@ defmodule PhoenixKitSync.ConnectionTest do
   # ===========================================
 
   describe "settings_changeset/2" do
+    # The edit form saves through this changeset, and the column is NOT NULL
+    # varchar(255): without these errors the update raises in the database.
+    test "a name cleared or filled with spaces is an error, not a NULL" do
+      conn = %Connection{name: "Peer"}
+
+      for blank <- ["", "   ", nil] do
+        changeset = Connection.settings_changeset(conn, %{"name" => blank})
+        assert "can't be blank" in errors_on(changeset).name
+      end
+    end
+
+    test "a name longer than the column is an error" do
+      conn = %Connection{name: "Peer"}
+
+      changeset = Connection.settings_changeset(conn, %{"name" => String.duplicate("n", 256)})
+      assert errors_on(changeset).name != []
+
+      assert Connection.settings_changeset(conn, %{"name" => String.duplicate("n", 255)}).valid?
+    end
+
     test "accepts valid settings updates" do
       conn = %Connection{name: "Old Name", approval_mode: "auto_approve"}
 
@@ -519,25 +539,25 @@ defmodule PhoenixKitSync.ConnectionTest do
     end
 
     test "validates approval_mode inclusion" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
       changeset = Connection.settings_changeset(conn, %{approval_mode: "yolo"})
       assert "is invalid" in errors_on(changeset).approval_mode
     end
 
     test "validates conflict_strategy inclusion" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
       changeset = Connection.settings_changeset(conn, %{default_conflict_strategy: "nuke"})
       assert "is invalid" in errors_on(changeset).default_conflict_strategy
     end
 
     test "validates max_records_per_request must be greater than 0" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
       changeset = Connection.settings_changeset(conn, %{max_records_per_request: 0})
       assert errors_on(changeset).max_records_per_request != []
     end
 
     test "a rate limit of 0 (no limit) is accepted, a negative one is not" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
       assert Connection.settings_changeset(conn, %{rate_limit_requests_per_minute: 0}).valid?
 
       changeset = Connection.settings_changeset(conn, %{rate_limit_requests_per_minute: -1})
@@ -545,7 +565,7 @@ defmodule PhoenixKitSync.ConnectionTest do
     end
 
     test "validates allowed_hours_start between 0 and 23" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
 
       changeset_low = Connection.settings_changeset(conn, %{allowed_hours_start: -1})
       assert errors_on(changeset_low).allowed_hours_start != []
@@ -558,7 +578,7 @@ defmodule PhoenixKitSync.ConnectionTest do
     end
 
     test "validates allowed_hours_end between 0 and 23" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
 
       changeset_low = Connection.settings_changeset(conn, %{allowed_hours_end: -1})
       assert errors_on(changeset_low).allowed_hours_end != []
@@ -571,7 +591,7 @@ defmodule PhoenixKitSync.ConnectionTest do
     end
 
     test "hashes download_password when provided" do
-      conn = %Connection{}
+      conn = %Connection{name: "Peer"}
       changeset = Connection.settings_changeset(conn, %{download_password: "newsecret"})
       assert Ecto.Changeset.get_change(changeset, :download_password_hash) != nil
     end

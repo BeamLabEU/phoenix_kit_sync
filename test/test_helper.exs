@@ -31,7 +31,8 @@ db_check =
 repo_available =
   if db_check == :not_found do
     IO.puts("""
-    \n⚠  Cannot reach test database "#{db_name}" — integration tests will be excluded.       The reason is printed above.
+    \n⚠  Cannot reach test database "#{db_name}" — integration tests will be excluded.
+       The reason is printed above.
     """)
 
     false
@@ -70,7 +71,7 @@ repo_available =
     rescue
       e ->
         IO.puts("""
-        \n⚠  Could not connect to test database — integration tests will be excluded.           The reason is printed above.
+        \n⚠  Could not prepare the test database — integration tests will be excluded.
            Error: #{Exception.message(e)}
         """)
 
@@ -78,7 +79,7 @@ repo_available =
     catch
       :exit, reason ->
         IO.puts("""
-        \n⚠  Could not connect to test database — integration tests will be excluded.           The reason is printed above.
+        \n⚠  Could not prepare the test database — integration tests will be excluded.
            Error: #{inspect(reason)}
         """)
 

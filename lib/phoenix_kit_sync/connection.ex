@@ -521,6 +521,11 @@ defmodule PhoenixKitSync.Connection do
       :total_bytes_transferred,
       :metadata
     ])
+    # The column is NOT NULL varchar(255), and neither violation becomes a
+    # changeset error by itself: a name cleared (or filled with spaces, which
+    # cast reads as empty) in the edit form would raise out of the update.
+    |> validate_required([:name])
+    |> validate_length(:name, max: 255)
     |> validate_inclusion(:status, @valid_statuses)
     |> validate_inclusion(:approval_mode, @valid_approval_modes)
     |> validate_inclusion(:default_conflict_strategy, @valid_conflict_strategies)

@@ -212,6 +212,27 @@ defmodule PhoenixKitSync.Web.ConnectionsLiveTest do
     end
   end
 
+  # The name column is NOT NULL: a name of spaces reads as empty in cast, and
+  # without an error from the settings changeset the update raised in the
+  # database and took the page down with the form.
+  describe "edit form: name" do
+    test "a name of spaces is refused and the stored one is kept", %{conn: conn} do
+      connection = create_connection(%{"name" => "Kept Name"})
+
+      {:ok, view, _html} =
+        live(admin_conn(conn), "/en/admin/sync/connections?action=edit&id=#{connection.uuid}")
+
+      html =
+        view
+        |> form("form", connection: %{"name" => "   "})
+        |> render_submit()
+
+      assert html =~ "Edit Connection"
+      assert html =~ "be blank"
+      assert Connections.get_connection!(connection.uuid).name == "Kept Name"
+    end
+  end
+
   describe "delete connection" do
     test "deletes the connection and pins actor_uuid in the activity log", %{conn: conn} do
       connection = create_connection(%{"name" => "To Be Deleted"})
