@@ -3227,23 +3227,49 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
   def format_bytes(_bytes), do: "—"
 
   # Header bar: `Sync / Connections`, and under that `New connection`,
-  # the record's name, `Edit`, or `Sync data`. Crumbs use `patch` because
+  # the record's name (on show and edit), or `Sync data`. Crumbs use `patch` because
   # every level is this LiveView. A deep-linked show/edit/sync stays on the
   # list trail until the socket connects — the record name needs a query,
   # and that query is gated on `connected?/1`.
-  defp assign_trail(socket, :list) do
+  defp assign_trail(socket, view) when view != :edit do
+    socket
+    |> assign(:page_heading, nil)
+    |> assign(:page_heading_path, nil)
+    |> assign_view_trail(view)
+  end
+
+  # The edit view names the connection: the header shows its name, linked to
+  # its show view, and the browser tab reads "Edit <name>"; the trail stops at
+  # the list. A save patches back to the list, so the name cannot go stale.
+  defp assign_trail(socket, :edit) do
+    connection = socket.assigns.selected_connection
+
+    name =
+      case connection.name && String.trim(connection.name) do
+        blank when blank in [nil, ""] -> gettext("Untitled")
+        _ -> connection.name
+      end
+
+    socket
+    |> assign(:page_title, gettext("Edit %{name}", name: name))
+    |> assign(:page_heading, name)
+    |> assign(:page_heading_path, connection_patch(socket, "show", connection.uuid))
+    |> assign(:page_crumbs, [connections_crumb(socket)])
+  end
+
+  defp assign_view_trail(socket, :list) do
     socket
     |> assign(:page_title, gettext("Connections"))
     |> assign(:page_crumbs, [])
   end
 
-  defp assign_trail(socket, :new) do
+  defp assign_view_trail(socket, :new) do
     socket
     |> assign(:page_title, gettext("New connection"))
     |> assign(:page_crumbs, [connections_crumb(socket)])
   end
 
-  defp assign_trail(socket, :show) do
+  defp assign_view_trail(socket, :show) do
     connection = socket.assigns.selected_connection
 
     socket
@@ -3251,18 +3277,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
     |> assign(:page_crumbs, [connections_crumb(socket)])
   end
 
-  defp assign_trail(socket, :edit) do
-    connection = socket.assigns.selected_connection
-
-    socket
-    |> assign(:page_title, gettext("Edit"))
-    |> assign(:page_crumbs, [
-      connections_crumb(socket),
-      %{label: connection.name, patch: connection_patch(socket, "show", connection.uuid)}
-    ])
-  end
-
-  defp assign_trail(socket, :sync) do
+  defp assign_view_trail(socket, :sync) do
     connection = socket.assigns.selected_connection
 
     socket
