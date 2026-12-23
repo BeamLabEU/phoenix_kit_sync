@@ -69,7 +69,7 @@ defmodule PhoenixKitSync.CSPInlineTagsTest do
   end
 
   # Core's declarative handlers (phoenix_kit.js, "DECLARATIVE HANDLERS"), all present in core
-  # 3.10.0, this module's floor. An attribute outside the list is behaviour nothing performs.
+  # 3.10.0, below this module's floor. An attribute outside the list is behaviour nothing performs.
   @core_handlers ~w(data-pk-blur data-pk-copy data-pk-copy-from data-pk-img-error
                     data-pk-no-submit data-pk-no-enter data-pk-zero-clear)
 
