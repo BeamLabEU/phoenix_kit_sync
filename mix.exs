@@ -101,7 +101,7 @@ defmodule PhoenixKitSync.MixProject do
       {:websockex, "~> 0.5.1"},
       {:websock_adapter, "~> 0.5"},
       {:oban, "~> 2.20"},
-      {:jason, "~> 1.4"},
+      {:jason, "~> 1.4", optional: true},
       {:gettext, "~> 1.0"},
       {:ex_doc, "~> 0.39", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

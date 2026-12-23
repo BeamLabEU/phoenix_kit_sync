@@ -55,7 +55,7 @@ defmodule PhoenixKitSync.Integration.RateLimitTest do
 
   defp socket_request(state, connection, event) do
     frame =
-      Jason.encode!([
+      JSON.encode!([
         nil,
         "1",
         "transfer:conn:#{connection.uuid}",
@@ -64,7 +64,7 @@ defmodule PhoenixKitSync.Integration.RateLimitTest do
       ])
 
     case SyncWebsock.handle_in({frame, [opcode: :text]}, state) do
-      {:push, {:text, reply}, state} -> {Enum.at(Jason.decode!(reply), 4), state}
+      {:push, {:text, reply}, state} -> {Enum.at(JSON.decode!(reply), 4), state}
       {:ok, state} -> {nil, state}
     end
   end
@@ -178,7 +178,7 @@ defmodule PhoenixKitSync.Integration.RateLimitTest do
 
         state =
           Enum.reduce(1..5, state, fn _, state ->
-            frame = Jason.encode!([nil, "h", "phoenix", "heartbeat", %{}])
+            frame = JSON.encode!([nil, "h", "phoenix", "heartbeat", %{}])
             {:push, _reply, state} = SyncWebsock.handle_in({frame, [opcode: :text]}, state)
             state
           end)
@@ -351,7 +351,7 @@ defmodule PhoenixKitSync.Integration.RateLimitTest do
     end
 
     defp rate_limited_frame(retry_after) do
-      Jason.encode!([
+      JSON.encode!([
         nil,
         nil,
         "transfer:ABCD2345",

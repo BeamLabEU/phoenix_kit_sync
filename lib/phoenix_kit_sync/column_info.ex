@@ -17,8 +17,9 @@ defmodule PhoenixKitSync.ColumnInfo do
   """
 
   # Sibling of TableSchema — encoded into the schema-response payload
-  # over the WebSocket protocol. Same Jason.Encoder requirement.
-  @derive Jason.Encoder
+  # over the WebSocket protocol. Same encoder requirement.
+  @derive JSON.Encoder
+  if Code.ensure_loaded?(Jason.Encoder), do: @derive(Jason.Encoder)
   @enforce_keys [:name, :type]
   defstruct [
     :name,

@@ -205,7 +205,7 @@ defmodule PhoenixKitSync.Integration.HostilePeerTest do
       ]
 
       for [topic, event, payload] <- frames do
-        frame = Jason.encode!([nil, nil, topic, event, payload])
+        frame = JSON.encode!([nil, nil, topic, event, payload])
         assert {:ok, %WebSocketClient{}} = WebSocketClient.handle_frame({:text, frame}, state)
       end
 
@@ -216,7 +216,7 @@ defmodule PhoenixKitSync.Integration.HostilePeerTest do
 
     test "a page with records that are not maps fails the request", %{state: state} do
       payload = %{"records" => [%{"id" => 1}, 5, "x", nil, %{"id" => 2}], "ref" => "1"}
-      frame = Jason.encode!([nil, nil, "transfer:ABCD2345", "response:records", payload])
+      frame = JSON.encode!([nil, nil, "transfer:ABCD2345", "response:records", payload])
 
       assert {:ok, _state} = WebSocketClient.handle_frame({:text, frame}, state)
       assert_received {:sync_client, {:request_error, {:records, @table}, :invalid_response}}

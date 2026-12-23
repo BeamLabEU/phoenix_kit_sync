@@ -98,11 +98,11 @@ defmodule PhoenixKitSync.Integration.HttpTableSchemaTest do
       |> Finch.build(
         "http://localhost:#{port}/sync/api/table-schema",
         [{"content-type", "application/json"}],
-        Jason.encode!(%{"auth_token_hash" => hash, "table_name" => "hts_source"})
+        JSON.encode!(%{"auth_token_hash" => hash, "table_name" => "hts_source"})
       )
       |> Finch.request(PhoenixKit.Finch)
 
-    %{"success" => true, "schema" => schema} = Jason.decode!(body)
+    %{"success" => true, "schema" => schema} = JSON.decode!(body)
     by_name = Map.new(schema["columns"], &{&1["column_name"], &1})
 
     assert %{

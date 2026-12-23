@@ -201,7 +201,7 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
       :ok = SessionStore.create(session)
       on_exit(fn -> SessionStore.delete("SECRET77") end)
       {:ok, state} = SyncWebsock.init(auth_type: :session, code: "SECRET77", session: session)
-      frame = Jason.encode!([nil, "1", "transfer:SECRET77", "request:unknown", %{"a" => 1}])
+      frame = JSON.encode!([nil, "1", "transfer:SECRET77", "request:unknown", %{"a" => 1}])
 
       log =
         capture_all(fn ->
@@ -225,7 +225,7 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
         heartbeat_ref: nil
       }
 
-      frame = Jason.encode!([nil, nil, "transfer:SECRET77", "some:event", %{"a" => 1}])
+      frame = JSON.encode!([nil, nil, "transfer:SECRET77", "some:event", %{"a" => 1}])
 
       log =
         capture_all(fn ->
@@ -307,7 +307,7 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
     end
 
     defp perform(changeset) do
-      args = changeset |> Ecto.Changeset.get_change(:args) |> Jason.encode!() |> Jason.decode!()
+      args = changeset |> Ecto.Changeset.get_change(:args) |> JSON.encode!() |> JSON.decode!()
 
       {args,
        capture_all(fn ->
@@ -322,7 +322,7 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
       {args, log} = perform(job)
       assert_received :ok
 
-      refute Jason.encode!(args) =~ session.code
+      refute JSON.encode!(args) =~ session.code
       refute log =~ session.code
       assert log =~ "Completed import for #{@table}"
 
@@ -332,7 +332,7 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
         )
 
       refute Map.has_key?(activity.metadata, "session_code")
-      refute Jason.encode!(activity.metadata) =~ session.code
+      refute JSON.encode!(activity.metadata) =~ session.code
       assert activity.metadata["session_ref"] == args["session_ref"]
     end
 
@@ -369,7 +369,7 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
           metadata_has: %{"table_name" => @table}
         )
 
-      refute Jason.encode!(activity.metadata) =~ "OLDCODE7"
+      refute JSON.encode!(activity.metadata) =~ "OLDCODE7"
     end
   end
 end

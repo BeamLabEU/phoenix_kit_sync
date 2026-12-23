@@ -15,12 +15,15 @@ defmodule PhoenixKitSync.TableSchema do
 
   alias PhoenixKitSync.ColumnInfo
 
-  # Jason.Encoder is required because the WebSocket sync protocol pushes
+  # An encoder is required because the WebSocket sync protocol pushes
   # the schema struct directly through Phoenix.Channel.push/3 (which
   # JSON-encodes the payload). Without this derive, any
   # `request:schema` event crashes the channel with
-  # `Protocol.UndefinedError`.
-  @derive Jason.Encoder
+  # `Protocol.UndefinedError`. Which protocol is asked is the host's
+  # `config :phoenix, :json_library`: Jason by default, so its encoder is
+  # derived too wherever Jason (an optional dependency) is present.
+  @derive JSON.Encoder
+  if Code.ensure_loaded?(Jason.Encoder), do: @derive(Jason.Encoder)
   @enforce_keys [:table, :schema]
   defstruct [:table, :schema, columns: [], primary_key: []]
 

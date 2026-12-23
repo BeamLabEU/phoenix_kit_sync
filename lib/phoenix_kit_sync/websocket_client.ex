@@ -41,6 +41,7 @@ defmodule PhoenixKitSync.WebSocketClient do
   use WebSockex
   require Logger
 
+  alias PhoenixKitSync.Json
   alias PhoenixKitSync.PeerData
   alias PhoenixKitSync.PullCursor
   alias PhoenixKitSync.RateLimit
@@ -173,7 +174,7 @@ defmodule PhoenixKitSync.WebSocketClient do
 
   @impl true
   def handle_frame({:text, msg}, state) do
-    case Jason.decode(msg) do
+    case Json.decode(msg) do
       {:ok, [_join_ref, ref, topic, event, payload]} when is_binary(topic) and is_binary(event) ->
         handle_phoenix_message(topic, event, payload, ref, state)
 
@@ -595,7 +596,7 @@ defmodule PhoenixKitSync.WebSocketClient do
   end
 
   defp encode_message(topic, event, payload, ref) do
-    Jason.encode!([nil, ref, topic, event, payload])
+    JSON.encode!([nil, ref, topic, event, payload])
   end
 
   defp next_ref(state) do

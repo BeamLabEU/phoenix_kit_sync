@@ -1418,12 +1418,12 @@ defmodule PhoenixKitSync.Web.ApiController do
   end
 
   # Any other struct is a Postgrex type of its own (an interval, an inet,
-  # a range), which Jason cannot encode: ExtensionTypes writes the ones
+  # a range), which JSON cannot carry: ExtensionTypes writes the ones
   # that travel and marks the rest.
   defp serialize_value(%_{} = struct), do: ExtensionTypes.serialize(struct)
   defp serialize_value([%Postgrex.Lexeme{} = lexeme | _]), do: ExtensionTypes.serialize(lexeme)
 
-  # Jason cannot encode a composite column's tuple or a `bit(n)` bitstring,
+  # JSON cannot carry a composite column's tuple or a `bit(n)` bitstring,
   # and the page has been charged to the connection by the time it is
   # encoded: they travel as the marker that fails their record on import.
   defp serialize_value(val) when is_tuple(val),

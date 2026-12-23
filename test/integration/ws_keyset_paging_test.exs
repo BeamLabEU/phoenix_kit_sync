@@ -34,10 +34,10 @@ defmodule PhoenixKitSync.Integration.WsKeysetPagingTest do
 
   defp request(state, table, extra) do
     payload = Map.merge(%{"table" => table, "ref" => "r", "limit" => 3}, extra)
-    frame = Jason.encode!([nil, "r", "transfer:#{state.code}", "request:records", payload])
+    frame = JSON.encode!([nil, "r", "transfer:#{state.code}", "request:records", payload])
 
     {:push, {:text, json}, _state} = SyncWebsock.handle_in({frame, [opcode: :text]}, state)
-    [_join_ref, _ref, _topic, event, reply] = Jason.decode!(json)
+    [_join_ref, _ref, _topic, event, reply] = JSON.decode!(json)
     {event, reply}
   end
 
@@ -275,7 +275,7 @@ defmodule PhoenixKitSync.Integration.WsKeysetPagingTest do
     end
 
     defp sent_payload({:reply, {:text, json}, state}) do
-      [_join_ref, _ref, _topic, "request:records", payload] = Jason.decode!(json)
+      [_join_ref, _ref, _topic, "request:records", payload] = JSON.decode!(json)
       {payload, state}
     end
 
@@ -310,7 +310,7 @@ defmodule PhoenixKitSync.Integration.WsKeysetPagingTest do
         {:request_records, @table, []} |> WebSocketClient.handle_cast(client) |> sent_payload()
 
       frame =
-        Jason.encode!([
+        JSON.encode!([
           nil,
           nil,
           "transfer:ABCD2345",

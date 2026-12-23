@@ -45,7 +45,7 @@ defmodule PhoenixKitSync.Integration.CreateTableArraysTest do
   # The schema as a receiver gets it over the wire.
   defp wire_schema(table) do
     {:ok, schema} = SchemaInspector.get_schema(table)
-    schema |> Jason.encode!() |> Jason.decode!()
+    schema |> JSON.encode!() |> JSON.decode!()
   end
 
   defp column_types(table) do
@@ -80,7 +80,7 @@ defmodule PhoenixKitSync.Integration.CreateTableArraysTest do
     :ok = SchemaInspector.create_table("ct_target", wire_schema("ct_source"))
 
     {:ok, records} = DataExporter.fetch_records("ct_source")
-    records = records |> Jason.encode!() |> Jason.decode!()
+    records = records |> JSON.encode!() |> JSON.decode!()
 
     assert {:ok, %{created: 2, errors: []}} = DataImporter.import_records("ct_target", records)
     assert rows("ct_target") == rows("ct_source")

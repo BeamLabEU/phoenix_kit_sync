@@ -197,7 +197,7 @@ defmodule PhoenixKitSync.Web.SyncChannelTest do
       assert {:socket_push, :text, json} = JSONSerializer.encode!(message)
 
       assert [_join_ref, _ref, _topic, "response:records", %{"records" => [record | _]}] =
-               Jason.decode!(json)
+               json |> IO.iodata_to_binary() |> JSON.decode!()
 
       assert {:ok, _} = Ecto.UUID.cast(record["uuid"])
     end

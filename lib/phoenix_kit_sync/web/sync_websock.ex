@@ -43,6 +43,7 @@ defmodule PhoenixKitSync.Web.SyncWebsock do
   alias PhoenixKitSync.Connections
   alias PhoenixKitSync.DataExporter
   alias PhoenixKitSync.Errors
+  alias PhoenixKitSync.Json
   alias PhoenixKitSync.Params
   alias PhoenixKitSync.PullCursor
   alias PhoenixKitSync.SchemaInspector
@@ -111,7 +112,7 @@ defmodule PhoenixKitSync.Web.SyncWebsock do
 
   @impl WebSock
   def handle_in({text, [opcode: :text]}, state) do
-    case Jason.decode(text) do
+    case Json.decode(text) do
       {:ok, [join_ref, ref, topic, event, payload]} when is_binary(topic) and is_binary(event) ->
         state = authorize(state, continuation?(event, payload, state), request?(event))
         handle_message(join_ref, ref, topic, event, payload, state)
@@ -611,11 +612,11 @@ defmodule PhoenixKitSync.Web.SyncWebsock do
   # ===========================================
 
   defp encode_reply(ref, topic, event, payload) do
-    Jason.encode!([nil, ref, topic, event, payload])
+    JSON.encode!([nil, ref, topic, event, payload])
   end
 
   defp encode_push(topic, event, payload) do
-    Jason.encode!([nil, nil, topic, event, payload])
+    JSON.encode!([nil, nil, topic, event, payload])
   end
 
   # ===========================================

@@ -138,7 +138,7 @@ defmodule PhoenixKitSync.Test.StubRemote do
 
     conn
     |> put_resp_content_type("application/json")
-    |> send_resp(429, Jason.encode!(%{success: false, error_code: "rate_limited"}))
+    |> send_resp(429, JSON.encode!(%{success: false, error_code: "rate_limited"}))
   end
 
   defp answer(conn) do
@@ -166,7 +166,7 @@ defmodule PhoenixKitSync.Test.StubRemote do
 
     conn
     |> put_resp_content_type("application/json")
-    |> send_resp(status, Jason.encode!(body))
+    |> send_resp(status, JSON.encode!(body))
   end
 
   defp respond("list-tables", _table, _body), do: %{success: true, tables: state().tables}

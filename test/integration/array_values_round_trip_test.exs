@@ -77,7 +77,7 @@ defmodule PhoenixKitSync.Integration.ArrayValuesRoundTripTest do
 
   defp exported(label) do
     {:ok, records} = DataExporter.fetch_records("ar_source")
-    records |> Jason.encode!() |> Jason.decode!() |> Enum.find(&(&1["label"] == label))
+    records |> JSON.encode!() |> JSON.decode!() |> Enum.find(&(&1["label"] == label))
   end
 
   test "array elements are exported by the array's element type" do
@@ -99,7 +99,7 @@ defmodule PhoenixKitSync.Integration.ArrayValuesRoundTripTest do
 
   test "export -> JSON -> import reproduces the rows" do
     {:ok, records} = DataExporter.fetch_records("ar_source")
-    records = records |> Jason.encode!() |> Jason.decode!()
+    records = records |> JSON.encode!() |> JSON.decode!()
 
     assert {:ok, %{created: 3, errors: []}} = DataImporter.import_records("ar_target", records)
     assert rows("ar_target") == rows("ar_source")

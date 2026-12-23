@@ -364,7 +364,7 @@ defmodule PhoenixKitSync.Integration.RemoteAuthorizationTest do
 
   defp socket_request(state, connection, event) do
     payload =
-      Jason.encode!([
+      JSON.encode!([
         nil,
         "1",
         "transfer:conn:#{connection.uuid}",
@@ -373,7 +373,7 @@ defmodule PhoenixKitSync.Integration.RemoteAuthorizationTest do
       ])
 
     {:push, {:text, reply}, _state} = SyncWebsock.handle_in({payload, [opcode: :text]}, state)
-    [_join_ref, _ref, _topic, _event, response] = Jason.decode!(reply)
+    [_join_ref, _ref, _topic, _event, response] = JSON.decode!(reply)
     response
   end
 
@@ -679,9 +679,9 @@ defmodule PhoenixKitSync.Integration.RemoteAuthorizationTest do
   end
 
   defp session_request(state, event, payload) do
-    frame = Jason.encode!([nil, "1", "transfer:#{state.code}", event, payload])
+    frame = JSON.encode!([nil, "1", "transfer:#{state.code}", event, payload])
     {:push, {:text, reply}, _state} = SyncWebsock.handle_in({frame, [opcode: :text]}, state)
-    [_join_ref, _ref, _topic, _event, response] = Jason.decode!(reply)
+    [_join_ref, _ref, _topic, _event, response] = JSON.decode!(reply)
     response
   end
 
@@ -777,7 +777,7 @@ defmodule PhoenixKitSync.Integration.RemoteAuthorizationTest do
 
       for event <- ~w(request:schema request:count request:records) do
         frame =
-          Jason.encode!([
+          JSON.encode!([
             nil,
             "1",
             "transfer:ABCD2345",

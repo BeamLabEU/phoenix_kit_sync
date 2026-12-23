@@ -301,7 +301,7 @@ defmodule PhoenixKitSync.Integration.TransferLimitsTest do
 
     defp request(state, connection, payload) do
       frame =
-        Jason.encode!([
+        JSON.encode!([
           nil,
           "1",
           "transfer:conn:#{connection.uuid}",
@@ -310,7 +310,7 @@ defmodule PhoenixKitSync.Integration.TransferLimitsTest do
         ])
 
       {:push, {:text, reply}, state} = SyncWebsock.handle_in({frame, [opcode: :text]}, state)
-      [_join_ref, _ref, _topic, event, response] = Jason.decode!(reply)
+      [_join_ref, _ref, _topic, event, response] = JSON.decode!(reply)
       {event, response, state}
     end
 

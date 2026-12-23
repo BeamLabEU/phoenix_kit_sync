@@ -37,6 +37,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   alias PhoenixKitSync.ConnectionNotifier.Prepare
   alias PhoenixKitSync.Connections
   alias PhoenixKitSync.ExtensionTypes
+  alias PhoenixKitSync.Json
   alias PhoenixKitSync.PullFilter
   alias PhoenixKitSync.RateLimit
   alias PhoenixKitSync.SchemaInspector
@@ -220,7 +221,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
 
     case make_get_request(status_url, @default_timeout) do
       {:ok, %{status: 200, body: body}} ->
-        case Jason.decode(body) do
+        case Json.decode(body) do
           {:ok, data} -> {:ok, data}
           {:error, _} -> {:error, :invalid_json}
         end
@@ -443,7 +444,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   end
 
   defp parse_status_response(resp_body) do
-    case Jason.decode(resp_body) do
+    case Json.decode(resp_body) do
       {:ok, %{"success" => true, "status" => status}} when is_binary(status) -> {:ok, status}
       {:ok, %{"success" => false}} -> {:ok, :not_found}
       _ -> {:error, :invalid_response}
@@ -548,7 +549,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   end
 
   defp parse_tables_response(resp_body) do
-    case Jason.decode(resp_body) do
+    case Json.decode(resp_body) do
       {:ok, %{"success" => true, "tables" => tables}} when is_list(tables) ->
         convert_tables_to_structs(tables)
 
@@ -861,7 +862,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   # Why the sender refused a table request under this connection (403 with
   # an error_code): the atom for a code this module knows, else nil.
   defp connection_refusal(%{status: 403, body: body}) when is_binary(body) do
-    case Jason.decode(body) do
+    case Json.decode(body) do
       {:ok, %{"error_code" => code}} when is_binary(code) -> @connection_refusals[code]
       _ -> nil
     end
@@ -1021,7 +1022,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   defp fetch_pull_page(pull, body) do
     case make_limited_request(pull.api_url, body, pull.timeout, pull.request_opts) do
       {:ok, %{status: 200, body: resp_body}} ->
-        read_pull_page(Jason.decode(resp_body))
+        read_pull_page(Json.decode(resp_body))
 
       {:ok, %{status: status, body: resp_body}} when status in [400, 403] ->
         refused_pull_page(status, resp_body, pull.filtered?)
@@ -1081,7 +1082,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
 
   defp refused_pull_page(status, resp_body, filtered?) do
     code =
-      case Jason.decode(resp_body) do
+      case Json.decode(resp_body) do
         {:ok, %{"error_code" => code}} when is_binary(code) -> code
         _ -> nil
       end
@@ -1265,7 +1266,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   end
 
   defp parse_schema_response(resp_body) do
-    case Jason.decode(resp_body) do
+    case Json.decode(resp_body) do
       {:ok, %{"success" => true, "schema" => schema}} when is_map(schema) ->
         # Older senders describe columns as column_name/data_type/is_nullable
         # and send no primary key; normalise so the page and create_table/3
@@ -1335,7 +1336,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   end
 
   defp parse_records_response(resp_body) do
-    case Jason.decode(resp_body) do
+    case Json.decode(resp_body) do
       {:ok, %{"success" => true, "records" => records}} when is_list(records) ->
         if Enum.all?(records, &is_map/1), do: {:ok, records}, else: {:error, :invalid_response}
 
@@ -1392,7 +1393,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   # A filter the sender cannot apply (a range on a non-integer key, an ID
   # list on a composite key) comes back as 400 with an error_code.
   defp handle_table_http_result({:ok, %{status: 400, body: body}}) when is_binary(body) do
-    case Jason.decode(body) do
+    case Json.decode(body) do
       {:ok, %{"error_code" => "invalid_filter"}} -> {:error, :invalid_filter}
       {:ok, %{"error_code" => "unsupported_key_type"}} -> {:error, :unsupported_key_type}
       {:ok, %{"error_code" => "filter_needs_single_key"}} -> {:error, :filter_needs_single_key}
@@ -1550,7 +1551,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
       {"user-agent", "PhoenixKit-Sync/1.0"}
     ]
 
-    case Jason.encode(body) do
+    case Json.encode(body) do
       {:ok, json_body} ->
         :post
         |> Finch.build(url, headers, json_body)
@@ -1700,7 +1701,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   end
 
   defp parse_response(%{status: 200, body: body}) do
-    case Jason.decode(body) do
+    case Json.decode(body) do
       {:ok, %{"success" => true} = data} ->
         parse_success_response(data)
 
@@ -1807,7 +1808,7 @@ defmodule PhoenixKitSync.ConnectionNotifier do
   end
 
   defp extract_error(body, default) do
-    case Jason.decode(body) do
+    case Json.decode(body) do
       {:ok, %{"error" => error}} -> error
       _ -> default
     end

@@ -187,7 +187,7 @@ defmodule PhoenixKitSync.Integration.UntrustedNamesAndShapesTest do
       state = %{state | joined: true}
 
       frame =
-        Jason.encode!([
+        JSON.encode!([
           nil,
           "1",
           "transfer:ABCD2345",
@@ -198,7 +198,7 @@ defmodule PhoenixKitSync.Integration.UntrustedNamesAndShapesTest do
       assert {:push, {:text, reply}, _state} =
                SyncWebsock.handle_in({frame, [opcode: :text]}, state)
 
-      assert [_, _, _, "response:error", %{"error" => error}] = Jason.decode!(reply)
+      assert [_, _, _, "response:error", %{"error" => error}] = JSON.decode!(reply)
       assert error == PhoenixKitSync.Errors.message(:invalid_table_name)
       refute reply =~ "private"
     end
@@ -445,7 +445,7 @@ defmodule PhoenixKitSync.Integration.UntrustedNamesAndShapesTest do
     end
 
     defp answer(body),
-      do: Application.put_env(:phoenix_kit_sync, :unsh_records_body, Jason.encode!(body))
+      do: Application.put_env(:phoenix_kit_sync, :unsh_records_body, JSON.encode!(body))
 
     for records <- [42, "rows", %{"a" => 1}, [1], [%{"id" => 1}, 42], [nil]] do
       test "records: #{inspect(records)} is an invalid response", %{connection: connection} do
@@ -478,7 +478,7 @@ defmodule PhoenixKitSync.Integration.UntrustedNamesAndShapesTest do
     end
 
     defp records_frame(records) do
-      Jason.encode!([
+      JSON.encode!([
         nil,
         nil,
         "transfer:ABCD2345",
@@ -540,7 +540,7 @@ defmodule PhoenixKitSync.Integration.UntrustedNamesAndShapesTest do
     for event <- @events, payload <- [42, "x", nil, [1, 2], true, ["table"]] do
       test "#{event} with #{inspect(payload)} is ignored", %{state: state} do
         frame =
-          Jason.encode!([
+          JSON.encode!([
             nil,
             "1",
             "transfer:ABCD2345",

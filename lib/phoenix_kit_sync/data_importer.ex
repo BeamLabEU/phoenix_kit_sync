@@ -29,6 +29,8 @@ defmodule PhoenixKitSync.DataImporter do
 
   alias PhoenixKit.RepoHelper
   alias PhoenixKitSync.ExtensionTypes
+  alias PhoenixKitSync.Json
+  alias PhoenixKitSync.JsonElement
   alias PhoenixKitSync.SchemaInspector
 
   require Logger
@@ -544,7 +546,7 @@ defmodule PhoenixKitSync.DataImporter do
 
   defp prepare_typed_value(value, _type), do: prepare_value(value)
 
-  defp json_element(list) when is_list(list), do: list |> Jason.encode!() |> Jason.Fragment.new()
+  defp json_element(list) when is_list(list), do: %JsonElement{value: list}
   defp json_element(value), do: value
 
   # A numeric's text is digits with an optional fraction, and the exporter
@@ -638,7 +640,7 @@ defmodule PhoenixKitSync.DataImporter do
 
   # Encode plain maps and lists as JSON strings for jsonb/text columns
   defp prepare_value(value) when is_map(value) or is_list(value) do
-    case Jason.encode(value) do
+    case Json.encode(value) do
       {:ok, json} -> json
       _ -> value
     end

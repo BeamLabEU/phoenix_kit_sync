@@ -105,7 +105,7 @@ defmodule PhoenixKitSync.Integration.BinaryValuesRoundTripTest do
   test "exported records encode as JSON, uuids as their text", %{a: a, b: b} do
     {:ok, records} = DataExporter.fetch_records("rt_source")
 
-    assert {:ok, _json} = Jason.encode(records)
+    assert JSON.encode!(records)
 
     first = Enum.find(records, &(&1["label"] == "first"))
     assert first["uuid"] == a
@@ -116,7 +116,7 @@ defmodule PhoenixKitSync.Integration.BinaryValuesRoundTripTest do
 
   test "export -> JSON -> import reproduces the rows" do
     {:ok, records} = DataExporter.fetch_records("rt_source")
-    records = records |> Jason.encode!() |> Jason.decode!()
+    records = records |> JSON.encode!() |> JSON.decode!()
 
     assert {:ok, %{created: 13, errors: []}} = DataImporter.import_records("rt_target", records)
     assert rows("rt_target") == rows("rt_source")
@@ -186,7 +186,7 @@ defmodule PhoenixKitSync.Integration.BinaryValuesRoundTripTest do
 
   test "a second import of the same rows finds them by their uuid key" do
     {:ok, records} = DataExporter.fetch_records("rt_source")
-    records = records |> Jason.encode!() |> Jason.decode!()
+    records = records |> JSON.encode!() |> JSON.decode!()
 
     {:ok, _} = DataImporter.import_records("rt_target", records)
 
@@ -240,7 +240,7 @@ defmodule PhoenixKitSync.Integration.BinaryValuesRoundTripTest do
     {:ok, exported} = DataExporter.fetch_records("rt_source")
 
     exported =
-      exported |> Jason.encode!() |> Jason.decode!() |> Enum.find(&(&1["label"] == "first"))
+      exported |> JSON.encode!() |> JSON.decode!() |> Enum.find(&(&1["label"] == "first"))
 
     assert http["blob"] == exported["blob"]
     assert %{"__phoenix_kit_binary__" => _} = exported["blob"]

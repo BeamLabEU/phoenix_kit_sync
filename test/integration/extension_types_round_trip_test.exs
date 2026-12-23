@@ -118,7 +118,7 @@ defmodule PhoenixKitSync.Integration.ExtensionTypesRoundTripTest do
 
   defp export(:websocket, _context) do
     {:ok, records} = DataExporter.fetch_records(@table)
-    records |> Jason.encode!() |> Jason.decode!()
+    records |> JSON.encode!() |> JSON.decode!()
   end
 
   # `{imported, errors, message}`: the message of the failed record, where

@@ -15,7 +15,7 @@ defmodule PhoenixKitSync.WebSocketClientBoundaryTest do
 
   defp frame(event, payload) do
     {:text,
-     Jason.encode!([nil, nil, "transfer:PRIVATE_CODE", event, Map.put(payload, "ref", "1")])}
+     JSON.encode!([nil, nil, "transfer:PRIVATE_CODE", event, Map.put(payload, "ref", "1")])}
   end
 
   for url <- [

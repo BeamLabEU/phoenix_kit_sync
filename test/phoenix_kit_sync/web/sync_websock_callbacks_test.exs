@@ -25,11 +25,11 @@ defmodule PhoenixKitSync.Web.SyncWebsockCallbacksTest do
   end
 
   defp encode(join_ref, ref, topic, event, payload) do
-    Jason.encode!([join_ref, ref, topic, event, payload])
+    JSON.encode!([join_ref, ref, topic, event, payload])
   end
 
   defp decode_reply({:push, {:text, json}, _state}) do
-    case Jason.decode!(json) do
+    case JSON.decode!(json) do
       [_join_ref, _ref, topic, event, payload] -> %{topic: topic, event: event, payload: payload}
     end
   end
@@ -124,7 +124,7 @@ defmodule PhoenixKitSync.Web.SyncWebsockCallbacksTest do
       assert {:push, {:text, json}, new_state} = result
       assert new_state.joined == true
 
-      decoded = Jason.decode!(json)
+      decoded = JSON.decode!(json)
       [_, _, _, "phx_reply", %{"status" => status}] = decoded
       assert status == "ok"
     end
@@ -262,7 +262,7 @@ defmodule PhoenixKitSync.Web.SyncWebsockCallbacksTest do
   describe "handle_in/2 — request:records on a table with uuid columns" do
     # Reproduction: DataExporter returns uuid columns as raw 16-byte
     # binaries and the WebSock handler JSON-encodes the reply as is, so
-    # Jason raises on the first non-UTF-8 byte. Every phoenix_kit table has
+    # JSON raises on the first non-UTF-8 byte. Every phoenix_kit table has
     # a UUIDv7 key, so none can be read over this path. (The Channel path
     # is covered in sync_channel_test.exs, which runs the pushed reply
     # through the socket's JSON serializer.)
