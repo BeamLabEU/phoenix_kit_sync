@@ -62,8 +62,8 @@ msgstr "-- Vali tabel --"
 msgid "A connection already exists"
 msgstr "Ühendus on juba olemas"
 
-#: lib/phoenix_kit_sync/web/sender.ex:231
-#: lib/phoenix_kit_sync/web/sender.ex:243
+#: lib/phoenix_kit_sync/web/sender.ex:221
+#: lib/phoenix_kit_sync/web/sender.ex:233
 #, elixir-autogen, elixir-format
 msgid "A receiver disconnected"
 msgstr "Vastuvõtja katkestas ühenduse"
@@ -524,7 +524,7 @@ msgstr "Erinev"
 msgid "Direction"
 msgstr "Suund"
 
-#: lib/phoenix_kit_sync/web/sender.ex:525
+#: lib/phoenix_kit_sync/web/sender.ex:522
 #, elixir-autogen, elixir-format
 msgid "Disconnect this receiver"
 msgstr "Katkesta selle vastuvõtja ühendus"
@@ -540,8 +540,8 @@ msgid "Disconnected from sender"
 msgstr "Ühendus saatjaga katkes"
 
 #: lib/phoenix_kit_sync/web/receiver.ex:1093
-#: lib/phoenix_kit_sync/web/sender.ex:475
-#: lib/phoenix_kit_sync/web/sender.ex:523
+#: lib/phoenix_kit_sync/web/sender.ex:472
+#: lib/phoenix_kit_sync/web/sender.ex:520
 #, elixir-autogen, elixir-format
 msgid "Disconnecting…"
 msgstr "Ühenduse katkestamine…"
@@ -574,7 +574,7 @@ msgstr "Muuda ühendust"
 msgid "Enable it on the Modules page"
 msgstr "Lülita see sisse moodulite lehel"
 
-#: lib/phoenix_kit_sync/web/sender.ex:478
+#: lib/phoenix_kit_sync/web/sender.ex:475
 #, elixir-autogen, elixir-format
 msgid "End All Sessions"
 msgstr "Lõpeta kõik seansid"
@@ -648,12 +648,6 @@ msgstr "Kirjete toomine tabelist %{table} ebaõnnestus: %{error}"
 msgid "Failed to fetch tables: %{reason}"
 msgstr "Tabelite toomine ebaõnnestus: %{reason}"
 
-#: lib/phoenix_kit_sync/web/sender.ex:82
-#: lib/phoenix_kit_sync/web/sender.ex:107
-#, elixir-autogen, elixir-format
-msgid "Failed to generate code: %{reason}"
-msgstr "Koodi loomine ebaõnnestus: %{reason}"
-
 #: lib/phoenix_kit_sync/web/connections_live.ex:916
 #, elixir-autogen, elixir-format
 msgid "Failed to load preview: %{reason}"
@@ -709,12 +703,12 @@ msgstr "Filtreeri kirjeid"
 msgid "From"
 msgstr "Alates"
 
-#: lib/phoenix_kit_sync/web/sender.ex:316
+#: lib/phoenix_kit_sync/web/sender.ex:313
 #, elixir-autogen, elixir-format
 msgid "Generate Connection Code"
 msgstr "Loo ühenduskood"
 
-#: lib/phoenix_kit_sync/web/sender.ex:313
+#: lib/phoenix_kit_sync/web/sender.ex:310
 #, elixir-autogen, elixir-format
 msgid "Generating…"
 msgstr "Loomine…"
@@ -934,7 +928,7 @@ msgstr "Nimi *"
 msgid "Never"
 msgstr "Mitte kunagi"
 
-#: lib/phoenix_kit_sync/web/sender.ex:397
+#: lib/phoenix_kit_sync/web/sender.ex:394
 #, elixir-autogen, elixir-format
 msgid "New Code"
 msgstr "Uus kood"
@@ -1175,7 +1169,7 @@ msgstr "Vastu võetud"
 msgid "Receiver"
 msgstr "Vastuvõtja"
 
-#: lib/phoenix_kit_sync/web/sender.ex:154
+#: lib/phoenix_kit_sync/web/sender.ex:144
 #, elixir-autogen, elixir-format
 msgid "Receiver disconnected"
 msgstr "Vastuvõtja ühendus katkes"
@@ -1200,7 +1194,7 @@ msgstr "Kirjed"
 msgid "Records Transferred"
 msgstr "Edastatud kirjed"
 
-#: lib/phoenix_kit_sync/web/sender.ex:394
+#: lib/phoenix_kit_sync/web/sender.ex:391
 #, elixir-autogen, elixir-format
 msgid "Regenerating…"
 msgstr "Uuesti loomine…"
@@ -1982,3 +1976,8 @@ msgstr "Muuda %{name}"
 #, elixir-autogen, elixir-format
 msgid "Untitled"
 msgstr "Pealkirjata"
+
+#: lib/phoenix_kit_sync/web/sender.ex:254
+#, elixir-autogen, elixir-format
+msgid "Failed to generate code. Please try again."
+msgstr "Koodi loomine ebaõnnestus. Palun proovi uuesti."

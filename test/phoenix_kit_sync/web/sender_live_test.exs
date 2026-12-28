@@ -1,6 +1,8 @@
 defmodule PhoenixKitSync.Web.SenderLiveTest do
   use PhoenixKitSync.LiveCase
 
+  import ExUnit.CaptureLog
+
   describe "mount and render" do
     test "renders the initial generate-code form", %{conn: conn} do
       conn = put_test_scope(conn, fake_scope())
@@ -31,6 +33,18 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
     end
   end
 
+  describe "a refused code" do
+    for event <- ["generate_code", "regenerate_code"] do
+      test "#{event}: says so in words and logs the reason", %{conn: conn} do
+        {html, log} = refused(conn, unquote(event))
+
+        assert html =~ "Failed to generate code. Please try again."
+        refute html =~ "already_exists"
+        assert log =~ "reason=:already_exists"
+      end
+    end
+  end
+
   describe "PID → UUIDv7 token refactor pinning (PR #1 fix)" do
     # The fix: `string_to_pid/1` and `pid_to_string/1` were deleted; the
     # disconnect button now carries `phx-value-token` keyed to a stable
@@ -39,5 +53,43 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
       refute function_exported?(PhoenixKitSync.Web.Sender, :string_to_pid, 1)
       refute function_exported?(PhoenixKitSync.Web.Sender, :pid_to_string, 1)
     end
+  end
+
+  # Runs `event` against a session store that refuses. A real refusal needs two
+  # equal random codes, so the store's module is swapped for the length of the
+  # click and the compiled one loaded back.
+  defp refused(conn, event) do
+    conn = put_test_scope(conn, fake_scope())
+    {:ok, view, _html} = live(conn, "/en/admin/sync/send")
+    # "regenerate_code" is pressed on a page that already shows a code.
+    if event == "regenerate_code", do: render_click(view, "generate_code")
+
+    module = PhoenixKitSync.SessionStore
+    # The store has handled its casts before the stub, which handles none, is in.
+    :sys.get_state(module)
+    {^module, beam, file} = :code.get_object_code(module)
+    conflicts = Code.get_compiler_option(:ignore_module_conflict)
+
+    restore = fn ->
+      :code.purge(module)
+      {:module, ^module} = :code.load_binary(module, file, beam)
+      Code.put_compiler_option(:ignore_module_conflict, conflicts)
+    end
+
+    on_exit(restore)
+    Code.put_compiler_option(:ignore_module_conflict, true)
+
+    Module.create(
+      module,
+      quote do
+        def create(_session), do: {:error, :already_exists}
+        def delete(_code), do: :ok
+      end,
+      Macro.Env.location(__ENV__)
+    )
+
+    result = with_log(fn -> render_click(view, event) end)
+    restore.()
+    result
   end
 end

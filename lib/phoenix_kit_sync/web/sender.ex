@@ -75,12 +75,7 @@ defmodule PhoenixKitSync.Web.Sender do
         {:noreply, socket}
 
       {:error, reason} ->
-        {:noreply,
-         put_flash(
-           socket,
-           :error,
-           gettext("Failed to generate code: %{reason}", reason: inspect(reason))
-         )}
+        {:noreply, put_code_error(socket, reason)}
     end
   end
 
@@ -100,12 +95,7 @@ defmodule PhoenixKitSync.Web.Sender do
         {:noreply, socket}
 
       {:error, reason} ->
-        {:noreply,
-         put_flash(
-           socket,
-           :error,
-           gettext("Failed to generate code: %{reason}", reason: inspect(reason))
-         )}
+        {:noreply, put_code_error(socket, reason)}
     end
   end
 
@@ -255,6 +245,13 @@ defmodule PhoenixKitSync.Web.Sender do
   def handle_info(msg, socket) do
     Logger.debug("[Sync.Sender] unhandled message | msg=#{inspect(msg)}")
     {:noreply, socket}
+  end
+
+  # The session store refuses only a code already in use, so trying again is the
+  # whole remedy; the reason is for the log.
+  defp put_code_error(socket, reason) do
+    Logger.error("[Sync.Sender] could not create a session | reason=#{inspect(reason)}")
+    put_flash(socket, :error, gettext("Failed to generate code. Please try again."))
   end
 
   # ===========================================
