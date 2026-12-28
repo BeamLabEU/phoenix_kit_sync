@@ -31,6 +31,36 @@ defmodule PhoenixKitSync.Web.ReceiverLiveTest do
       assert Helpers.format_connection_error("plain reason") == "plain reason"
     end
 
+    # WebSocketClient reports these as bare atoms.
+    test "format_connection_error/1 words every reason the client reports" do
+      for reason <- [
+            :offline,
+            :invalid_sender_url,
+            :invalid_response,
+            :join_timeout,
+            :timeout,
+            :nxdomain,
+            :econnrefused,
+            :normal,
+            {:weird, "SECRET-TOKEN"}
+          ] do
+        text = Helpers.format_connection_error(reason)
+
+        refute text =~ inspect(reason)
+        refute text =~ "SECRET-TOKEN"
+      end
+
+      assert Helpers.format_connection_error(:offline) ==
+               "Connection failed: Remote site is offline"
+
+      assert Helpers.format_connection_error(:timeout) =~ "timed out"
+
+      for reason <- [:normal, {:weird, "SECRET-TOKEN"}] do
+        assert Helpers.format_connection_error(reason) ==
+                 "Connection failed. Please check the URL and code."
+      end
+    end
+
     test "parse_id_list/1 parses comma/space/newline-separated ids" do
       assert Helpers.parse_id_list("1, 2, 3") == [1, 2, 3]
       assert Helpers.parse_id_list("1\n2\n3") == [1, 2, 3]

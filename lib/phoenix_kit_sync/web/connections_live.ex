@@ -1323,12 +1323,28 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
   defp sync_error_message(:unauthorized), do: gettext("Unauthorized - check connection token")
   defp sync_error_message(:table_not_found), do: gettext("Table not found on sender")
 
-  defp sync_error_message(reason) when is_atom(reason), do: Errors.message(reason)
+  # `Errors.message/1` answers an atom it does not know with `inspect/1`.
+  defp sync_error_message(reason) when is_atom(reason) do
+    text = Errors.message(reason)
+    if text == inspect(reason), do: unworded_failure(reason), else: text
+  end
 
   defp sync_error_message(reason) when is_binary(reason), do: reason
 
-  defp sync_error_message(reason),
-    do: gettext("Sync failed: %{reason}", reason: inspect(reason))
+  defp sync_error_message(reason), do: unworded_failure(reason)
+
+  defp unworded_failure(reason) do
+    Logger.error("[ConnectionsLive] Table sync failed | reason=#{reason_shape(reason)}")
+    gettext("Sync failed. See the server log for details.")
+  end
+
+  # Only the shape: a term nobody named may carry a token or a URL.
+  defp reason_shape(reason) when is_atom(reason), do: inspect(reason)
+
+  defp reason_shape(reason) when is_tuple(reason) and is_atom(elem(reason, 0)),
+    do: "{#{inspect(elem(reason, 0))}, …}"
+
+  defp reason_shape(_reason), do: "(withheld)"
 
   # A table that failed as a whole (offline sender, import that raised, no
   # primary key) has no per-record errors to count, only an error_message.

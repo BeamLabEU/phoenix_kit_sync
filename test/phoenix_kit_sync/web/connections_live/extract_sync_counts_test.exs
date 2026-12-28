@@ -1,6 +1,8 @@
 defmodule PhoenixKitSync.Web.ConnectionsLive.ExtractSyncCountsTest do
   use ExUnit.Case, async: true
 
+  import ExUnit.CaptureLog
+
   alias PhoenixKitSync.Web.ConnectionsLive
 
   # Pinning tests for the per-error gettext-wrapped strings in
@@ -107,15 +109,23 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.ExtractSyncCountsTest do
       assert msg == "specific upstream error text"
     end
 
-    test "unknown error term gets gettext'd 'Sync failed: <reason>' with interpolation" do
-      {0, 0, 0, msg} =
-        ConnectionsLive.extract_sync_counts({:error, {:weird_unexpected, :error_shape}})
+    # A term this page has no words for is for the log, never for the screen;
+    # the log names its shape only, since it may carry a token or a URL.
+    for {name, reason, logged} <- [
+          {"tuple", {:weird_unexpected, "SECRET-TOKEN"}, "{:weird_unexpected, …}"},
+          {"atom", :weird_unexpected, ":weird_unexpected"},
+          {"map", %{token: "SECRET-TOKEN"}, "(withheld)"}
+        ] do
+      test "an unknown #{name} reason reads as a general failure" do
+        {result, log} =
+          with_log(fn ->
+            ConnectionsLive.extract_sync_counts({:error, unquote(Macro.escape(reason))})
+          end)
 
-      assert is_binary(msg)
-      assert msg =~ "Sync failed:"
-      # The %{reason} placeholder is filled in via gettext/2 — the
-      # inspected reason term is included in the translated string.
-      assert msg =~ "weird_unexpected"
+        assert {0, 0, 0, "Sync failed. See the server log for details."} = result
+        assert log =~ unquote(logged)
+        refute log =~ "SECRET-TOKEN"
+      end
     end
 
     test "completely unrecognised result shape returns a translated 'Unknown error'" do
