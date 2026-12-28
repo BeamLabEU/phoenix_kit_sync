@@ -400,7 +400,7 @@ defmodule PhoenixKitSync.Web.Receiver do
           {:noreply, socket}
 
         {:error, reason} ->
-          Logger.error("Sync.Receiver: Failed to create table #{table}: #{inspect(reason)}")
+          Logger.error("Sync.Receiver: Create table #{inspect(table)} failed: #{inspect(reason)}")
 
           socket =
             socket
