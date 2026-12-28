@@ -166,10 +166,7 @@ defmodule PhoenixKitSync.Web.Receiver do
 
     socket =
       socket
-      |> assign(:connecting, false)
-      |> assign(:connected, false)
-      |> assign(:step, :enter_credentials)
-      |> assign(:ws_client, nil)
+      |> drop_client()
       |> assign(:connection_status, nil)
       |> assign(:tables, [])
       |> assign(:selected_tables, MapSet.new())
@@ -525,9 +522,7 @@ defmodule PhoenixKitSync.Web.Receiver do
 
     socket =
       socket
-      |> assign(:connecting, false)
-      |> assign(:connected, false)
-      |> assign(:ws_client, nil)
+      |> drop_client()
       |> assign(:connection_status, nil)
       |> put_flash(:info, gettext("Disconnected from sender"))
 
@@ -538,15 +533,16 @@ defmodule PhoenixKitSync.Web.Receiver do
   def handle_info({:sync_client, {:disconnected, reason}}, socket) do
     Logger.info("Sync.Receiver: Disconnected - #{inspect(reason)}")
 
+    # Read before the client is dropped, which puts the page back on its form.
+    never_connected? = socket.assigns.step == :enter_credentials
+
     socket =
       socket
-      |> assign(:connecting, false)
-      |> assign(:connected, false)
-      |> assign(:ws_client, nil)
+      |> drop_client()
       |> assign(:connection_status, nil)
 
     socket =
-      if socket.assigns.step == :enter_credentials do
+      if never_connected? do
         assign(socket, :error_message, format_connection_error(reason))
       else
         put_flash(socket, :info, gettext("Connection closed"))
@@ -570,23 +566,14 @@ defmodule PhoenixKitSync.Web.Receiver do
 
   @impl true
   def handle_info({:sync_client, {:terminated, _reason}}, socket) do
-    socket =
-      socket
-      |> assign(:connecting, false)
-      |> assign(:connected, false)
-      |> assign(:ws_client, nil)
-
-    {:noreply, socket}
+    {:noreply, drop_client(socket)}
   end
 
   @impl true
   def handle_info({:sync_client, :channel_closed}, socket) do
     socket =
       socket
-      |> assign(:connecting, false)
-      |> assign(:connected, false)
-      |> assign(:ws_client, nil)
-      |> assign(:step, :enter_credentials)
+      |> drop_client()
       |> put_flash(:info, gettext("Sender closed the connection"))
 
     {:noreply, socket}
@@ -866,6 +853,12 @@ defmodule PhoenixKitSync.Web.Receiver do
       |> assign(:loading_tables, false)
       |> put_flash(:error, gettext("Failed to load tables: %{error}", error: to_string(error)))
 
+    {:noreply, socket}
+  end
+
+  # The connection closed between the click and this message.
+  @impl true
+  def handle_info(:execute_transfer, %{assigns: %{transferring: false}} = socket) do
     {:noreply, socket}
   end
 
@@ -1897,6 +1890,23 @@ defmodule PhoenixKitSync.Web.Receiver do
   # ===========================================
   # HELPERS
   # ===========================================
+
+  # The connection is over, and with it every answer still owed on it. What a
+  # transfer already queued goes on importing; the page must not go on waiting,
+  # or it shows that transfer again after it reconnects.
+  defp drop_client(socket) do
+    socket
+    |> assign(:connecting, false)
+    |> assign(:connected, false)
+    |> assign(:step, :enter_credentials)
+    |> assign(:ws_client, nil)
+    |> assign(:transferring, false)
+    |> assign(:transfer_progress, nil)
+    |> assign(:pending_schemas, [])
+    |> assign(:loading_tables, false)
+    |> assign(:loading_schema, false)
+    |> assign(:loading_preview, false)
+  end
 
   defp fetch_next_table(socket) do
     progress = socket.assigns.transfer_progress
