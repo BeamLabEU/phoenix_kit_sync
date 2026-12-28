@@ -47,6 +47,19 @@ defmodule PhoenixKitSync.Web.SyncChannelTest do
     end
   end
 
+  test "a disconnect from the sender's page stops the channel", %{
+    socket: socket,
+    session: session
+  } do
+    {:ok, _reply, channel} = subscribe_and_join(socket, SyncChannel, "transfer:#{session.code}")
+    Process.unlink(channel.channel_pid)
+    ref = Process.monitor(channel.channel_pid)
+
+    send(channel.channel_pid, {:sync, :disconnect})
+
+    assert_receive {:DOWN, ^ref, :process, _pid, :normal}, 5_000
+  end
+
   test "a joined channel stops serving when its session is removed", %{
     socket: socket,
     session: session

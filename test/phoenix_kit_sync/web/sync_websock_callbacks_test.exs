@@ -381,7 +381,14 @@ defmodule PhoenixKitSync.Web.SyncWebsockCallbacksTest do
       state = %SyncWebsock{auth_type: :session, code: "abc", session: session}
 
       assert :ok = SyncWebsock.terminate(:normal, state)
-      assert_receive {:sync, :receiver_disconnected}
+      me = self()
+      assert_receive {:sync, {:receiver_disconnected, ^me}}
+    end
+
+    test "a disconnect from the sender's page stops the socket" do
+      state = %SyncWebsock{auth_type: :session, code: "abc"}
+
+      assert {:stop, :normal, ^state} = SyncWebsock.handle_info({:sync, :disconnect}, state)
     end
 
     test "connection-based: terminates without sending owner notification" do

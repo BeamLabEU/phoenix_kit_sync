@@ -86,9 +86,7 @@ defmodule PhoenixKitSync.Web.Sender do
 
   @impl true
   def handle_event("regenerate_code", _params, socket) do
-    if socket.assigns.session do
-      PhoenixKitSync.delete_session(socket.assigns.session.code)
-    end
+    socket = revoke_session(socket)
 
     case PhoenixKitSync.create_session(:send) do
       {:ok, session} ->
@@ -111,9 +109,7 @@ defmodule PhoenixKitSync.Web.Sender do
 
   @impl true
   def handle_event("cancel", _params, socket) do
-    if socket.assigns.session do
-      PhoenixKitSync.delete_session(socket.assigns.session.code)
-    end
+    socket = revoke_session(socket)
 
     socket =
       socket
@@ -126,9 +122,7 @@ defmodule PhoenixKitSync.Web.Sender do
 
   @impl true
   def handle_event("disconnect", _params, socket) do
-    if socket.assigns.session do
-      PhoenixKitSync.delete_session(socket.assigns.session.code)
-    end
+    socket = revoke_session(socket)
 
     socket =
       socket
@@ -143,13 +137,10 @@ defmodule PhoenixKitSync.Web.Sender do
   @impl true
   def handle_event("disconnect_receiver", %{"token" => token}, socket) when is_binary(token) do
     case find_receiver_by_token(socket.assigns.receivers, token) do
-      {pid, _data} ->
-        receivers = Map.delete(socket.assigns.receivers, pid)
-
-        socket =
-          socket
-          |> assign(:receivers, receivers)
-          |> maybe_update_step_for_receivers()
+      {_pid, _data} ->
+        # A code is claimed once, so this receiver is the session's only one:
+        # cutting it off ends the session.
+        {:noreply, socket} = handle_event("disconnect", %{}, socket)
 
         {:noreply, put_flash(socket, :info, gettext("Receiver disconnected"))}
 
@@ -164,7 +155,13 @@ defmodule PhoenixKitSync.Web.Sender do
   # MESSAGE HANDLERS (from Channel)
   # ===========================================
 
+  # A join can arrive after Cancel or Disconnect ended the session.
   @impl true
+  def handle_info({:sync, message}, %{assigns: %{session: nil}} = socket)
+      when elem(message, 0) == :receiver_joined do
+    {:noreply, socket}
+  end
+
   def handle_info({:sync, {:receiver_joined, channel_pid, full_info}}, socket) do
     Logger.info("Sync.Sender: Receiver connected")
 
@@ -222,27 +219,19 @@ defmodule PhoenixKitSync.Web.Sender do
   def handle_info({:sync, {:receiver_disconnected, channel_pid}}, socket) do
     Logger.info("Sync.Sender: Receiver disconnected - #{inspect(channel_pid)}")
 
-    receivers = Map.delete(socket.assigns.receivers, channel_pid)
+    # A socket this page closed is off the list already, and what the page said
+    # about that stays.
+    if Map.has_key?(socket.assigns.receivers, channel_pid) do
+      socket =
+        socket
+        |> assign(:receivers, Map.delete(socket.assigns.receivers, channel_pid))
+        |> maybe_update_step_for_receivers()
+        |> put_flash(:info, gettext("A receiver disconnected"))
 
-    socket =
-      socket
-      |> assign(:receivers, receivers)
-      |> maybe_update_step_for_receivers()
-      |> put_flash(:info, gettext("A receiver disconnected"))
-
-    {:noreply, socket}
-  end
-
-  # Handle old message format (backwards compatibility) - removes all receivers
-  @impl true
-  def handle_info({:sync, :receiver_disconnected}, socket) do
-    Logger.info("Sync.Sender: Receiver disconnected (old format)")
-
-    # For old format, we don't know which receiver, so just flash a message
-    # The channel terminate will send the new format with PID
-    socket = put_flash(socket, :info, gettext("A receiver disconnected"))
-
-    {:noreply, socket}
+      {:noreply, socket}
+    else
+      {:noreply, socket}
+    end
   end
 
   @impl true
@@ -645,9 +634,25 @@ defmodule PhoenixKitSync.Web.Sender do
 
   defp format_host(_), do: nil
 
+  # Ends the session for its receiver too. Deleting it first makes the socket
+  # refuse every request from here on, queued ones included; the message then
+  # closes the socket, so the receiver does not go on showing itself connected.
+  # A process that is already gone ignores it.
+  defp revoke_session(socket) do
+    if session = socket.assigns.session do
+      PhoenixKitSync.delete_session(session.code)
+    end
+
+    Enum.each(Map.keys(socket.assigns.receivers), &send(&1, {:sync, :disconnect}))
+
+    assign(socket, :receivers, %{})
+  end
+
   # Helper to update step when receivers change
   defp maybe_update_step_for_receivers(socket) do
-    if map_size(socket.assigns.receivers) == 0 do
+    # A disconnect can arrive after Cancel or a refused code, and there is no
+    # code left to wait on.
+    if socket.assigns.session && map_size(socket.assigns.receivers) == 0 do
       assign(socket, :step, :waiting_for_receiver)
     else
       socket

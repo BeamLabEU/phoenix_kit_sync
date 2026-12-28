@@ -203,6 +203,10 @@ defmodule PhoenixKitSync.Web.SyncChannel do
   # ===========================================
 
   @impl true
+  def handle_info({:sync, :disconnect}, socket) do
+    {:stop, :normal, socket}
+  end
+
   def handle_info(_msg, socket) do
     {:noreply, socket}
   end
