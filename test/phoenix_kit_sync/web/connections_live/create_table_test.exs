@@ -127,4 +127,27 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
     refute html =~ ":invalid_column_type"
     refute SchemaInspector.table_exists?(@table)
   end
+
+  test "a database refusal shows the database's message and is logged", %{
+    conn: conn,
+    connection: connection
+  } do
+    # A view takes the name without being a table this site lists.
+    PhoenixKitSync.Test.Repo.query!(~s[CREATE VIEW "#{@table}" AS SELECT 1 AS code])
+
+    StubRemote.put_schema(@table, %{
+      "table_name" => @table,
+      "columns" => [column("code", "text", false)],
+      "primary_key" => ["code"]
+    })
+
+    view = open_table_details(conn, connection)
+
+    {html, log} =
+      ExUnit.CaptureLog.with_log(fn -> render_click(view, "create_detail_table", %{}) end)
+
+    assert html =~ "already exists"
+    refute html =~ "Postgrex"
+    assert log =~ "Create table #{@table} failed"
+  end
 end

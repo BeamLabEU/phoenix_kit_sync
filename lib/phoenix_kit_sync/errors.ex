@@ -278,6 +278,10 @@ defmodule PhoenixKitSync.Errors do
     end)
   end
 
+  # A database error (`Postgrex.Error`): the database's own sentence, for this
+  # site's admin. `public_message/1` never gets here with it.
+  def message(%{postgres: %{message: text}}) when is_binary(text), do: text
+
   def message(reason) when is_binary(reason), do: reason
   def message(reason), do: inspect(reason)
 

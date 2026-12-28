@@ -689,7 +689,7 @@ defmodule PhoenixKitSync.Web.Receiver do
           :error,
           gettext("Failed to load schema for %{table}: %{error}",
             table: table,
-            error: to_string(error)
+            error: request_error_text(error)
           )
         )
 
@@ -864,7 +864,10 @@ defmodule PhoenixKitSync.Web.Receiver do
     socket =
       socket
       |> assign(:loading_tables, false)
-      |> put_flash(:error, gettext("Failed to load tables: %{error}", error: to_string(error)))
+      |> put_flash(
+        :error,
+        gettext("Failed to load tables: %{error}", error: request_error_text(error))
+      )
 
     {:noreply, socket}
   end

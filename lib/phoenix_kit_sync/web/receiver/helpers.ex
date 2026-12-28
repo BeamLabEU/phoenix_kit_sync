@@ -57,7 +57,7 @@ defmodule PhoenixKitSync.Web.Receiver.Helpers do
     do: format_connection_error({:error, reason})
 
   def format_connection_error(reason)
-      when reason in [:offline, :invalid_sender_url, :invalid_response],
+      when reason in [:invalid_sender_url, :invalid_response],
       do: gettext("Connection failed: %{reason}", reason: Errors.message(reason))
 
   def format_connection_error(%WebSockex.ConnError{original: original}),
@@ -65,6 +65,8 @@ defmodule PhoenixKitSync.Web.Receiver.Helpers do
 
   def format_connection_error(reason) when is_binary(reason), do: reason
 
+  # `:offline` lands here too: the client reports any refused connection as
+  # offline, a wrong or already used code included.
   def format_connection_error(_reason),
     do: gettext("Connection failed. Please check the URL and code.")
 

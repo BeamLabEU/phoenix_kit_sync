@@ -50,12 +50,9 @@ defmodule PhoenixKitSync.Web.ReceiverLiveTest do
         refute text =~ "SECRET-TOKEN"
       end
 
-      assert Helpers.format_connection_error(:offline) ==
-               "Connection failed: Remote site is offline"
-
       assert Helpers.format_connection_error(:timeout) =~ "timed out"
 
-      for reason <- [:normal, {:weird, "SECRET-TOKEN"}] do
+      for reason <- [:offline, :normal, {:weird, "SECRET-TOKEN"}] do
         assert Helpers.format_connection_error(reason) ==
                  "Connection failed. Please check the URL and code."
       end
