@@ -69,18 +69,14 @@ defmodule PhoenixKitSync.Web.Sender do
       {:ok, session} ->
         socket =
           socket
+          |> clear_flash(:error)
           |> assign(:session, session)
           |> assign(:step, :waiting_for_receiver)
 
         {:noreply, socket}
 
       {:error, reason} ->
-        {:noreply,
-         put_flash(
-           socket,
-           :error,
-           gettext("Failed to generate code: %{reason}", reason: inspect(reason))
-         )}
+        {:noreply, put_code_error(socket, reason)}
     end
   end
 
@@ -92,18 +88,15 @@ defmodule PhoenixKitSync.Web.Sender do
       {:ok, session} ->
         socket =
           socket
+          |> clear_flash(:error)
           |> assign(:session, session)
           |> assign(:receivers, %{})
 
         {:noreply, socket}
 
       {:error, reason} ->
-        {:noreply,
-         put_flash(
-           socket,
-           :error,
-           gettext("Failed to generate code: %{reason}", reason: inspect(reason))
-         )}
+        # The old code is revoked by now, so the page goes back to the start.
+        {:noreply, socket |> reset_to_start() |> put_code_error(reason)}
     end
   end
 
@@ -111,13 +104,7 @@ defmodule PhoenixKitSync.Web.Sender do
   def handle_event("cancel", _params, socket) do
     socket = revoke_session(socket)
 
-    socket =
-      socket
-      |> assign(:session, nil)
-      |> assign(:step, :generate_code)
-      |> assign(:receivers, %{})
-
-    {:noreply, socket}
+    {:noreply, reset_to_start(socket)}
   end
 
   @impl true
@@ -198,6 +185,20 @@ defmodule PhoenixKitSync.Web.Sender do
   def handle_info(msg, socket) do
     Logger.debug("[Sync.Sender] unhandled message | msg=#{inspect(msg)}")
     {:noreply, socket}
+  end
+
+  defp reset_to_start(socket) do
+    socket
+    |> assign(:session, nil)
+    |> assign(:step, :generate_code)
+    |> assign(:receivers, %{})
+  end
+
+  # The session store refuses only a code already in use, so trying again is the
+  # whole remedy; the reason is for the log.
+  defp put_code_error(socket, reason) do
+    Logger.error("[Sync.Sender] could not create a session | reason=#{inspect(reason)}")
+    put_flash(socket, :error, gettext("Failed to generate code. Please try again."))
   end
 
   # ===========================================

@@ -16,6 +16,7 @@ defmodule PhoenixKitSync.Web.Receiver.Helpers do
 
   use Gettext, backend: PhoenixKitSync.Gettext
 
+  alias PhoenixKitSync.Errors
   alias PhoenixKitSync.SchemaInspector
 
   @spec format_number(any()) :: String.t()
@@ -50,13 +51,24 @@ defmodule PhoenixKitSync.Web.Receiver.Helpers do
   def format_connection_error({:error, :timeout}),
     do: gettext("Connection timed out. Please try again.")
 
+  # WebSocketClient reports its reasons as bare atoms. The receiver logs each
+  # one before asking for its text.
+  def format_connection_error(reason) when reason in [:econnrefused, :nxdomain, :timeout],
+    do: format_connection_error({:error, reason})
+
+  def format_connection_error(reason)
+      when reason in [:invalid_sender_url, :invalid_response],
+      do: gettext("Connection failed: %{reason}", reason: Errors.message(reason))
+
   def format_connection_error(%WebSockex.ConnError{original: original}),
     do: format_connection_error(original)
 
   def format_connection_error(reason) when is_binary(reason), do: reason
 
-  def format_connection_error(reason),
-    do: gettext("Connection failed: %{reason}", reason: inspect(reason))
+  # `:offline` lands here too: the client reports any refused connection as
+  # offline, a wrong or already used code included.
+  def format_connection_error(_reason),
+    do: gettext("Connection failed. Please check the URL and code.")
 
   @spec fetch_local_counts(list()) :: map()
   def fetch_local_counts(tables) do
