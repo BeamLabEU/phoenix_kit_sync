@@ -17,7 +17,8 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
     {:ok, conn: put_test_scope(conn, fake_scope())}
   end
 
-  defp url, do: "http://localhost:#{Application.fetch_env!(:phoenix_kit_sync, :test_endpoint_port)}"
+  defp url,
+    do: "http://localhost:#{Application.fetch_env!(:phoenix_kit_sync, :test_endpoint_port)}"
 
   defp assigns(view), do: :sys.get_state(view.pid).socket.assigns
 
