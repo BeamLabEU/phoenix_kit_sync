@@ -69,6 +69,7 @@ defmodule PhoenixKitSync.Web.Sender do
       {:ok, session} ->
         socket =
           socket
+          |> clear_flash(:error)
           |> assign(:session, session)
           |> assign(:step, :waiting_for_receiver)
 
@@ -89,6 +90,7 @@ defmodule PhoenixKitSync.Web.Sender do
       {:ok, session} ->
         socket =
           socket
+          |> clear_flash(:error)
           |> assign(:session, session)
           |> assign(:receivers, %{})
 

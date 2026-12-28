@@ -35,6 +35,15 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
 
   describe "a refused code" do
     for event <- ["generate_code", "regenerate_code"] do
+      test "#{event}: the next successful try clears the error", %{conn: conn} do
+        view = sender(conn)
+        {html, _log} = refuse(view, "generate_code")
+        assert html =~ "Failed to generate code"
+
+        # "New Code" is not on the start screen, so its event is sent directly.
+        refute render_click(view, unquote(event)) =~ "Failed to generate code"
+      end
+
       test "#{event}: says so in words and logs the reason", %{conn: conn} do
         {html, log} = refused(conn, unquote(event))
 
