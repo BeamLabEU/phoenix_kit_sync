@@ -1981,7 +1981,7 @@ msgstr "Без названия"
 #: lib/phoenix_kit_sync/web/sender.ex:258
 #, elixir-autogen, elixir-format
 msgid "Failed to generate code. Please try again."
-msgstr "Не удалось создать код. Повторите попытку."
+msgstr "Не удалось создать код. Попробуйте ещё раз."
 
 #: lib/phoenix_kit_sync/web/receiver/helpers.ex:69
 #, elixir-autogen, elixir-format
