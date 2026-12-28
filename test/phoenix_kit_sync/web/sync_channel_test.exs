@@ -31,6 +31,15 @@ defmodule PhoenixKitSync.Web.SyncChannelTest do
       assert {:error, %{reason: "code_mismatch"}} =
                subscribe_and_join(socket, SyncChannel, "transfer:OTHERCOD")
     end
+
+    test "refuses to join once the session has ended", %{socket: socket, session: session} do
+      PhoenixKitSync.delete_session(session.code)
+
+      assert {:error, %{reason: "invalid_code"}} =
+               subscribe_and_join(socket, SyncChannel, "transfer:#{session.code}")
+
+      refute_receive {:sync, {:receiver_joined, _pid}}
+    end
   end
 
   describe "request:capabilities" do

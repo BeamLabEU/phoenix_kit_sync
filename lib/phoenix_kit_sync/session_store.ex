@@ -164,14 +164,18 @@ defmodule PhoenixKitSync.SessionStore do
   end
 
   @doc """
-  Deletes a session by code.
+  Deletes a session by code, in the store's own process so that a `merge/2`
+  or `claim/2` already under way cannot write the session back.
   """
   @spec delete(String.t()) :: :ok
   def delete(code) when is_binary(code) do
-    :ets.delete(@table_name, code)
-    # The claim goes with its session, in the process that owns the table.
-    if Process.whereis(__MODULE__), do: GenServer.cast(__MODULE__, {:forget_claim, code})
-    :ok
+    if Process.whereis(__MODULE__) do
+      GenServer.call(__MODULE__, {:delete, code})
+    else
+      # The table went with the store: this raises, as it did before.
+      :ets.delete(@table_name, code)
+      :ok
+    end
   end
 
   @doc """
@@ -268,14 +272,14 @@ defmodule PhoenixKitSync.SessionStore do
     {:reply, reply, state}
   end
 
-  @impl true
-  def handle_cast({:forget_claim, code}, state) do
-    # Only once the session is gone: a code deleted and created again
-    # between the delete and this message keeps nothing it should not.
-    if :ets.lookup(@table_name, code) == [], do: :ets.delete(@claims_table, code)
-    {:noreply, state}
+  def handle_call({:delete, code}, _from, state) do
+    :ets.delete(@table_name, code)
+    # The claim goes with its session.
+    :ets.delete(@claims_table, code)
+    {:reply, :ok, state}
   end
 
+  @impl true
   def handle_cast({:monitor_session, code, pid}, state) do
     ref = Process.monitor(pid)
     # Store mapping from monitor ref to session code

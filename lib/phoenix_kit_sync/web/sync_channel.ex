@@ -51,18 +51,28 @@ defmodule PhoenixKitSync.Web.SyncChannel do
   def join("transfer:" <> code, _params, socket) do
     # Verify the code matches the socket's session
     if socket.assigns.session_code == code do
-      # Update session with channel PID so sender's LiveView can track
-      PhoenixKitSync.update_session(code, %{channel_pid: self()})
-
-      # Notify the sender's LiveView that a receiver has joined
-      send_to_sender(socket.assigns.session, {:receiver_joined, self()})
-
-      Logger.info("Sync: Receiver joined channel")
-      {:ok, socket}
+      join_session(code, socket)
     else
       Logger.warning("Sync: Channel join refused - topic does not match the socket's session")
 
       {:error, %{reason: "code_mismatch"}}
+    end
+  end
+
+  defp join_session(code, socket) do
+    # Update session with channel PID so sender's LiveView can track
+    case PhoenixKitSync.update_session(code, %{channel_pid: self()}) do
+      {:ok, _session} ->
+        # Notify the sender's LiveView that a receiver has joined
+        send_to_sender(socket.assigns.session, {:receiver_joined, self()})
+
+        Logger.info("Sync: Receiver joined channel")
+        {:ok, socket}
+
+      {:error, :not_found} ->
+        Logger.warning("Sync: Channel join refused - the session has ended")
+
+        {:error, %{reason: "invalid_code"}}
     end
   end
 

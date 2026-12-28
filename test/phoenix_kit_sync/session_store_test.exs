@@ -248,6 +248,27 @@ defmodule PhoenixKitSync.SessionStoreTest do
     end
   end
 
+  # A merge or claim reads a session and writes it back inside the store's
+  # process. A delete from outside could fall between the two and be undone.
+  test "a delete waits its turn behind the store's own writes" do
+    session = make_session(%{code: "DELTURN1"})
+    :ok = SessionStore.create(session)
+    :ok = :sys.suspend(SessionStore)
+
+    try do
+      delete = Task.async(fn -> SessionStore.delete(session.code) end)
+
+      assert Task.yield(delete, 500) == nil
+      assert {:ok, _} = SessionStore.get(session.code)
+
+      :ok = :sys.resume(SessionStore)
+      assert Task.await(delete) == :ok
+      assert {:error, :not_found} = SessionStore.get(session.code)
+    after
+      :sys.resume(SessionStore)
+    end
+  end
+
   # ===========================================
   # CONCURRENT ACCESS TESTS
   # ===========================================

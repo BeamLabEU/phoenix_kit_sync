@@ -589,10 +589,10 @@ defmodule PhoenixKitSync.Web.Sender do
 
   defp format_host(_), do: nil
 
-  # Ends the session for its receiver too. Deleting it first makes the socket
-  # refuse every request from here on, queued ones included; the message then
-  # closes the socket, so the receiver does not go on showing itself connected.
-  # A process that is already gone ignores it.
+  # Ends the session for its receiver too. The store deletes it in turn with
+  # its own writes, and once it has, the socket refuses every request it has not
+  # yet checked. The message then closes the socket, so the receiver does not go
+  # on showing itself connected. A process that is already gone ignores it.
   defp revoke_session(socket) do
     if session = socket.assigns.session do
       PhoenixKitSync.delete_session(session.code)
