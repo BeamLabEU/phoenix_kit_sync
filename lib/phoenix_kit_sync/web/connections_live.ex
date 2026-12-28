@@ -694,7 +694,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
 
         {:error, reason} ->
           Logger.error(
-            "[ConnectionsLive] Create table #{table} failed | reason=#{inspect(reason)}"
+            "[ConnectionsLive] Create table #{inspect(table)} failed | reason=#{inspect(reason)}"
           )
 
           socket =

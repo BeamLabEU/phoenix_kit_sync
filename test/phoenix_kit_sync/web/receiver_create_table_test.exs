@@ -1,6 +1,8 @@
 defmodule PhoenixKitSync.Web.ReceiverCreateTableTest do
   use PhoenixKitSync.LiveCase
 
+  import ExUnit.CaptureLog
+
   alias PhoenixKitSync.Errors
 
   # Reaching the receiver's table details needs a live WebSocket session to
@@ -29,5 +31,23 @@ defmodule PhoenixKitSync.Web.ReceiverCreateTableTest do
 
     assert has_element?(view, "#flash-error", Errors.message(:invalid_column_type))
     refute html =~ ":invalid_column_type"
+  end
+
+  test "a table name with a line break cannot start a line of its own in the log", %{conn: conn} do
+    {:ok, view, _html} = live(put_test_scope(conn, fake_scope()), "/en/admin/sync/receive")
+    name = "rc_forged\nforged entry"
+
+    put_assigns(view,
+      selected_detail_table: name,
+      detail_table_schema: %{
+        "columns" => [%{"name" => "code", "type" => "text", "primary_key" => true}],
+        "primary_key" => ["code"]
+      }
+    )
+
+    {_html, log} = with_log(fn -> render_click(view, "create_table", %{}) end)
+
+    assert log =~ "Create table #{inspect(name)} failed"
+    refute log =~ "\nforged entry"
   end
 end

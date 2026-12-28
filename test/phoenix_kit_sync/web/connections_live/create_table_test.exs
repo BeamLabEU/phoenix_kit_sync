@@ -46,13 +46,13 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
     end)
   end
 
-  defp open_table_details(conn, connection) do
+  defp open_table_details(conn, connection, table \\ @table) do
     {:ok, view, _html} =
       live(conn, "/en/admin/sync/connections?action=sync&id=#{connection.uuid}")
 
     wait_for(view, &(&1.sync_loading == false))
     render_click(view, "switch_sync_tab", %{"tab" => "details"})
-    render_click(view, "select_detail_table", %{"table" => @table})
+    render_click(view, "select_detail_table", %{"table" => table})
     wait_for(view, &(&1.loading_schema == false))
     view
   end
@@ -151,6 +151,26 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
 
     assert html =~ "already exists"
     refute html =~ "Postgrex"
-    assert log =~ "Create table #{@table} failed"
+    assert log =~ "Create table #{inspect(@table)} failed"
+  end
+
+  test "a table name with a line break cannot start a line of its own in the log", %{
+    conn: conn,
+    connection: connection
+  } do
+    name = "ct_forged\nforged entry"
+    StubRemote.put_tables([%{"name" => name, "row_count" => 1, "depends_on" => []}])
+
+    StubRemote.put_schema(name, %{
+      "table_name" => name,
+      "columns" => [column("code", "text", false)],
+      "primary_key" => ["code"]
+    })
+
+    view = open_table_details(conn, connection, name)
+    {_html, log} = with_log(fn -> render_click(view, "create_detail_table", %{}) end)
+
+    assert log =~ "Create table #{inspect(name)} failed"
+    refute log =~ "\nforged entry"
   end
 end
