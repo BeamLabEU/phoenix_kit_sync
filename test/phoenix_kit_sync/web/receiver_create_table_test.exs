@@ -33,7 +33,7 @@ defmodule PhoenixKitSync.Web.ReceiverCreateTableTest do
     refute html =~ ":invalid_column_type"
   end
 
-  test "a table name with a line break cannot start a line of its own in the log", %{conn: conn} do
+  test "a line break in a table name starts no new line in the log", %{conn: conn} do
     {:ok, view, _html} = live(put_test_scope(conn, fake_scope()), "/en/admin/sync/receive")
     name = "rc_forged\nforged entry"
 
