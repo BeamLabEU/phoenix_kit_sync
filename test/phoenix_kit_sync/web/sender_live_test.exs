@@ -43,6 +43,19 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
         assert log =~ "reason=:already_exists"
       end
     end
+
+    # "New Code" deletes the old session first (it is how a code is revoked),
+    # so a refusal must not leave that dead code on the screen.
+    test "regenerate_code: the revoked code leaves the screen", %{conn: conn} do
+      view = sender(conn)
+      html = render_click(view, "generate_code")
+      [_, code] = Regex.run(~r/data-pk-copy="([^"]+)"/, html)
+
+      {html, _log} = refuse(view, "regenerate_code")
+
+      refute html =~ code
+      assert html =~ "Generate Connection Code"
+    end
   end
 
   describe "PID → UUIDv7 token refactor pinning (PR #1 fix)" do
@@ -57,13 +70,24 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
 
   # Runs `event` against a session store that refuses. A real refusal needs two
   # equal random codes, so the store's module is swapped for the length of the
-  # click and the compiled one loaded back.
+  # click and the compiled one loaded back. The swap is global: this file must
+  # stay `async: false`, and under `--cover` it leaves `SessionStore`
+  # uninstrumented for the rest of the run.
   defp refused(conn, event) do
-    conn = put_test_scope(conn, fake_scope())
-    {:ok, view, _html} = live(conn, "/en/admin/sync/send")
+    view = sender(conn)
     # "regenerate_code" is pressed on a page that already shows a code.
     if event == "regenerate_code", do: render_click(view, "generate_code")
 
+    refuse(view, event)
+  end
+
+  defp sender(conn) do
+    conn = put_test_scope(conn, fake_scope())
+    {:ok, view, _html} = live(conn, "/en/admin/sync/send")
+    view
+  end
+
+  defp refuse(view, event) do
     module = PhoenixKitSync.SessionStore
     # The store has handled its casts before the stub, which handles none, is in.
     :sys.get_state(module)

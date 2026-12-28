@@ -95,7 +95,8 @@ defmodule PhoenixKitSync.Web.Sender do
         {:noreply, socket}
 
       {:error, reason} ->
-        {:noreply, put_code_error(socket, reason)}
+        # The old code is revoked by now, so the page goes back to the start.
+        {:noreply, socket |> reset_to_start() |> put_code_error(reason)}
     end
   end
 
@@ -105,13 +106,7 @@ defmodule PhoenixKitSync.Web.Sender do
       PhoenixKitSync.delete_session(socket.assigns.session.code)
     end
 
-    socket =
-      socket
-      |> assign(:session, nil)
-      |> assign(:step, :generate_code)
-      |> assign(:receivers, %{})
-
-    {:noreply, socket}
+    {:noreply, reset_to_start(socket)}
   end
 
   @impl true
@@ -245,6 +240,13 @@ defmodule PhoenixKitSync.Web.Sender do
   def handle_info(msg, socket) do
     Logger.debug("[Sync.Sender] unhandled message | msg=#{inspect(msg)}")
     {:noreply, socket}
+  end
+
+  defp reset_to_start(socket) do
+    socket
+    |> assign(:session, nil)
+    |> assign(:step, :generate_code)
+    |> assign(:receivers, %{})
   end
 
   # The session store refuses only a code already in use, so trying again is the
