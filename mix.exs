@@ -85,12 +85,12 @@ defmodule PhoenixKitSync.MixProject do
 
   defp deps do
     [
-      # Floor 3.13.0, the core this module is built and tested against (core's
+      # Floor 3.14.1, the core this module is built and tested against (core's
       # `data-pk-copy` listener and `PhoenixKitWeb.CSP` are there since 3.10.0),
       # ceiling open through every core 3.x. Compound form, never a
       # three-segment `~>`, which would pin a single core minor (see
       # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:phoenix, "~> 1.8.1"},
       {:ecto_sql, "~> 3.10"},
@@ -102,7 +102,6 @@ defmodule PhoenixKitSync.MixProject do
       {:websockex, "~> 0.5.1"},
       {:websock_adapter, "~> 0.5"},
       {:oban, "~> 2.20"},
-      {:jason, "~> 1.4", optional: true},
       {:gettext, "~> 1.0"},
       {:ex_doc, "~> 0.39", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
