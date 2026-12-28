@@ -1,9 +1,12 @@
 defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
   use PhoenixKitSync.LiveCase
 
+  import ExUnit.CaptureLog
+
   alias PhoenixKitSync.Connections
   alias PhoenixKitSync.Errors
   alias PhoenixKitSync.SchemaInspector
+  alias PhoenixKitSync.Test.Repo, as: TestRepo
   alias PhoenixKitSync.Test.StubRemote
 
   # Precise Transfer > Create Table builds the local table from the schema
@@ -133,7 +136,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
     connection: connection
   } do
     # A view takes the name without being a table this site lists.
-    PhoenixKitSync.Test.Repo.query!(~s[CREATE VIEW "#{@table}" AS SELECT 1 AS code])
+    TestRepo.query!(~s[CREATE VIEW "#{@table}" AS SELECT 1 AS code])
 
     StubRemote.put_schema(@table, %{
       "table_name" => @table,
@@ -144,7 +147,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
     view = open_table_details(conn, connection)
 
     {html, log} =
-      ExUnit.CaptureLog.with_log(fn -> render_click(view, "create_detail_table", %{}) end)
+      with_log(fn -> render_click(view, "create_detail_table", %{}) end)
 
     assert html =~ "already exists"
     refute html =~ "Postgrex"
