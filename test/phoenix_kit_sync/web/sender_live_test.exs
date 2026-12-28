@@ -64,6 +64,18 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
 
       refute html =~ code
       assert html =~ "Generate Connection Code"
+      # Deleted first: the refusal of the new one does not keep the old alive.
+      assert PhoenixKitSync.get_session(code) == {:error, :not_found}
+    end
+
+    test "a late disconnect after Cancel leaves the page on its start", %{conn: conn} do
+      view = sender(conn)
+      render_click(view, "generate_code")
+      render_click(view, "cancel")
+
+      send(view.pid, {:sync, {:receiver_disconnected, self()}})
+
+      assert render(view) =~ "Generate Connection Code"
     end
   end
 
@@ -80,8 +92,8 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
   # Runs `event` against a session store that refuses. A real refusal needs two
   # equal random codes, so the store's module is swapped for the length of the
   # click and the compiled one loaded back. The swap is global: this file must
-  # stay `async: false`, and under `--cover` it leaves `SessionStore`
-  # uninstrumented for the rest of the run.
+  # stay `async: false`, and under `--cover` `SessionStore` drops out of the
+  # report altogether.
   defp refused(conn, event) do
     view = sender(conn)
     # "regenerate_code" is pressed on a page that already shows a code.
@@ -116,7 +128,11 @@ defmodule PhoenixKitSync.Web.SenderLiveTest do
       module,
       quote do
         def create(_session), do: {:error, :already_exists}
-        def delete(_code), do: :ok
+
+        def delete(code) do
+          :ets.delete(:phoenix_kit_sync_sessions, code)
+          :ok
+        end
       end,
       Macro.Env.location(__ENV__)
     )

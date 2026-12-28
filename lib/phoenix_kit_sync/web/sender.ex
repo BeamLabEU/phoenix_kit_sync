@@ -648,7 +648,9 @@ defmodule PhoenixKitSync.Web.Sender do
 
   # Helper to update step when receivers change
   defp maybe_update_step_for_receivers(socket) do
-    if map_size(socket.assigns.receivers) == 0 do
+    # A disconnect can arrive after Cancel or a refused code, and there is no
+    # code left to wait on.
+    if socket.assigns.session && map_size(socket.assigns.receivers) == 0 do
       assign(socket, :step, :waiting_for_receiver)
     else
       socket
