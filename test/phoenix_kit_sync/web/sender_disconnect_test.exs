@@ -65,8 +65,11 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
     end
   end
 
-  test "a connected receiver reads data", %{conn: conn} do
-    %{client: client} = connected_sender(conn)
+  test "a connected receiver is listed and reads data", %{conn: conn} do
+    %{view: view, client: client, socket_pid: socket_pid, code: code} = connected_sender(conn)
+
+    assert render(view) =~ "Receiver Connected"
+    assert {:ok, %{channel_pid: ^socket_pid}} = PhoenixKitSync.get_session(code)
 
     read(client)
 
@@ -113,17 +116,20 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
     assert_receive {:sync_client, {:records, _table, %{records: [_ | _]}}}, 5_000
   end
 
-  test "a receiver that leaves by itself leaves the list", %{conn: conn} do
-    %{view: view, client: client, socket_pid: socket_pid, token: token} = connected_sender(conn)
+  # The code admitted that one socket, so nothing is left to wait for on it.
+  test "a receiver that leaves by itself ends the session", %{conn: conn} do
+    %{view: view, code: code, client: client, socket_pid: socket_pid} = connected_sender(conn)
     ref = Process.monitor(socket_pid)
 
     WebSocketClient.disconnect(client)
     assert_receive {:DOWN, ^ref, :process, ^socket_pid, _reason}, 5_000
 
-    wait_until(fn -> assigns(view).receivers == %{} end)
+    wait_until(fn -> assigns(view).session == nil end)
     html = render(view)
-    assert html =~ "A receiver disconnected"
-    refute html =~ token
+    assert html =~ "Generate Connection Code"
+    assert html =~ "Receiver disconnected"
+    refute html =~ code
+    assert {:error, :not_found} = PhoenixKitSync.get_session(code)
   end
 
   test "disconnecting a receiver whose process is gone leaves the page up", %{conn: conn} do
@@ -132,6 +138,10 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
 
     {pid, ref} = spawn_monitor(fn -> :ok end)
     assert_receive {:DOWN, ^ref, :process, ^pid, _reason}
+
+    {:ok, _session} =
+      PhoenixKitSync.update_session(assigns(view).session.code, %{channel_pid: pid})
+
     send(view.pid, {:sync, {:receiver_joined, pid}})
     [%{token: token}] = Map.values(assigns(view).receivers)
 
@@ -140,19 +150,33 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
     assert html =~ "Generate Connection Code"
   end
 
+  # A join can still be on its way when the page moves on. The test process
+  # stands in for the socket: it is recorded on the session the page shows
+  # first, as a socket records itself before it tells the page.
   for {format, message} <- [
         {"with info", quote(do: {:receiver_joined, self(), %{}})},
         {"without info", quote(do: {:receiver_joined, self()})}
+      ],
+      {moved_on, events} <- [
+        {"Cancel", ["cancel"]},
+        {"New Code", ["regenerate_code"]},
+        {"Cancel and Generate", ["cancel", "generate_code"]}
       ] do
-    test "a join #{format} that arrives after Cancel is ignored", %{conn: conn} do
+    test "a join #{format} for the code before #{moved_on} is closed, not listed",
+         %{conn: conn} do
       {:ok, view, _html} = live(conn, "/en/admin/sync/send")
       render_click(view, "generate_code")
-      render_click(view, "cancel")
+      old_code = assigns(view).session.code
+      {:ok, _session} = PhoenixKitSync.update_session(old_code, %{channel_pid: self()})
 
+      Enum.each(unquote(events), &render_click(view, &1))
       send(view.pid, {:sync, unquote(message)})
 
-      assert render(view) =~ "Generate Connection Code"
+      html = render(view)
       assert assigns(view).receivers == %{}
+      refute html =~ "Receiver Connected"
+      refute html =~ old_code
+      assert_receive {:sync, :disconnect}
     end
   end
 end

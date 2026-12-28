@@ -122,6 +122,10 @@ defmodule PhoenixKitSync.Integration.SecretsInLogsTest do
       {:ok, view, _html} = live(conn, "/en/admin/sync/send")
       view |> element("button[phx-click=generate_code]") |> render_click()
 
+      # The page lists only the socket the store holds for its code.
+      [session] = Enum.filter(SessionStore.list_active(), &(&1.owner_pid == view.pid))
+      {:ok, _} = PhoenixKitSync.update_session(session.code, %{channel_pid: self()})
+
       log =
         capture_all(fn ->
           send(

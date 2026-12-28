@@ -47,6 +47,18 @@ defmodule PhoenixKitSync.Web.SyncChannelTest do
     end
   end
 
+  # The Send page lists a receiver only when the store already holds its pid.
+  test "a channel is on the session before the sender's page hears of the join", %{
+    socket: socket,
+    session: session
+  } do
+    {:ok, _reply, channel} = subscribe_and_join(socket, SyncChannel, "transfer:#{session.code}")
+
+    assert_receive {:sync, {:receiver_joined, pid}}
+    assert pid == channel.channel_pid
+    assert {:ok, %{channel_pid: ^pid}} = PhoenixKitSync.get_session(session.code)
+  end
+
   test "a disconnect from the sender's page stops the channel", %{
     socket: socket,
     session: session

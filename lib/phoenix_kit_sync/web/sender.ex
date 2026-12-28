@@ -140,9 +140,7 @@ defmodule PhoenixKitSync.Web.Sender do
       {_pid, _data} ->
         # A code is claimed once, so this receiver is the session's only one:
         # cutting it off ends the session.
-        {:noreply, socket} = handle_event("disconnect", %{}, socket)
-
-        {:noreply, put_flash(socket, :info, gettext("Receiver disconnected"))}
+        {:noreply, end_session_of_receiver(socket)}
 
       nil ->
         {:noreply, socket}
@@ -155,64 +153,24 @@ defmodule PhoenixKitSync.Web.Sender do
   # MESSAGE HANDLERS (from Channel)
   # ===========================================
 
-  # A join can arrive after Cancel or Disconnect ended the session.
+  # A join can still be on its way when the session ends or a new code replaces
+  # it. Only the socket the store holds for the code on screen is listed; any
+  # other sender of a join is told to close.
   @impl true
-  def handle_info({:sync, message}, %{assigns: %{session: nil}} = socket)
-      when elem(message, 0) == :receiver_joined do
-    {:noreply, socket}
-  end
-
   def handle_info({:sync, {:receiver_joined, channel_pid, full_info}}, socket) do
-    Logger.info("Sync.Sender: Receiver connected")
-
-    # Extract receiver_info and connection_info from the full_info map
-    # Handle both new format (with :receiver_info/:connection_info keys) and old format
-    {receiver_info, connection_info} =
-      case full_info do
-        %{receiver_info: ri, connection_info: ci} -> {ri, ci}
-        info when is_map(info) -> {info, %{}}
-      end
-
-    # Add this receiver to our map
-    receiver_data = %{
-      token: UUIDv7.generate(),
-      receiver_info: receiver_info,
-      connection_info: connection_info,
-      connected_at: UtilsDate.utc_now()
-    }
-
-    receivers = Map.put(socket.assigns.receivers, channel_pid, receiver_data)
-
-    socket =
-      socket
-      |> assign(:receivers, receivers)
-      |> assign(:step, :connected)
-      |> assign(:connection_status, nil)
-
-    {:noreply, socket}
+    if current_receiver?(socket.assigns.session, channel_pid) do
+      {:noreply, add_receiver(socket, channel_pid, full_info)}
+    else
+      Logger.info("Sync.Sender: Closing a join for a session that is over")
+      send(channel_pid, {:sync, :disconnect})
+      {:noreply, socket}
+    end
   end
 
   # Handle old message format (backwards compatibility)
   @impl true
   def handle_info({:sync, {:receiver_joined, channel_pid}}, socket) do
-    Logger.info("Sync.Sender: Receiver connected (no info)")
-
-    receiver_data = %{
-      token: UUIDv7.generate(),
-      receiver_info: %{},
-      connection_info: %{},
-      connected_at: UtilsDate.utc_now()
-    }
-
-    receivers = Map.put(socket.assigns.receivers, channel_pid, receiver_data)
-
-    socket =
-      socket
-      |> assign(:receivers, receivers)
-      |> assign(:step, :connected)
-      |> assign(:connection_status, nil)
-
-    {:noreply, socket}
+    handle_info({:sync, {:receiver_joined, channel_pid, %{}}}, socket)
   end
 
   @impl true
@@ -222,13 +180,9 @@ defmodule PhoenixKitSync.Web.Sender do
     # A socket this page closed is off the list already, and what the page said
     # about that stays.
     if Map.has_key?(socket.assigns.receivers, channel_pid) do
-      socket =
-        socket
-        |> assign(:receivers, Map.delete(socket.assigns.receivers, channel_pid))
-        |> maybe_update_step_for_receivers()
-        |> put_flash(:info, gettext("A receiver disconnected"))
-
-      {:noreply, socket}
+      # The code admitted this socket and no other, so there is nothing left
+      # to wait for on it.
+      {:noreply, end_session_of_receiver(socket)}
     else
       {:noreply, socket}
     end
@@ -648,15 +602,43 @@ defmodule PhoenixKitSync.Web.Sender do
     assign(socket, :receivers, %{})
   end
 
-  # Helper to update step when receivers change
-  defp maybe_update_step_for_receivers(socket) do
-    # A disconnect can arrive after Cancel or a refused code, and there is no
-    # code left to wait on.
-    if socket.assigns.session && map_size(socket.assigns.receivers) == 0 do
-      assign(socket, :step, :waiting_for_receiver)
-    else
-      socket
-    end
+  defp current_receiver?(nil, _pid), do: false
+
+  # Both socket paths put their pid on the session before they tell this page.
+  defp current_receiver?(session, pid) do
+    match?({:ok, %{channel_pid: ^pid}}, PhoenixKitSync.get_session(session.code))
+  end
+
+  defp add_receiver(socket, channel_pid, full_info) do
+    Logger.info("Sync.Sender: Receiver connected")
+
+    # Extract receiver_info and connection_info from the full_info map
+    # Handle both new format (with :receiver_info/:connection_info keys) and old format
+    {receiver_info, connection_info} =
+      case full_info do
+        %{receiver_info: ri, connection_info: ci} -> {ri, ci}
+        info when is_map(info) -> {info, %{}}
+      end
+
+    # Add this receiver to our map
+    receiver_data = %{
+      token: UUIDv7.generate(),
+      receiver_info: receiver_info,
+      connection_info: connection_info,
+      connected_at: UtilsDate.utc_now()
+    }
+
+    receivers = Map.put(socket.assigns.receivers, channel_pid, receiver_data)
+
+    socket
+    |> assign(:receivers, receivers)
+    |> assign(:step, :connected)
+    |> assign(:connection_status, nil)
+  end
+
+  defp end_session_of_receiver(socket) do
+    {:noreply, socket} = handle_event("disconnect", %{}, socket)
+    put_flash(socket, :info, gettext("Receiver disconnected"))
   end
 
   defp find_receiver_by_token(receivers, token) when is_binary(token) do
