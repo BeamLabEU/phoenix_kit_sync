@@ -1,9 +1,12 @@
 defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
   use PhoenixKitSync.LiveCase
 
+  import ExUnit.CaptureLog
+
   alias PhoenixKitSync.Connections
   alias PhoenixKitSync.Errors
   alias PhoenixKitSync.SchemaInspector
+  alias PhoenixKitSync.Test.Repo, as: TestRepo
   alias PhoenixKitSync.Test.StubRemote
 
   # Precise Transfer > Create Table builds the local table from the schema
@@ -43,13 +46,13 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
     end)
   end
 
-  defp open_table_details(conn, connection) do
+  defp open_table_details(conn, connection, table \\ @table) do
     {:ok, view, _html} =
       live(conn, "/en/admin/sync/connections?action=sync&id=#{connection.uuid}")
 
     wait_for(view, &(&1.sync_loading == false))
     render_click(view, "switch_sync_tab", %{"tab" => "details"})
-    render_click(view, "select_detail_table", %{"table" => @table})
+    render_click(view, "select_detail_table", %{"table" => table})
     wait_for(view, &(&1.loading_schema == false))
     view
   end
@@ -126,5 +129,48 @@ defmodule PhoenixKitSync.Web.ConnectionsLive.CreateTableTest do
     assert has_element?(view, "#flash-error", Errors.message(:invalid_column_type))
     refute html =~ ":invalid_column_type"
     refute SchemaInspector.table_exists?(@table)
+  end
+
+  test "a database refusal shows the database's message and is logged", %{
+    conn: conn,
+    connection: connection
+  } do
+    # A view takes the name without being a table this site lists.
+    TestRepo.query!(~s[CREATE VIEW "#{@table}" AS SELECT 1 AS code])
+
+    StubRemote.put_schema(@table, %{
+      "table_name" => @table,
+      "columns" => [column("code", "text", false)],
+      "primary_key" => ["code"]
+    })
+
+    view = open_table_details(conn, connection)
+
+    {html, log} =
+      with_log(fn -> render_click(view, "create_detail_table", %{}) end)
+
+    assert html =~ "already exists"
+    refute html =~ "Postgrex"
+    assert log =~ "Create table #{inspect(@table)} failed"
+  end
+
+  test "a table name with a line break cannot start a line of its own in the log", %{
+    conn: conn,
+    connection: connection
+  } do
+    name = "ct_forged\nforged entry"
+    StubRemote.put_tables([%{"name" => name, "row_count" => 1, "depends_on" => []}])
+
+    StubRemote.put_schema(name, %{
+      "table_name" => name,
+      "columns" => [column("code", "text", false)],
+      "primary_key" => ["code"]
+    })
+
+    view = open_table_details(conn, connection, name)
+    {_html, log} = with_log(fn -> render_click(view, "create_detail_table", %{}) end)
+
+    assert log =~ "Create table #{inspect(name)} failed"
+    refute log =~ "\nforged entry"
   end
 end

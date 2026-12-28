@@ -117,6 +117,14 @@ defmodule PhoenixKitSync.ErrorsTest do
       assert Errors.message("custom error message") == "custom error message"
     end
 
+    test "a database error reads as the database's own message" do
+      error = %Postgrex.Error{postgres: %{message: "relation \"items\" already exists"}}
+
+      assert Errors.message(error) == "relation \"items\" already exists"
+      # A peer is never told what the database said.
+      assert Errors.public_message(error) == Errors.message(:unexpected_response)
+    end
+
     test "unknown atom falls back to inspect/1 rather than crashing" do
       assert Errors.message(:something_never_defined) == ":something_never_defined"
     end
