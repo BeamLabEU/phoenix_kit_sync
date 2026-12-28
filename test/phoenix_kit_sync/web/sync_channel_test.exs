@@ -31,6 +31,15 @@ defmodule PhoenixKitSync.Web.SyncChannelTest do
       assert {:error, %{reason: "code_mismatch"}} =
                subscribe_and_join(socket, SyncChannel, "transfer:OTHERCOD")
     end
+
+    test "refuses to join once the session has ended", %{socket: socket, session: session} do
+      PhoenixKitSync.delete_session(session.code)
+
+      assert {:error, %{reason: "invalid_code"}} =
+               subscribe_and_join(socket, SyncChannel, "transfer:#{session.code}")
+
+      refute_receive {:sync, {:receiver_joined, _pid}}
+    end
   end
 
   describe "request:capabilities" do
@@ -45,6 +54,31 @@ defmodule PhoenixKitSync.Web.SyncChannelTest do
       assert is_binary(caps.version)
       assert "list_tables" in caps.features
     end
+  end
+
+  # The Send page lists a receiver only when the store already holds its pid.
+  test "a channel is on the session before the sender's page hears of the join", %{
+    socket: socket,
+    session: session
+  } do
+    {:ok, _reply, channel} = subscribe_and_join(socket, SyncChannel, "transfer:#{session.code}")
+
+    assert_receive {:sync, {:receiver_joined, pid}}
+    assert pid == channel.channel_pid
+    assert {:ok, %{channel_pid: ^pid}} = PhoenixKitSync.get_session(session.code)
+  end
+
+  test "a disconnect from the sender's page stops the channel", %{
+    socket: socket,
+    session: session
+  } do
+    {:ok, _reply, channel} = subscribe_and_join(socket, SyncChannel, "transfer:#{session.code}")
+    Process.unlink(channel.channel_pid)
+    ref = Process.monitor(channel.channel_pid)
+
+    send(channel.channel_pid, {:sync, :disconnect})
+
+    assert_receive {:DOWN, ^ref, :process, _pid, :normal}, 5_000
   end
 
   test "a joined channel stops serving when its session is removed", %{

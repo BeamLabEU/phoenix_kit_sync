@@ -135,6 +135,11 @@ defmodule PhoenixKitSync.Web.SyncWebsock do
   end
 
   @impl WebSock
+  def handle_info({:sync, :disconnect}, state) do
+    Logger.info("Sync.Websock: The sender ended this connection")
+    {:stop, :normal, state}
+  end
+
   def handle_info({:sync, message}, state) do
     # Handle messages from LiveView or other processes
     Logger.debug("Sync.Websock: Received internal message: #{inspect(message)}")
@@ -152,7 +157,7 @@ defmodule PhoenixKitSync.Web.SyncWebsock do
 
     # Notify sender's LiveView that receiver disconnected
     if state.session && state.session[:owner_pid] do
-      send(state.session.owner_pid, {:sync, :receiver_disconnected})
+      send(state.session.owner_pid, {:sync, {:receiver_disconnected, self()}})
     end
 
     :ok

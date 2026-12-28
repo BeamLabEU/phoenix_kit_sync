@@ -62,12 +62,6 @@ msgstr ""
 msgid "A connection already exists"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:218
-#: lib/phoenix_kit_sync/web/sender.ex:230
-#, elixir-autogen, elixir-format
-msgid "A receiver disconnected"
-msgstr ""
-
 #: lib/phoenix_kit_sync/web/connections_live.ex:1804
 #: lib/phoenix_kit_sync/web/connections_live.ex:1849
 #: lib/phoenix_kit_sync/web/connections_live.ex:2269
@@ -524,7 +518,7 @@ msgstr ""
 msgid "Direction"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:526
+#: lib/phoenix_kit_sync/web/sender.ex:469
 #, elixir-autogen, elixir-format
 msgid "Disconnect this receiver"
 msgstr ""
@@ -540,8 +534,8 @@ msgid "Disconnected from sender"
 msgstr ""
 
 #: lib/phoenix_kit_sync/web/receiver.ex:1096
-#: lib/phoenix_kit_sync/web/sender.ex:476
-#: lib/phoenix_kit_sync/web/sender.ex:524
+#: lib/phoenix_kit_sync/web/sender.ex:419
+#: lib/phoenix_kit_sync/web/sender.ex:467
 #, elixir-autogen, elixir-format
 msgid "Disconnecting…"
 msgstr ""
@@ -574,7 +568,7 @@ msgstr ""
 msgid "Enable it on the Modules page"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:479
+#: lib/phoenix_kit_sync/web/sender.ex:422
 #, elixir-autogen, elixir-format
 msgid "End All Sessions"
 msgstr ""
@@ -703,12 +697,12 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:317
+#: lib/phoenix_kit_sync/web/sender.ex:260
 #, elixir-autogen, elixir-format
 msgid "Generate Connection Code"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:314
+#: lib/phoenix_kit_sync/web/sender.ex:257
 #, elixir-autogen, elixir-format
 msgid "Generating…"
 msgstr ""
@@ -928,7 +922,7 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:398
+#: lib/phoenix_kit_sync/web/sender.ex:341
 #, elixir-autogen, elixir-format
 msgid "New Code"
 msgstr ""
@@ -1169,7 +1163,7 @@ msgstr ""
 msgid "Receiver"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:141
+#: lib/phoenix_kit_sync/web/sender.ex:642
 #, elixir-autogen, elixir-format
 msgid "Receiver disconnected"
 msgstr ""
@@ -1194,7 +1188,7 @@ msgstr ""
 msgid "Records Transferred"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:395
+#: lib/phoenix_kit_sync/web/sender.ex:338
 #, elixir-autogen, elixir-format
 msgid "Regenerating…"
 msgstr ""
@@ -1972,7 +1966,7 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:258
+#: lib/phoenix_kit_sync/web/sender.ex:201
 #, elixir-autogen, elixir-format
 msgid "Failed to generate code. Please try again."
 msgstr ""

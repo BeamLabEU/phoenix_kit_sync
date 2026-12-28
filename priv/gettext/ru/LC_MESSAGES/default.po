@@ -65,12 +65,6 @@ msgstr "-- Выберите таблицу --"
 msgid "A connection already exists"
 msgstr "Подключение уже существует"
 
-#: lib/phoenix_kit_sync/web/sender.ex:218
-#: lib/phoenix_kit_sync/web/sender.ex:230
-#, elixir-autogen, elixir-format
-msgid "A receiver disconnected"
-msgstr "Получатель отключился"
-
 #: lib/phoenix_kit_sync/web/connections_live.ex:1804
 #: lib/phoenix_kit_sync/web/connections_live.ex:1849
 #: lib/phoenix_kit_sync/web/connections_live.ex:2269
@@ -528,7 +522,7 @@ msgstr "Отличается"
 msgid "Direction"
 msgstr "Направление"
 
-#: lib/phoenix_kit_sync/web/sender.ex:526
+#: lib/phoenix_kit_sync/web/sender.ex:469
 #, elixir-autogen, elixir-format
 msgid "Disconnect this receiver"
 msgstr "Отключить этого получателя"
@@ -544,8 +538,8 @@ msgid "Disconnected from sender"
 msgstr "Отключено от отправителя"
 
 #: lib/phoenix_kit_sync/web/receiver.ex:1096
-#: lib/phoenix_kit_sync/web/sender.ex:476
-#: lib/phoenix_kit_sync/web/sender.ex:524
+#: lib/phoenix_kit_sync/web/sender.ex:419
+#: lib/phoenix_kit_sync/web/sender.ex:467
 #, elixir-autogen, elixir-format
 msgid "Disconnecting…"
 msgstr "Отключение…"
@@ -578,7 +572,7 @@ msgstr "Изменить подключение"
 msgid "Enable it on the Modules page"
 msgstr "Включите его на странице модулей"
 
-#: lib/phoenix_kit_sync/web/sender.ex:479
+#: lib/phoenix_kit_sync/web/sender.ex:422
 #, elixir-autogen, elixir-format
 msgid "End All Sessions"
 msgstr "Завершить все сеансы"
@@ -707,12 +701,12 @@ msgstr "Фильтр записей"
 msgid "From"
 msgstr "От"
 
-#: lib/phoenix_kit_sync/web/sender.ex:317
+#: lib/phoenix_kit_sync/web/sender.ex:260
 #, elixir-autogen, elixir-format
 msgid "Generate Connection Code"
 msgstr "Создать код подключения"
 
-#: lib/phoenix_kit_sync/web/sender.ex:314
+#: lib/phoenix_kit_sync/web/sender.ex:257
 #, elixir-autogen, elixir-format
 msgid "Generating…"
 msgstr "Создание…"
@@ -932,7 +926,7 @@ msgstr "Название *"
 msgid "Never"
 msgstr "Никогда"
 
-#: lib/phoenix_kit_sync/web/sender.ex:398
+#: lib/phoenix_kit_sync/web/sender.ex:341
 #, elixir-autogen, elixir-format
 msgid "New Code"
 msgstr "Новый код"
@@ -1175,7 +1169,7 @@ msgstr "Получено"
 msgid "Receiver"
 msgstr "Получатель"
 
-#: lib/phoenix_kit_sync/web/sender.ex:141
+#: lib/phoenix_kit_sync/web/sender.ex:642
 #, elixir-autogen, elixir-format
 msgid "Receiver disconnected"
 msgstr "Получатель отключился"
@@ -1200,7 +1194,7 @@ msgstr "Записи"
 msgid "Records Transferred"
 msgstr "Передано записей"
 
-#: lib/phoenix_kit_sync/web/sender.ex:395
+#: lib/phoenix_kit_sync/web/sender.ex:338
 #, elixir-autogen, elixir-format
 msgid "Regenerating…"
 msgstr "Создание нового токена…"
@@ -1978,7 +1972,7 @@ msgstr "Изменить %{name}"
 msgid "Untitled"
 msgstr "Без названия"
 
-#: lib/phoenix_kit_sync/web/sender.ex:258
+#: lib/phoenix_kit_sync/web/sender.ex:201
 #, elixir-autogen, elixir-format
 msgid "Failed to generate code. Please try again."
 msgstr "Не удалось создать код. Попробуйте ещё раз."
