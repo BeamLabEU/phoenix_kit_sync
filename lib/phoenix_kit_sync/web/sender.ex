@@ -577,9 +577,8 @@ defmodule PhoenixKitSync.Web.Sender do
 
   defp format_datetime(nil), do: nil
 
-  defp format_datetime(%DateTime{} = dt) do
-    Calendar.strftime(dt, "%Y-%m-%d %H:%M:%S UTC")
-  end
+  # The site's time zone and formats (this card has no viewer of its own).
+  defp format_datetime(%DateTime{} = dt), do: UtilsDate.for_viewer(dt, nil, seconds: true)
 
   defp format_datetime(_), do: nil
 

@@ -11,48 +11,48 @@
 msgid ""
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2742
+#: lib/phoenix_kit_sync/web/connections_live.ex:2740
 #, elixir-autogen, elixir-format
 msgid "%{count} diff"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:541
+#: lib/phoenix_kit_sync/web/history.ex:518
 #, elixir-autogen, elixir-format
 msgid "%{count} requested"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2778
+#: lib/phoenix_kit_sync/web/connections_live.ex:2776
 #, elixir-autogen, elixir-format
 msgid "%{count} table selected"
 msgid_plural "%{count} tables selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_sync/web/history.ex:380
+#: lib/phoenix_kit_sync/web/history.ex:382
 #, elixir-autogen, elixir-format
 msgid "%{count} transfer found"
 msgid_plural "%{count} transfers found"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_sync/web/history.ex:306
+#: lib/phoenix_kit_sync/web/history.ex:308
 #, elixir-autogen, elixir-format
 msgid "%{count} transfer pending approval"
 msgid_plural "%{count} transfers pending approval"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2600
+#: lib/phoenix_kit_sync/web/connections_live.ex:2598
 #, elixir-autogen, elixir-format
 msgid "%{selected} of %{total} selected"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2911
+#: lib/phoenix_kit_sync/web/connections_live.ex:2909
 #, elixir-autogen, elixir-format
 msgid "%{table} (%{count} records)"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2905
+#: lib/phoenix_kit_sync/web/connections_live.ex:2903
 #, elixir-autogen, elixir-format
 msgid "-- Select a table --"
 msgstr ""
@@ -62,26 +62,26 @@ msgstr ""
 msgid "A connection already exists"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1804
-#: lib/phoenix_kit_sync/web/connections_live.ex:1849
-#: lib/phoenix_kit_sync/web/connections_live.ex:2269
+#: lib/phoenix_kit_sync/web/connections_live.ex:1805
+#: lib/phoenix_kit_sync/web/connections_live.ex:1848
+#: lib/phoenix_kit_sync/web/connections_live.ex:2267
 #: lib/phoenix_kit_sync/web/history.ex:398
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1891
+#: lib/phoenix_kit_sync/web/connections_live.ex:1889
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:338
-#: lib/phoenix_kit_sync/web/history.ex:356
+#: lib/phoenix_kit_sync/web/history.ex:340
+#: lib/phoenix_kit_sync/web/history.ex:358
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1767
+#: lib/phoenix_kit_sync/web/connections_live.ex:1769
 #, elixir-autogen, elixir-format
 msgid "All Connections"
 msgstr ""
@@ -91,12 +91,12 @@ msgstr ""
 msgid "All connections use token-based authentication."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3035
+#: lib/phoenix_kit_sync/web/connections_live.ex:3033
 #, elixir-autogen, elixir-format
 msgid "All records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2077
+#: lib/phoenix_kit_sync/web/connections_live.ex:2075
 #, elixir-autogen, elixir-format
 msgid "Allow remote site to pull data from here"
 msgstr ""
@@ -116,19 +116,19 @@ msgstr ""
 msgid "Another site creates a connection to you"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1909
+#: lib/phoenix_kit_sync/web/connections_live.ex:1907
 #, elixir-autogen, elixir-format
 msgid "Append"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:37
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:32
 #, elixir-autogen, elixir-format
 msgid "Append (new IDs)"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1994
-#: lib/phoenix_kit_sync/web/connections_live.ex:1997
-#: lib/phoenix_kit_sync/web/history.ex:705
+#: lib/phoenix_kit_sync/web/connections_live.ex:1992
+#: lib/phoenix_kit_sync/web/connections_live.ex:1995
+#: lib/phoenix_kit_sync/web/history.ex:691
 #, elixir-autogen, elixir-format
 msgid "Approve"
 msgstr ""
@@ -138,28 +138,28 @@ msgstr ""
 msgid "Approve it, then use it to sync data from their site"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:726
+#: lib/phoenix_kit_sync/web/history.ex:710
 #, elixir-autogen, elixir-format
 msgid "Approved"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1992
-#: lib/phoenix_kit_sync/web/history.ex:702
+#: lib/phoenix_kit_sync/web/connections_live.ex:1990
+#: lib/phoenix_kit_sync/web/history.ex:688
 #, elixir-autogen, elixir-format
 msgid "Approving…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2319
+#: lib/phoenix_kit_sync/web/connections_live.ex:2317
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete this connection?"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1974
+#: lib/phoenix_kit_sync/web/connections_live.ex:1972
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete this connection? You will need to set it up again."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2307
+#: lib/phoenix_kit_sync/web/connections_live.ex:2305
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to revoke this connection?"
 msgstr ""
@@ -174,34 +174,34 @@ msgstr ""
 msgid "As a Sender"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2453
+#: lib/phoenix_kit_sync/web/connections_live.ex:2451
 #, elixir-autogen, elixir-format
 msgid "Auto-retried %{count} time to resolve dependencies"
 msgid_plural "Auto-retried %{count} times to resolve dependencies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2328
+#: lib/phoenix_kit_sync/web/connections_live.ex:2326
 #, elixir-autogen, elixir-format
 msgid "Back to List"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:590
+#: lib/phoenix_kit_sync/web/history.ex:576
 #, elixir-autogen, elixir-format
 msgid "Bytes"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2240
+#: lib/phoenix_kit_sync/web/connections_live.ex:2238
 #, elixir-autogen, elixir-format
 msgid "Bytes Transferred"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2166
+#: lib/phoenix_kit_sync/web/connections_live.ex:2164
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:731
+#: lib/phoenix_kit_sync/web/history.ex:715
 #, elixir-autogen, elixir-format
 msgid "Cancelled"
 msgstr ""
@@ -211,7 +211,7 @@ msgstr ""
 msgid "Cannot start"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2647
+#: lib/phoenix_kit_sync/web/connections_live.ex:2645
 #, elixir-autogen, elixir-format
 msgid "Checksum"
 msgstr ""
@@ -221,87 +221,88 @@ msgstr ""
 msgid "Choose a conflict strategy when importing"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:375
+#: lib/phoenix_kit_sync/web/history.ex:377
 #, elixir-autogen, elixir-format
 msgid "Clear Filters"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2354
-#: lib/phoenix_kit_sync/web/history.ex:709
+#: lib/phoenix_kit_sync/web/connections_live.ex:2352
+#: lib/phoenix_kit_sync/web/history.ex:542
+#: lib/phoenix_kit_sync/web/history.ex:695
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2961
+#: lib/phoenix_kit_sync/web/connections_live.ex:2959
 #, elixir-autogen, elixir-format
 msgid "Column"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1314
+#: lib/phoenix_kit_sync/web/connections_live.ex:1316
 #, elixir-autogen, elixir-format
 msgid "Columns not in the local table: %{columns}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:670
-#: lib/phoenix_kit_sync/web/history.ex:729
+#: lib/phoenix_kit_sync/web/history.ex:656
+#: lib/phoenix_kit_sync/web/history.ex:713
 #, elixir-autogen, elixir-format
 msgid "Completed"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2222
-#: lib/phoenix_kit_sync/web/connections_live.ex:3164
-#: lib/phoenix_kit_sync/web/history.ex:633
+#: lib/phoenix_kit_sync/web/connections_live.ex:2220
+#: lib/phoenix_kit_sync/web/connections_live.ex:3162
+#: lib/phoenix_kit_sync/web/history.ex:619
 #, elixir-autogen, elixir-format
 msgid "Conflict Strategy"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2611
+#: lib/phoenix_kit_sync/web/connections_live.ex:2609
 #, elixir-autogen, elixir-format
 msgid "Conflict:"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1043
+#: lib/phoenix_kit_sync/web/receiver.ex:1036
 #, elixir-autogen, elixir-format
 msgid "Connect"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1041
+#: lib/phoenix_kit_sync/web/receiver.ex:1034
 #, elixir-autogen, elixir-format
 msgid "Connecting…"
 msgstr ""
 
 #: lib/phoenix_kit_sync/web/history.ex:396
-#: lib/phoenix_kit_sync/web/history.ex:618
+#: lib/phoenix_kit_sync/web/history.ex:604
 #, elixir-autogen, elixir-format
 msgid "Connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1206
+#: lib/phoenix_kit_sync/web/connections_live.ex:1208
 #, elixir-autogen, elixir-format
 msgid "Connection '%{name}' suspended — remote site reports it no longer exists. You can delete it or reactivate and re-verify."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:327
+#: lib/phoenix_kit_sync/web/connections_live.ex:329
 #, elixir-autogen, elixir-format
 msgid "Connection approved"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:552
+#: lib/phoenix_kit_sync/web/receiver.ex:548
 #, elixir-autogen, elixir-format
 msgid "Connection closed"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1649
+#: lib/phoenix_kit_sync/web/connections_live.ex:1651
 #, elixir-autogen, elixir-format
 msgid "Connection created successfully"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:428
+#: lib/phoenix_kit_sync/web/connections_live.ex:430
 #, elixir-autogen, elixir-format
 msgid "Connection deleted"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:61
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:56
 #, elixir-autogen, elixir-format
 msgid "Connection failed: %{reason}"
 msgstr ""
@@ -316,28 +317,28 @@ msgstr ""
 msgid "Connection is not active"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:139
-#: lib/phoenix_kit_sync/web/connections_live.ex:171
+#: lib/phoenix_kit_sync/web/connections_live.ex:141
+#: lib/phoenix_kit_sync/web/connections_live.ex:173
 #, elixir-autogen, elixir-format
 msgid "Connection not found"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:371
+#: lib/phoenix_kit_sync/web/connections_live.ex:373
 #, elixir-autogen, elixir-format
 msgid "Connection reactivated"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:396
+#: lib/phoenix_kit_sync/web/connections_live.ex:398
 #, elixir-autogen, elixir-format
 msgid "Connection revoked"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:427
+#: lib/phoenix_kit_sync/web/connections_live.ex:429
 #, elixir-autogen, elixir-format
 msgid "Connection severed"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:349
+#: lib/phoenix_kit_sync/web/connections_live.ex:351
 #, elixir-autogen, elixir-format
 msgid "Connection suspended"
 msgstr ""
@@ -352,30 +353,30 @@ msgstr ""
 msgid "Connection timed out while joining"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:41
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:36
 #, elixir-autogen, elixir-format
 msgid "Connection timed out. Please check the URL and code."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:52
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:47
 #, elixir-autogen, elixir-format
 msgid "Connection timed out. Please try again."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1662
+#: lib/phoenix_kit_sync/web/connections_live.ex:1664
 #, elixir-autogen, elixir-format
 msgid "Connection updated successfully"
 msgstr ""
 
 #: lib/phoenix_kit_sync.ex:276
-#: lib/phoenix_kit_sync/web/connections_live.ex:1688
-#: lib/phoenix_kit_sync/web/connections_live.ex:3282
-#: lib/phoenix_kit_sync/web/connections_live.ex:3313
+#: lib/phoenix_kit_sync/web/connections_live.ex:1690
+#: lib/phoenix_kit_sync/web/connections_live.ex:3261
+#: lib/phoenix_kit_sync/web/connections_live.ex:3292
 #, elixir-autogen, elixir-format
 msgid "Connections"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:46
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:41
 #, elixir-autogen, elixir-format
 msgid "Could not connect to sender. Please check the URL."
 msgstr ""
@@ -385,12 +386,12 @@ msgstr ""
 msgid "Could not connect to the remote site"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:49
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:44
 #, elixir-autogen, elixir-format
 msgid "Could not find the sender's server. Please check the URL."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:663
+#: lib/phoenix_kit_sync/web/receiver.ex:650
 #, elixir-autogen, elixir-format
 msgid "Could not get schema for %{table}, table won't be auto-created"
 msgstr ""
@@ -400,12 +401,12 @@ msgstr ""
 msgid "Could not resolve the remote site's domain"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2169
+#: lib/phoenix_kit_sync/web/connections_live.ex:2167
 #, elixir-autogen, elixir-format
 msgid "Create Connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3016
+#: lib/phoenix_kit_sync/web/connections_live.ex:3014
 #, elixir-autogen, elixir-format
 msgid "Create Table"
 msgstr ""
@@ -420,13 +421,13 @@ msgstr ""
 msgid "Create connections to share your data with other sites. Incoming connections appear when a remote site connects, and wait for your approval unless this site accepts them automatically."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:597
-#: lib/phoenix_kit_sync/web/history.ex:659
+#: lib/phoenix_kit_sync/web/history.ex:583
+#: lib/phoenix_kit_sync/web/history.ex:645
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3014
+#: lib/phoenix_kit_sync/web/connections_live.ex:3012
 #, elixir-autogen, elixir-format
 msgid "Creating…"
 msgstr ""
@@ -436,7 +437,7 @@ msgstr ""
 msgid "DB Sync"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1698
+#: lib/phoenix_kit_sync/web/connections_live.ex:1700
 #, elixir-autogen, elixir-format
 msgid "DB Sync module is disabled."
 msgstr ""
@@ -446,54 +447,54 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2964
+#: lib/phoenix_kit_sync/web/connections_live.ex:2962
 #, elixir-autogen, elixir-format
 msgid "Default"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2129
+#: lib/phoenix_kit_sync/web/connections_live.ex:2127
 #, elixir-autogen, elixir-format
 msgid "Default Conflict Strategy"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2321
+#: lib/phoenix_kit_sync/web/connections_live.ex:2319
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1972
-#: lib/phoenix_kit_sync/web/connections_live.ex:1981
+#: lib/phoenix_kit_sync/web/connections_live.ex:1970
+#: lib/phoenix_kit_sync/web/connections_live.ex:1979
 #, elixir-autogen, elixir-format
 msgid "Delete connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1967
-#: lib/phoenix_kit_sync/web/connections_live.ex:2317
+#: lib/phoenix_kit_sync/web/connections_live.ex:1965
+#: lib/phoenix_kit_sync/web/connections_live.ex:2315
 #, elixir-autogen, elixir-format
 msgid "Deleting…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:727
+#: lib/phoenix_kit_sync/web/history.ex:711
 #, elixir-autogen, elixir-format
 msgid "Denied"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:651
+#: lib/phoenix_kit_sync/web/history.ex:637
 #, elixir-autogen, elixir-format
 msgid "Denied: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:695
+#: lib/phoenix_kit_sync/web/history.ex:681
 #, elixir-autogen, elixir-format
 msgid "Deny"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:693
+#: lib/phoenix_kit_sync/web/history.ex:679
 #, elixir-autogen, elixir-format
 msgid "Denying…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2590
+#: lib/phoenix_kit_sync/web/connections_live.ex:2588
 #, elixir-autogen, elixir-format
 msgid "Deselect All"
 msgstr ""
@@ -504,16 +505,16 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2764
+#: lib/phoenix_kit_sync/web/connections_live.ex:2762
 #, elixir-autogen, elixir-format
 msgid "Different"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2071
-#: lib/phoenix_kit_sync/web/connections_live.ex:2208
-#: lib/phoenix_kit_sync/web/history.ex:334
+#: lib/phoenix_kit_sync/web/connections_live.ex:2069
+#: lib/phoenix_kit_sync/web/connections_live.ex:2206
+#: lib/phoenix_kit_sync/web/history.ex:336
 #: lib/phoenix_kit_sync/web/history.ex:392
-#: lib/phoenix_kit_sync/web/history.ex:568
+#: lib/phoenix_kit_sync/web/history.ex:554
 #, elixir-autogen, elixir-format
 msgid "Direction"
 msgstr ""
@@ -528,20 +529,20 @@ msgstr ""
 msgid "Disconnected"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:532
+#: lib/phoenix_kit_sync/web/receiver.ex:527
 #, elixir-autogen, elixir-format
 msgid "Disconnected from sender"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1096
+#: lib/phoenix_kit_sync/web/receiver.ex:1089
 #: lib/phoenix_kit_sync/web/sender.ex:419
 #: lib/phoenix_kit_sync/web/sender.ex:467
 #, elixir-autogen, elixir-format
 msgid "Disconnecting…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2525
-#: lib/phoenix_kit_sync/web/connections_live.ex:2894
+#: lib/phoenix_kit_sync/web/connections_live.ex:2523
+#: lib/phoenix_kit_sync/web/connections_live.ex:2892
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr ""
@@ -551,14 +552,14 @@ msgstr ""
 msgid "Download limit reached"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1957
-#: lib/phoenix_kit_sync/web/connections_live.ex:1960
-#: lib/phoenix_kit_sync/web/connections_live.ex:2198
+#: lib/phoenix_kit_sync/web/connections_live.ex:1955
+#: lib/phoenix_kit_sync/web/connections_live.ex:1958
+#: lib/phoenix_kit_sync/web/connections_live.ex:2196
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2050
+#: lib/phoenix_kit_sync/web/connections_live.ex:2048
 #, elixir-autogen, elixir-format
 msgid "Edit Connection"
 msgstr ""
@@ -573,7 +574,7 @@ msgstr ""
 msgid "End All Sessions"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3064
+#: lib/phoenix_kit_sync/web/connections_live.ex:3062
 #, elixir-autogen, elixir-format
 msgid "Enter IDs (e.g., 1,2,3)"
 msgstr ""
@@ -583,96 +584,96 @@ msgstr ""
 msgid "Enter the remote site's URL"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1898
+#: lib/phoenix_kit_sync/web/connections_live.ex:1896
 #, elixir-autogen, elixir-format
 msgid "Error"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2469
-#: lib/phoenix_kit_sync/web/connections_live.ex:2839
+#: lib/phoenix_kit_sync/web/connections_live.ex:2467
+#: lib/phoenix_kit_sync/web/connections_live.ex:2837
 #, elixir-autogen, elixir-format
 msgid "Errors"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1894
-#: lib/phoenix_kit_sync/web/history.ex:732
+#: lib/phoenix_kit_sync/web/connections_live.ex:1892
+#: lib/phoenix_kit_sync/web/history.ex:716
 #, elixir-autogen, elixir-format
 msgid "Expired"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:609
-#: lib/phoenix_kit_sync/web/history.ex:730
+#: lib/phoenix_kit_sync/web/history.ex:595
+#: lib/phoenix_kit_sync/web/history.ex:714
 #, elixir-autogen, elixir-format
 msgid "Failed"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:333
+#: lib/phoenix_kit_sync/web/connections_live.ex:335
 #, elixir-autogen, elixir-format
 msgid "Failed to approve connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:214
+#: lib/phoenix_kit_sync/web/history.ex:216
 #, elixir-autogen, elixir-format
 msgid "Failed to approve transfer"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:705
-#: lib/phoenix_kit_sync/web/receiver.ex:410
+#: lib/phoenix_kit_sync/web/connections_live.ex:707
+#: lib/phoenix_kit_sync/web/receiver.ex:407
 #, elixir-autogen, elixir-format
 msgid "Failed to create table: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:439
+#: lib/phoenix_kit_sync/web/connections_live.ex:441
 #, elixir-autogen, elixir-format
 msgid "Failed to delete connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:239
+#: lib/phoenix_kit_sync/web/history.ex:241
 #, elixir-autogen, elixir-format
 msgid "Failed to deny transfer"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:842
+#: lib/phoenix_kit_sync/web/receiver.ex:829
 #, elixir-autogen, elixir-format
 msgid "Failed to fetch records from %{table}: %{error}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:812
+#: lib/phoenix_kit_sync/web/connections_live.ex:814
 #, elixir-autogen, elixir-format
 msgid "Failed to fetch tables: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:920
+#: lib/phoenix_kit_sync/web/connections_live.ex:922
 #, elixir-autogen, elixir-format
 msgid "Failed to load preview: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:690
+#: lib/phoenix_kit_sync/web/receiver.ex:677
 #, elixir-autogen, elixir-format
 msgid "Failed to load schema for %{table}: %{error}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:860
+#: lib/phoenix_kit_sync/web/connections_live.ex:862
 #, elixir-autogen, elixir-format
 msgid "Failed to load schema: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:869
+#: lib/phoenix_kit_sync/web/receiver.ex:856
 #, elixir-autogen, elixir-format
 msgid "Failed to load tables: %{error}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:377
+#: lib/phoenix_kit_sync/web/connections_live.ex:379
 #, elixir-autogen, elixir-format
 msgid "Failed to reactivate connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:402
+#: lib/phoenix_kit_sync/web/connections_live.ex:404
 #, elixir-autogen, elixir-format
 msgid "Failed to revoke connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:355
+#: lib/phoenix_kit_sync/web/connections_live.ex:357
 #, elixir-autogen, elixir-format
 msgid "Failed to suspend connection"
 msgstr ""
@@ -682,17 +683,17 @@ msgstr ""
 msgid "Fetch failed"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2435
+#: lib/phoenix_kit_sync/web/connections_live.ex:2433
 #, elixir-autogen, elixir-format
 msgid "Fetching available tables…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3024
+#: lib/phoenix_kit_sync/web/connections_live.ex:3022
 #, elixir-autogen, elixir-format
 msgid "Filter Records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3074
+#: lib/phoenix_kit_sync/web/connections_live.ex:3072
 #, elixir-autogen, elixir-format
 msgid "From"
 msgstr ""
@@ -708,7 +709,7 @@ msgid "Generating…"
 msgstr ""
 
 #: lib/phoenix_kit_sync.ex:277
-#: lib/phoenix_kit_sync/web/history.ex:45
+#: lib/phoenix_kit_sync/web/history.ex:47
 #, elixir-autogen, elixir-format
 msgid "History"
 msgstr ""
@@ -718,7 +719,7 @@ msgstr ""
 msgid "How Cross-Site Connections Work"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3055
+#: lib/phoenix_kit_sync/web/connections_live.ex:3053
 #, elixir-autogen, elixir-format
 msgid "ID Range"
 msgstr ""
@@ -728,14 +729,14 @@ msgstr ""
 msgid "IP address not in whitelist"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2126
-#: lib/phoenix_kit_sync/web/connections_live.ex:2219
+#: lib/phoenix_kit_sync/web/connections_live.ex:2124
+#: lib/phoenix_kit_sync/web/connections_live.ex:2217
 #, elixir-autogen, elixir-format
 msgid "Import Settings"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2467
-#: lib/phoenix_kit_sync/web/connections_live.ex:2837
+#: lib/phoenix_kit_sync/web/connections_live.ex:2465
+#: lib/phoenix_kit_sync/web/connections_live.ex:2835
 #, elixir-autogen, elixir-format
 msgid "Imported"
 msgstr ""
@@ -745,17 +746,17 @@ msgstr ""
 msgid "Importing this table failed; see the server log for details"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:728
+#: lib/phoenix_kit_sync/web/history.ex:712
 #, elixir-autogen, elixir-format
 msgid "In Progress"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1770
+#: lib/phoenix_kit_sync/web/connections_live.ex:1772
 #, elixir-autogen, elixir-format
 msgid "Incoming Only"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2081
+#: lib/phoenix_kit_sync/web/connections_live.ex:2079
 #, elixir-autogen, elixir-format
 msgid "Incoming connections appear when a remote site connects"
 msgstr ""
@@ -815,41 +816,41 @@ msgstr ""
 msgid "Invalid table name"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2247
+#: lib/phoenix_kit_sync/web/connections_live.ex:2245
 #, elixir-autogen, elixir-format
 msgid "Last Connected"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2257
+#: lib/phoenix_kit_sync/web/connections_live.ex:2255
 #, elixir-autogen, elixir-format
 msgid "Last Transfer"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1895
+#: lib/phoenix_kit_sync/web/connections_live.ex:1893
 #, elixir-autogen, elixir-format
 msgid "Loading"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2925
+#: lib/phoenix_kit_sync/web/connections_live.ex:2923
 #, elixir-autogen, elixir-format
 msgid "Loading table schema…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1934
-#: lib/phoenix_kit_sync/web/connections_live.ex:2393
-#: lib/phoenix_kit_sync/web/connections_live.ex:2420
-#: lib/phoenix_kit_sync/web/connections_live.ex:3097
+#: lib/phoenix_kit_sync/web/connections_live.ex:1932
+#: lib/phoenix_kit_sync/web/connections_live.ex:2391
+#: lib/phoenix_kit_sync/web/connections_live.ex:2418
+#: lib/phoenix_kit_sync/web/connections_live.ex:3095
 #, elixir-autogen, elixir-format
 msgid "Loading…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2571
-#: lib/phoenix_kit_sync/web/connections_live.ex:2645
+#: lib/phoenix_kit_sync/web/connections_live.ex:2569
+#: lib/phoenix_kit_sync/web/connections_live.ex:2643
 #, elixir-autogen, elixir-format
 msgid "Local"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2942
+#: lib/phoenix_kit_sync/web/connections_live.ex:2940
 #, elixir-autogen, elixir-format
 msgid "Local:"
 msgstr ""
@@ -860,28 +861,28 @@ msgstr ""
 msgid "Manage Connections"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1690
+#: lib/phoenix_kit_sync/web/connections_live.ex:1692
 #, elixir-autogen, elixir-format
 msgid "Manage permanent connections for data sync"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2734
-#: lib/phoenix_kit_sync/web/connections_live.ex:2769
+#: lib/phoenix_kit_sync/web/connections_live.ex:2732
+#: lib/phoenix_kit_sync/web/connections_live.ex:2767
 #, elixir-autogen, elixir-format
 msgid "Match"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1908
+#: lib/phoenix_kit_sync/web/connections_live.ex:1906
 #, elixir-autogen, elixir-format
 msgid "Merge"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2156
+#: lib/phoenix_kit_sync/web/connections_live.ex:2154
 #, elixir-autogen, elixir-format
 msgid "Merge - Combine with existing records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:36
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:31
 #, elixir-autogen, elixir-format
 msgid "Merge data"
 msgstr ""
@@ -901,23 +902,23 @@ msgstr ""
 msgid "Missing session code"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2744
+#: lib/phoenix_kit_sync/web/connections_live.ex:2742
 #, elixir-autogen, elixir-format
 msgid "Modified"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1801
+#: lib/phoenix_kit_sync/web/connections_live.ex:1802
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2064
+#: lib/phoenix_kit_sync/web/connections_live.ex:2062
 #, elixir-autogen, elixir-format
 msgid "Name *"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2252
-#: lib/phoenix_kit_sync/web/connections_live.ex:2262
+#: lib/phoenix_kit_sync/web/connections_live.ex:2250
+#: lib/phoenix_kit_sync/web/connections_live.ex:2260
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr ""
@@ -927,23 +928,23 @@ msgstr ""
 msgid "New Code"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1776
-#: lib/phoenix_kit_sync/web/connections_live.ex:2048
+#: lib/phoenix_kit_sync/web/connections_live.ex:1778
+#: lib/phoenix_kit_sync/web/connections_live.ex:2046
 #, elixir-autogen, elixir-format
 msgid "New Connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3288
+#: lib/phoenix_kit_sync/web/connections_live.ex:3267
 #, elixir-autogen, elixir-format
 msgid "New connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2946
+#: lib/phoenix_kit_sync/web/connections_live.ex:2944
 #, elixir-autogen, elixir-format
 msgid "New table"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2759
+#: lib/phoenix_kit_sync/web/connections_live.ex:2757
 #, elixir-autogen, elixir-format
 msgid "New tables"
 msgstr ""
@@ -953,22 +954,22 @@ msgstr ""
 msgid "No incoming connections configured"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1794
+#: lib/phoenix_kit_sync/web/connections_live.ex:1796
 #, elixir-autogen, elixir-format
 msgid "No outgoing connections configured"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3156
+#: lib/phoenix_kit_sync/web/connections_live.ex:3154
 #, elixir-autogen, elixir-format
 msgid "No records match your filter criteria."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:416
+#: lib/phoenix_kit_sync/web/receiver.ex:413
 #, elixir-autogen, elixir-format
 msgid "No table selected or schema not loaded"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2560
+#: lib/phoenix_kit_sync/web/connections_live.ex:2558
 #, elixir-autogen, elixir-format
 msgid "No tables available for sync"
 msgstr ""
@@ -978,13 +979,13 @@ msgstr ""
 msgid "No transfers found"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:186
+#: lib/phoenix_kit_sync/web/receiver.ex:183
 #, elixir-autogen, elixir-format
 msgid "Not connected to sender"
 msgstr ""
 
 #: lib/phoenix_kit_sync/errors.ex:171
-#: lib/phoenix_kit_sync/web/connections_live.ex:1897
+#: lib/phoenix_kit_sync/web/connections_live.ex:1895
 #, elixir-autogen, elixir-format
 msgid "Not found"
 msgstr ""
@@ -1009,12 +1010,12 @@ msgstr ""
 msgid "Not pulled: this table does not exist on this site. Create it from the Precise Transfer tab first"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2963
+#: lib/phoenix_kit_sync/web/connections_live.ex:2961
 #, elixir-autogen, elixir-format
 msgid "Nullable"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1896
+#: lib/phoenix_kit_sync/web/connections_live.ex:1894
 #, elixir-autogen, elixir-format
 msgid "Offline"
 msgstr ""
@@ -1024,7 +1025,7 @@ msgstr ""
 msgid "Once it accepts, it can pull data from your tables"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1768
+#: lib/phoenix_kit_sync/web/connections_live.ex:1770
 #, elixir-autogen, elixir-format
 msgid "Outgoing Only"
 msgstr ""
@@ -1039,27 +1040,27 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1907
+#: lib/phoenix_kit_sync/web/connections_live.ex:1905
 #, elixir-autogen, elixir-format
 msgid "Overwrite"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2148
+#: lib/phoenix_kit_sync/web/connections_live.ex:2146
 #, elixir-autogen, elixir-format
 msgid "Overwrite - Replace existing records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:35
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:30
 #, elixir-autogen, elixir-format
 msgid "Overwrite existing"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2973
+#: lib/phoenix_kit_sync/web/connections_live.ex:2971
 #, elixir-autogen, elixir-format
 msgid "PK"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:481
+#: lib/phoenix_kit_sync/web/history.ex:469
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
 msgstr ""
@@ -1069,58 +1070,58 @@ msgstr ""
 msgid "Password required"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1890
-#: lib/phoenix_kit_sync/web/history.ex:724
+#: lib/phoenix_kit_sync/web/connections_live.ex:1888
+#: lib/phoenix_kit_sync/web/history.ex:708
 #, elixir-autogen, elixir-format
 msgid "Pending"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:725
+#: lib/phoenix_kit_sync/web/history.ex:709
 #, elixir-autogen, elixir-format
 msgid "Pending Approval"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:456
+#: lib/phoenix_kit_sync/web/receiver.ex:453
 #, elixir-autogen, elixir-format
 msgid "Please select a table first"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:577
-#: lib/phoenix_kit_sync/web/receiver.ex:242
+#: lib/phoenix_kit_sync/web/connections_live.ex:579
+#: lib/phoenix_kit_sync/web/receiver.ex:239
 #, elixir-autogen, elixir-format
 msgid "Please select at least one table"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2551
+#: lib/phoenix_kit_sync/web/connections_live.ex:2549
 #, elixir-autogen, elixir-format
 msgid "Preparing…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3117
+#: lib/phoenix_kit_sync/web/connections_live.ex:3115
 #, elixir-autogen, elixir-format
 msgid "Preview (%{count} matching record)"
 msgid_plural "Preview (%{count} matching records)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2549
+#: lib/phoenix_kit_sync/web/connections_live.ex:2547
 #, elixir-autogen, elixir-format
 msgid "Processing:"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2065
+#: lib/phoenix_kit_sync/web/connections_live.ex:2063
 #, elixir-autogen, elixir-format
 msgid "Production Server"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2791
+#: lib/phoenix_kit_sync/web/connections_live.ex:2789
 #, elixir-autogen, elixir-format
 msgid "Pull %{count} Table"
 msgid_plural "Pull %{count} Tables"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2350
+#: lib/phoenix_kit_sync/web/connections_live.ex:2348
 #, elixir-autogen, elixir-format
 msgid "Pull data from"
 msgstr ""
@@ -1130,20 +1131,20 @@ msgstr ""
 msgid "Pulling this table failed; see the server log for details"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2022
-#: lib/phoenix_kit_sync/web/connections_live.ex:2025
-#: lib/phoenix_kit_sync/web/connections_live.ex:2294
+#: lib/phoenix_kit_sync/web/connections_live.ex:2020
+#: lib/phoenix_kit_sync/web/connections_live.ex:2023
+#: lib/phoenix_kit_sync/web/connections_live.ex:2292
 #, elixir-autogen, elixir-format
 msgid "Reactivate"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2020
-#: lib/phoenix_kit_sync/web/connections_live.ex:2291
+#: lib/phoenix_kit_sync/web/connections_live.ex:2018
+#: lib/phoenix_kit_sync/web/connections_live.ex:2289
 #, elixir-autogen, elixir-format
 msgid "Reactivating…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:686
+#: lib/phoenix_kit_sync/web/history.ex:672
 #, elixir-autogen, elixir-format
 msgid "Reason (optional)"
 msgstr ""
@@ -1153,22 +1154,22 @@ msgstr ""
 msgid "Receive Data"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:737
+#: lib/phoenix_kit_sync/web/history.ex:721
 #, elixir-autogen, elixir-format
 msgid "Received"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1903
+#: lib/phoenix_kit_sync/web/connections_live.ex:1901
 #, elixir-autogen, elixir-format
 msgid "Receiver"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/sender.ex:642
+#: lib/phoenix_kit_sync/web/sender.ex:641
 #, elixir-autogen, elixir-format
 msgid "Receiver disconnected"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2566
+#: lib/phoenix_kit_sync/web/connections_live.ex:2564
 #, elixir-autogen, elixir-format
 msgid "Record counts:"
 msgstr ""
@@ -1183,7 +1184,7 @@ msgstr ""
 msgid "Records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2236
+#: lib/phoenix_kit_sync/web/connections_live.ex:2234
 #, elixir-autogen, elixir-format
 msgid "Records Transferred"
 msgstr ""
@@ -1203,22 +1204,22 @@ msgstr ""
 msgid "Request timed out"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:582
+#: lib/phoenix_kit_sync/web/history.ex:568
 #, elixir-autogen, elixir-format
 msgid "Requested"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:629
+#: lib/phoenix_kit_sync/web/history.ex:615
 #, elixir-autogen, elixir-format
 msgid "Requester IP"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2396
+#: lib/phoenix_kit_sync/web/connections_live.ex:2394
 #, elixir-autogen, elixir-format
 msgid "Retry"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2535
+#: lib/phoenix_kit_sync/web/connections_live.ex:2533
 #, elixir-autogen, elixir-format
 msgid "Retry pass %{pass} — %{current}/%{total}"
 msgstr ""
@@ -1229,32 +1230,32 @@ msgstr ""
 msgid "Review"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2309
+#: lib/phoenix_kit_sync/web/connections_live.ex:2307
 #, elixir-autogen, elixir-format
 msgid "Revoke"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1893
+#: lib/phoenix_kit_sync/web/connections_live.ex:1891
 #, elixir-autogen, elixir-format
 msgid "Revoked"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:387
+#: lib/phoenix_kit_sync/web/connections_live.ex:389
 #, elixir-autogen, elixir-format
 msgid "Revoked by admin"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2305
+#: lib/phoenix_kit_sync/web/connections_live.ex:2303
 #, elixir-autogen, elixir-format
 msgid "Revoking…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2169
+#: lib/phoenix_kit_sync/web/connections_live.ex:2167
 #, elixir-autogen, elixir-format
 msgid "Save Changes"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2168
+#: lib/phoenix_kit_sync/web/connections_live.ex:2166
 #, elixir-autogen, elixir-format
 msgid "Saving…"
 msgstr ""
@@ -1264,27 +1265,27 @@ msgstr ""
 msgid "Security:"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2583
+#: lib/phoenix_kit_sync/web/connections_live.ex:2581
 #, elixir-autogen, elixir-format
 msgid "Select All"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2597
+#: lib/phoenix_kit_sync/web/connections_live.ex:2595
 #, elixir-autogen, elixir-format
 msgid "Select Different"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2901
+#: lib/phoenix_kit_sync/web/connections_live.ex:2899
 #, elixir-autogen, elixir-format
 msgid "Select Table"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3200
+#: lib/phoenix_kit_sync/web/connections_live.ex:3198
 #, elixir-autogen, elixir-format
 msgid "Select a table above to view details and transfer options"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2802
+#: lib/phoenix_kit_sync/web/connections_live.ex:2800
 #, elixir-autogen, elixir-format
 msgid "Selected"
 msgstr ""
@@ -1294,34 +1295,34 @@ msgstr ""
 msgid "Send Data"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1902
-#: lib/phoenix_kit_sync/web/connections_live.ex:2568
-#: lib/phoenix_kit_sync/web/connections_live.ex:2644
+#: lib/phoenix_kit_sync/web/connections_live.ex:1900
+#: lib/phoenix_kit_sync/web/connections_live.ex:2566
+#: lib/phoenix_kit_sync/web/connections_live.ex:2642
 #, elixir-autogen, elixir-format
 msgid "Sender"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:590
+#: lib/phoenix_kit_sync/web/receiver.ex:577
 #, elixir-autogen, elixir-format
 msgid "Sender closed the connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1326
+#: lib/phoenix_kit_sync/web/connections_live.ex:1328
 #, elixir-autogen, elixir-format
 msgid "Sender is offline"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:792
+#: lib/phoenix_kit_sync/web/connections_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Sender site is offline or unreachable"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2938
+#: lib/phoenix_kit_sync/web/connections_live.ex:2936
 #, elixir-autogen, elixir-format
 msgid "Sender:"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:736
+#: lib/phoenix_kit_sync/web/history.ex:720
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr ""
@@ -1331,30 +1332,30 @@ msgstr ""
 msgid "Session"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1971
-#: lib/phoenix_kit_sync/web/connections_live.ex:1979
+#: lib/phoenix_kit_sync/web/connections_live.ex:1969
+#: lib/phoenix_kit_sync/web/connections_live.ex:1977
 #, elixir-autogen, elixir-format
 msgid "Sever connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3148
+#: lib/phoenix_kit_sync/web/connections_live.ex:3146
 #, elixir-autogen, elixir-format
 msgid "Showing first 10 of %{total} records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1802
-#: lib/phoenix_kit_sync/web/connections_live.ex:1847
-#: lib/phoenix_kit_sync/web/connections_live.ex:2212
+#: lib/phoenix_kit_sync/web/connections_live.ex:1803
+#: lib/phoenix_kit_sync/web/connections_live.ex:1846
+#: lib/phoenix_kit_sync/web/connections_live.ex:2210
 #, elixir-autogen, elixir-format
 msgid "Site URL"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2097
+#: lib/phoenix_kit_sync/web/connections_live.ex:2095
 #, elixir-autogen, elixir-format
 msgid "Site URL *"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1789
+#: lib/phoenix_kit_sync/web/connections_live.ex:1791
 #, elixir-autogen, elixir-format
 msgid "Sites that can pull data from this site"
 msgstr ""
@@ -1364,62 +1365,62 @@ msgstr ""
 msgid "Sites this site can pull data from"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2646
+#: lib/phoenix_kit_sync/web/connections_live.ex:2644
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1906
+#: lib/phoenix_kit_sync/web/connections_live.ex:1904
 #, elixir-autogen, elixir-format
 msgid "Skip"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2140
+#: lib/phoenix_kit_sync/web/connections_live.ex:2138
 #, elixir-autogen, elixir-format
 msgid "Skip - Don't overwrite existing records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:34
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:29
 #, elixir-autogen, elixir-format
 msgid "Skip existing"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2468
-#: lib/phoenix_kit_sync/web/connections_live.ex:2838
-#: lib/phoenix_kit_sync/web/history.ex:605
+#: lib/phoenix_kit_sync/web/connections_live.ex:2466
+#: lib/phoenix_kit_sync/web/connections_live.ex:2836
+#: lib/phoenix_kit_sync/web/history.ex:591
 #, elixir-autogen, elixir-format
 msgid "Skipped"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3045
+#: lib/phoenix_kit_sync/web/connections_live.ex:3043
 #, elixir-autogen, elixir-format
 msgid "Specific IDs"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1791
+#: lib/phoenix_kit_sync/web/receiver.ex:1782
 #, elixir-autogen, elixir-format
 msgid "Start Transfer"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:664
+#: lib/phoenix_kit_sync/web/history.ex:650
 #, elixir-autogen, elixir-format
 msgid "Started"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1788
+#: lib/phoenix_kit_sync/web/receiver.ex:1779
 #, elixir-autogen, elixir-format
 msgid "Starting…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2228
+#: lib/phoenix_kit_sync/web/connections_live.ex:2226
 #, elixir-autogen, elixir-format
 msgid "Statistics"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1803
-#: lib/phoenix_kit_sync/web/connections_live.ex:1848
-#: lib/phoenix_kit_sync/web/connections_live.ex:2648
-#: lib/phoenix_kit_sync/web/history.ex:352
+#: lib/phoenix_kit_sync/web/connections_live.ex:1804
+#: lib/phoenix_kit_sync/web/connections_live.ex:1847
+#: lib/phoenix_kit_sync/web/connections_live.ex:2646
+#: lib/phoenix_kit_sync/web/history.ex:354
 #: lib/phoenix_kit_sync/web/history.ex:395
 #, elixir-autogen, elixir-format
 msgid "Status"
@@ -1430,32 +1431,32 @@ msgstr ""
 msgid "Stopped at this connection's max_records_per_request limit; the rest of the table was not sent"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2809
+#: lib/phoenix_kit_sync/web/connections_live.ex:2807
 #, elixir-autogen, elixir-format
 msgid "Suggested"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2009
-#: lib/phoenix_kit_sync/web/connections_live.ex:2012
-#: lib/phoenix_kit_sync/web/connections_live.ex:2282
+#: lib/phoenix_kit_sync/web/connections_live.ex:2007
+#: lib/phoenix_kit_sync/web/connections_live.ex:2010
+#: lib/phoenix_kit_sync/web/connections_live.ex:2280
 #, elixir-autogen, elixir-format
 msgid "Suspend"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1892
+#: lib/phoenix_kit_sync/web/connections_live.ex:1890
 #, elixir-autogen, elixir-format
 msgid "Suspended"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2007
-#: lib/phoenix_kit_sync/web/connections_live.ex:2279
+#: lib/phoenix_kit_sync/web/connections_live.ex:2005
+#: lib/phoenix_kit_sync/web/connections_live.ex:2277
 #, elixir-autogen, elixir-format
 msgid "Suspending…"
 msgstr ""
 
 #: lib/phoenix_kit_sync.ex:274
-#: lib/phoenix_kit_sync/web/connections_live.ex:43
-#: lib/phoenix_kit_sync/web/history.ex:43
+#: lib/phoenix_kit_sync/web/connections_live.ex:45
+#: lib/phoenix_kit_sync/web/history.ex:45
 #: lib/phoenix_kit_sync/web/index.ex:31
 #: lib/phoenix_kit_sync/web/receiver.ex:43
 #: lib/phoenix_kit_sync/web/sender.ex:33
@@ -1463,24 +1464,24 @@ msgstr ""
 msgid "Sync"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2448
+#: lib/phoenix_kit_sync/web/connections_live.ex:2446
 #, elixir-autogen, elixir-format
 msgid "Sync Complete!"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2445
+#: lib/phoenix_kit_sync/web/connections_live.ex:2443
 #, elixir-autogen, elixir-format
 msgid "Sync Completed with Errors"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2347
+#: lib/phoenix_kit_sync/web/connections_live.ex:2345
 #, elixir-autogen, elixir-format
 msgid "Sync Data"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1936
-#: lib/phoenix_kit_sync/web/connections_live.ex:1939
-#: lib/phoenix_kit_sync/web/connections_live.ex:3304
+#: lib/phoenix_kit_sync/web/connections_live.ex:1934
+#: lib/phoenix_kit_sync/web/connections_live.ex:1937
+#: lib/phoenix_kit_sync/web/connections_live.ex:3283
 #, elixir-autogen, elixir-format
 msgid "Sync data"
 msgstr ""
@@ -1495,36 +1496,36 @@ msgstr ""
 msgid "Sync module is disabled"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2541
+#: lib/phoenix_kit_sync/web/connections_live.ex:2539
 #, elixir-autogen, elixir-format
 msgid "Syncing %{current}/%{total}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2466
-#: lib/phoenix_kit_sync/web/connections_live.ex:2643
-#: lib/phoenix_kit_sync/web/connections_live.ex:2836
+#: lib/phoenix_kit_sync/web/connections_live.ex:2464
+#: lib/phoenix_kit_sync/web/connections_live.ex:2641
+#: lib/phoenix_kit_sync/web/connections_live.ex:2834
 #: lib/phoenix_kit_sync/web/history.ex:393
-#: lib/phoenix_kit_sync/web/history.ex:574
+#: lib/phoenix_kit_sync/web/history.ex:560
 #, elixir-autogen, elixir-format
 msgid "Table"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:691
+#: lib/phoenix_kit_sync/web/connections_live.ex:693
 #, elixir-autogen, elixir-format
 msgid "Table %{table} created successfully"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver.ex:398
+#: lib/phoenix_kit_sync/web/receiver.ex:395
 #, elixir-autogen, elixir-format
 msgid "Table '%{table}' created successfully"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2956
+#: lib/phoenix_kit_sync/web/connections_live.ex:2954
 #, elixir-autogen, elixir-format
 msgid "Table Schema"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2999
+#: lib/phoenix_kit_sync/web/connections_live.ex:2997
 #, elixir-autogen, elixir-format
 msgid "Table doesn't exist locally"
 msgstr ""
@@ -1534,7 +1535,7 @@ msgstr ""
 msgid "Table not found"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1328
+#: lib/phoenix_kit_sync/web/connections_live.ex:1330
 #, elixir-autogen, elixir-format
 msgid "Table not found on sender"
 msgstr ""
@@ -1544,13 +1545,13 @@ msgstr ""
 msgid "Table only partly pulled: the sender stopped at its max_records_per_request limit and gave no way to continue. Update sync on the source site, or have its admin raise that limit"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:297
+#: lib/phoenix_kit_sync/web/history.ex:299
 #: lib/phoenix_kit_sync/web/index.ex:133
 #, elixir-autogen, elixir-format
 msgid "The DB Sync module is disabled."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2102
+#: lib/phoenix_kit_sync/web/connections_live.ex:2100
 #, elixir-autogen, elixir-format
 msgid "The URL of the remote site that will connect to pull data"
 msgstr ""
@@ -1595,7 +1596,7 @@ msgstr ""
 msgid "The source table has no single-column primary key (a view has none), so it takes no ID filter"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:182
+#: lib/phoenix_kit_sync/web/connections_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "This connection is not active, so it cannot sync"
 msgstr ""
@@ -1615,7 +1616,7 @@ msgstr ""
 msgid "This table's key type does not take an ID filter (it takes integer, uuid or text keys)"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3082
+#: lib/phoenix_kit_sync/web/connections_live.ex:3080
 #, elixir-autogen, elixir-format
 msgid "To"
 msgstr ""
@@ -1625,49 +1626,49 @@ msgstr ""
 msgid "Too many connection requests are awaiting approval; try again later"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2509
-#: lib/phoenix_kit_sync/web/connections_live.ex:2878
+#: lib/phoenix_kit_sync/web/connections_live.ex:2507
+#: lib/phoenix_kit_sync/web/connections_live.ex:2876
 #, elixir-autogen, elixir-format
 msgid "Total"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2232
+#: lib/phoenix_kit_sync/web/connections_live.ex:2230
 #, elixir-autogen, elixir-format
 msgid "Total Transfers"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3192
+#: lib/phoenix_kit_sync/web/connections_live.ex:3190
 #, elixir-autogen, elixir-format
 msgid "Transfer %{table}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2828
+#: lib/phoenix_kit_sync/web/connections_live.ex:2826
 #, elixir-autogen, elixir-format
 msgid "Transfer Complete!"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2825
+#: lib/phoenix_kit_sync/web/connections_live.ex:2823
 #, elixir-autogen, elixir-format
 msgid "Transfer Completed with Errors"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:561
+#: lib/phoenix_kit_sync/web/history.ex:547
 #, elixir-autogen, elixir-format
 msgid "Transfer Details"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:286
+#: lib/phoenix_kit_sync/web/history.ex:288
 #: lib/phoenix_kit_sync/web/index.ex:178
 #, elixir-autogen, elixir-format
 msgid "Transfer History"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:206
+#: lib/phoenix_kit_sync/web/history.ex:208
 #, elixir-autogen, elixir-format
 msgid "Transfer approved successfully"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:231
+#: lib/phoenix_kit_sync/web/history.ex:233
 #, elixir-autogen, elixir-format
 msgid "Transfer denied"
 msgstr ""
@@ -1677,18 +1678,18 @@ msgstr ""
 msgid "Transfer stopped: the sender kept answering the same page of the table"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:586
+#: lib/phoenix_kit_sync/web/history.ex:572
 #, elixir-autogen, elixir-format
 msgid "Transferred"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3187
-#: lib/phoenix_kit_sync/web/receiver.ex:1676
+#: lib/phoenix_kit_sync/web/connections_live.ex:3185
+#: lib/phoenix_kit_sync/web/receiver.ex:1667
 #, elixir-autogen, elixir-format
 msgid "Transferring…"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2962
+#: lib/phoenix_kit_sync/web/connections_live.ex:2960
 #, elixir-autogen, elixir-format
 msgid "Type"
 msgstr ""
@@ -1698,7 +1699,7 @@ msgstr ""
 msgid "Unauthorized"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1327
+#: lib/phoenix_kit_sync/web/connections_live.ex:1329
 #, elixir-autogen, elixir-format
 msgid "Unauthorized - check connection token"
 msgstr ""
@@ -1713,22 +1714,22 @@ msgstr ""
 msgid "Unexpected response from remote site"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:630
+#: lib/phoenix_kit_sync/web/history.ex:616
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1292
+#: lib/phoenix_kit_sync/web/connections_live.ex:1294
 #, elixir-autogen, elixir-format
 msgid "Unknown error"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:601
+#: lib/phoenix_kit_sync/web/history.ex:587
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2685
+#: lib/phoenix_kit_sync/web/connections_live.ex:2683
 #, elixir-autogen, elixir-format
 msgid "Used by selected tables — consider including"
 msgstr ""
@@ -1738,7 +1739,7 @@ msgstr ""
 msgid "View History"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:319
+#: lib/phoenix_kit_sync/web/history.ex:321
 #, elixir-autogen, elixir-format
 msgid "View Pending"
 msgstr ""
@@ -1748,13 +1749,13 @@ msgstr ""
 msgid "View all data transfers and monitor sync activity. Track records transferred and connection statistics."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:289
+#: lib/phoenix_kit_sync/web/history.ex:291
 #, elixir-autogen, elixir-format
 msgid "View and manage data transfers"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1947
-#: lib/phoenix_kit_sync/web/connections_live.ex:1950
+#: lib/phoenix_kit_sync/web/connections_live.ex:1945
+#: lib/phoenix_kit_sync/web/connections_live.ex:1948
 #, elixir-autogen, elixir-format
 msgid "View details"
 msgstr ""
@@ -1764,73 +1765,58 @@ msgstr ""
 msgid "cannot create a connection to yourself"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:634
+#: lib/phoenix_kit_sync/web/history.ex:620
 #, elixir-autogen, elixir-format
 msgid "default"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2574
+#: lib/phoenix_kit_sync/web/connections_live.ex:2572
 #, elixir-autogen, elixir-format
 msgid "differs"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3002
+#: lib/phoenix_kit_sync/web/connections_live.ex:3000
 #, elixir-autogen, elixir-format
 msgid "doesn't exist in your local database. Create it first to transfer data."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2940
-#: lib/phoenix_kit_sync/web/connections_live.ex:2944
+#: lib/phoenix_kit_sync/web/connections_live.ex:2938
+#: lib/phoenix_kit_sync/web/connections_live.ex:2942
 #, elixir-autogen, elixir-format
 msgid "records"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2568
+#: lib/phoenix_kit_sync/web/connections_live.ex:2566
 #, elixir-autogen, elixir-format
 msgid "remote data"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3076
+#: lib/phoenix_kit_sync/web/connections_live.ex:3074
 #, elixir-autogen, elixir-format
 msgid "to"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/history.ex:529
+#: lib/phoenix_kit_sync/web/history.ex:506
 #, elixir-autogen, elixir-format
 msgid "transferred"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2571
+#: lib/phoenix_kit_sync/web/connections_live.ex:2569
 #, elixir-autogen, elixir-format
 msgid "your database"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2810
+#: lib/phoenix_kit_sync/web/connections_live.ex:2808
 #, elixir-autogen, elixir-format
 msgid "— tables that reference selected tables. Consider including them for data to function correctly."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2803
+#: lib/phoenix_kit_sync/web/connections_live.ex:2801
 #, elixir-autogen, elixir-format
 msgid "— tables that will be synced. Dependencies (via foreign keys) are auto-selected."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3228
-#, elixir-autogen, elixir-format
-msgid "%{count}d ago"
-msgstr ""
-
-#: lib/phoenix_kit_sync/web/connections_live.ex:3227
-#, elixir-autogen, elixir-format
-msgid "%{count}h ago"
-msgstr ""
-
-#: lib/phoenix_kit_sync/web/connections_live.ex:3226
-#, elixir-autogen, elixir-format
-msgid "%{count}m ago"
-msgstr ""
-
-#: lib/phoenix_kit_sync/web/connections_live.ex:2366
+#: lib/phoenix_kit_sync/web/connections_live.ex:2364
 #, elixir-autogen, elixir-format
 msgid "Bulk Transfer"
 msgstr ""
@@ -1840,32 +1826,27 @@ msgstr ""
 msgid "Incoming"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2730
+#: lib/phoenix_kit_sync/web/connections_live.ex:2728
 #, elixir-autogen, elixir-format
 msgid "New"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1785
+#: lib/phoenix_kit_sync/web/connections_live.ex:1787
 #, elixir-autogen, elixir-format
 msgid "Outgoing"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2369
+#: lib/phoenix_kit_sync/web/connections_live.ex:2367
 #, elixir-autogen, elixir-format
 msgid "Precise Transfer"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3225
-#, elixir-autogen, elixir-format
-msgid "just now"
-msgstr ""
-
-#: lib/phoenix_kit_sync/web/connections_live.ex:3451
+#: lib/phoenix_kit_sync/web/connections_live.ex:3424
 #, elixir-autogen, elixir-format
 msgid "large"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2112
+#: lib/phoenix_kit_sync/web/connections_live.ex:2110
 #, elixir-autogen, elixir-format
 msgid "Records per request"
 msgstr ""
@@ -1875,27 +1856,27 @@ msgstr ""
 msgid "Table only partly pulled: its key is of type %{type}, which the sender cannot continue from once it stops at its max_records_per_request limit. Have the source site's admin raise that limit for this connection"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2117
+#: lib/phoenix_kit_sync/web/connections_live.ex:2115
 #, elixir-autogen, elixir-format
 msgid "The most rows the remote site gets in one answer. A table whose key has no cursor can only be pulled whole when it fits in this limit"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2421
+#: lib/phoenix_kit_sync/web/connections_live.ex:2419
 #, elixir-autogen, elixir-format
 msgid "Continue"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2410
+#: lib/phoenix_kit_sync/web/connections_live.ex:2408
 #, elixir-autogen, elixir-format
 msgid "Download password"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2424
+#: lib/phoenix_kit_sync/web/connections_live.ex:2422
 #, elixir-autogen, elixir-format
 msgid "Set on the sending site for this connection. It is used for this page only and is not stored"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:800
+#: lib/phoenix_kit_sync/web/connections_live.ex:802
 #, elixir-autogen, elixir-format
 msgid "This connection asks for its download password"
 msgstr ""
@@ -1921,27 +1902,27 @@ msgstr ""
 msgid "This connection's current status does not allow that change"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:413
+#: lib/phoenix_kit_sync/web/connections_live.ex:415
 #, elixir-autogen, elixir-format
 msgid "To replace a connection token, delete the connection and create it again"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3109
+#: lib/phoenix_kit_sync/web/connections_live.ex:3107
 #, elixir-autogen, elixir-format
 msgid "A preview counts as one download on the sending site."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1645
+#: lib/phoenix_kit_sync/web/connections_live.ex:1647
 #, elixir-autogen, elixir-format
 msgid "Connection created. It is pending: approve it in the list before the other site can use it"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3106
+#: lib/phoenix_kit_sync/web/connections_live.ex:3104
 #, elixir-autogen, elixir-format
 msgid "Preview rows"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2379
+#: lib/phoenix_kit_sync/web/connections_live.ex:2377
 #, elixir-autogen, elixir-format
 msgid "Rate limited by the sender, retrying in %{seconds} s"
 msgstr ""
@@ -1956,12 +1937,12 @@ msgstr ""
 msgid "Too many requests; try again in %{seconds} s"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3274
+#: lib/phoenix_kit_sync/web/connections_live.ex:3253
 #, elixir-autogen, elixir-format
 msgid "Edit %{name}"
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3269
+#: lib/phoenix_kit_sync/web/connections_live.ex:3248
 #, elixir-autogen, elixir-format
 msgid "Untitled"
 msgstr ""
@@ -1971,12 +1952,12 @@ msgstr ""
 msgid "Failed to generate code. Please try again."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/receiver/helpers.ex:71
+#: lib/phoenix_kit_sync/web/receiver/helpers.ex:66
 #, elixir-autogen, elixir-format
 msgid "Connection failed. Please check the URL and code."
 msgstr ""
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1342
+#: lib/phoenix_kit_sync/web/connections_live.ex:1344
 #, elixir-autogen, elixir-format
 msgid "Sync failed. See the server log for details."
 msgstr ""

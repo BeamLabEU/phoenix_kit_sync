@@ -13,6 +13,8 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
 
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Date, as: UtilsDate
+  alias PhoenixKit.Utils.Format
+  alias PhoenixKit.Utils.Number
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitSync
   alias PhoenixKitSync.Connection
@@ -1794,30 +1796,28 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                 {gettext("No outgoing connections configured")}
               </p>
             <% else %>
-              <div class="overflow-x-auto">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th>{gettext("Name")}</th>
-                      <th>{gettext("Site URL")}</th>
-                      <th>{gettext("Status")}</th>
-                      <th>{gettext("Actions")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+              <.table_default id="sync-outgoing" fit wrapper_class="overflow-x-auto">
+                <.table_default_header>
+                  <.table_default_row>
+                    <.table_default_header_cell lead>{gettext("Name")}</.table_default_header_cell>
+                    <.table_default_header_cell priority={1}>{gettext("Site URL")}</.table_default_header_cell>
+                    <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
+                    <.table_default_header_cell>{gettext("Actions")}</.table_default_header_cell>
+                  </.table_default_row>
+                </.table_default_header>
+                <.table_default_body>
                     <%= for conn <- @sender_connections do %>
-                      <tr>
-                        <td class="font-semibold">{conn.name}</td>
-                        <td class="text-sm font-mono">{conn.site_url}</td>
-                        <td><.connection_status_badge status={conn.status} /></td>
-                        <td>
+                      <.table_default_row>
+                        <.table_default_cell lead class="font-semibold">{conn.name}</.table_default_cell>
+                        <.table_default_cell class="text-sm font-mono">{conn.site_url}</.table_default_cell>
+                        <.table_default_cell><.connection_status_badge status={conn.status} /></.table_default_cell>
+                        <.table_default_cell>
                           <.connection_actions connection={conn} />
-                        </td>
-                      </tr>
+                        </.table_default_cell>
+                      </.table_default_row>
                     <% end %>
-                  </tbody>
-                </table>
-              </div>
+                  </.table_default_body>
+              </.table_default>
             <% end %>
           </div>
         </div>
@@ -1840,20 +1840,19 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                 {gettext("No incoming connections configured")}
               </p>
             <% else %>
-              <div class="overflow-x-auto">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th>{gettext("Site URL")}</th>
-                      <th>{gettext("Status")}</th>
-                      <th>{gettext("Actions")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+              <.table_default id="sync-incoming" fit wrapper_class="overflow-x-auto">
+                <.table_default_header>
+                  <.table_default_row>
+                    <.table_default_header_cell lead>{gettext("Site URL")}</.table_default_header_cell>
+                    <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
+                    <.table_default_header_cell>{gettext("Actions")}</.table_default_header_cell>
+                  </.table_default_row>
+                </.table_default_header>
+                <.table_default_body>
                     <%= for conn <- @receiver_connections do %>
-                      <tr>
-                        <td class="text-sm font-mono">{conn.site_url}</td>
-                        <td>
+                      <.table_default_row>
+                        <.table_default_cell lead class="text-sm font-mono">{conn.site_url}</.table_default_cell>
+                        <.table_default_cell>
                           <%!-- An active connection shows what the sender reports; any
                                other shows its own status here, which is what gates it --%>
                           <.connection_status_badge status={
@@ -1861,18 +1860,17 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                               do: Map.get(@sender_statuses, conn.uuid, "loading"),
                               else: conn.status
                           } />
-                        </td>
-                        <td>
+                        </.table_default_cell>
+                        <.table_default_cell>
                           <.connection_actions
                             connection={conn}
                             sender_status={Map.get(@sender_statuses, conn.uuid)}
                           />
-                        </td>
-                      </tr>
+                        </.table_default_cell>
+                      </.table_default_row>
                     <% end %>
-                  </tbody>
-                </table>
-              </div>
+                  </.table_default_body>
+              </.table_default>
             <% end %>
           </div>
         </div>
@@ -3217,34 +3215,15 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
   # HELPER FUNCTIONS
   # ===========================================
 
-  defp format_time_ago(datetime) do
-    now = UtilsDate.utc_now()
-    diff = DateTime.diff(now, datetime, :second)
-
-    cond do
-      diff < 60 -> gettext("just now")
-      diff < 3600 -> gettext("%{count}m ago", count: div(diff, 60))
-      diff < 86_400 -> gettext("%{count}h ago", count: div(diff, 3600))
-      diff < 604_800 -> gettext("%{count}d ago", count: div(diff, 86_400))
-      true -> Calendar.strftime(datetime, "%b %d")
-    end
-  end
+  # Core's: the date itself, in the page's language, from a week back.
+  defp format_time_ago(datetime), do: UtilsDate.ago(datetime)
 
   @doc false
   # Public so tests can pin it: `size_bytes` comes from the sender, so a
   # value that is not a number renders as a dash instead of raising.
   def format_bytes(bytes) when is_nil(bytes) or bytes == 0, do: "0 B"
 
-  def format_bytes(bytes) when is_number(bytes) do
-    cond do
-      bytes >= 1_073_741_824 -> "#{Float.round(bytes / 1_073_741_824, 1)} GB"
-      bytes >= 1_048_576 -> "#{Float.round(bytes / 1_048_576, 1)} MB"
-      bytes >= 1024 -> "#{Float.round(bytes / 1024, 1)} KB"
-      true -> "#{bytes} B"
-    end
-  end
-
-  def format_bytes(_bytes), do: "—"
+  def format_bytes(bytes), do: Format.bytes(bytes, unknown: "—")
 
   # Header bar: `Sync / Connections`, and under that `New connection`,
   # the record's name (on show and edit), or `Sync data`. Crumbs use `patch` because
@@ -3328,13 +3307,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
     "#{Routes.path(base_path, locale: socket.assigns.current_locale)}?#{query_string}"
   end
 
-  defp format_number(num) when is_integer(num) do
-    num
-    |> Integer.to_string()
-    |> String.reverse()
-    |> String.replace(~r/.{3}(?=.)/, "\\0,")
-    |> String.reverse()
-  end
+  defp format_number(num) when is_integer(num), do: Number.format(num, [])
 
   defp format_number(num), do: "#{num}"
 

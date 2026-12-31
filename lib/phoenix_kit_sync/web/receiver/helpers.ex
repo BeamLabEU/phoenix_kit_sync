@@ -16,17 +16,12 @@ defmodule PhoenixKitSync.Web.Receiver.Helpers do
 
   use Gettext, backend: PhoenixKitSync.Gettext
 
+  alias PhoenixKit.Utils.Number
   alias PhoenixKitSync.Errors
   alias PhoenixKitSync.SchemaInspector
 
   @spec format_number(any()) :: String.t()
-  def format_number(num) when is_integer(num) do
-    num
-    |> Integer.to_string()
-    |> String.reverse()
-    |> String.replace(~r/(\d{3})(?=\d)/, "\\1,")
-    |> String.reverse()
-  end
+  def format_number(num) when is_integer(num), do: Number.format(num, [])
 
   def format_number(_), do: "?"
 
