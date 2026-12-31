@@ -11,6 +11,8 @@ defmodule PhoenixKitSync.Web.History do
   require Logger
 
   alias PhoenixKit.Settings
+  alias PhoenixKit.Utils.Date, as: UtilsDate
+  alias PhoenixKit.Utils.Format
   alias PhoenixKit.Utils.Pagination
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitSync
@@ -384,51 +386,49 @@ defmodule PhoenixKitSync.Web.History do
         </div>
 
         <%!-- Transfers Table --%>
-        <div class="card bg-base-100 shadow">
-          <div class="overflow-x-auto">
-            <table class="table table-zebra">
-              <thead>
-                <tr>
-                  <th>{gettext("Direction")}</th>
-                  <th>{gettext("Table")}</th>
-                  <th>{gettext("Records")}</th>
-                  <th>{gettext("Status")}</th>
-                  <th>{gettext("Connection")}</th>
-                  <th>{gettext("Date")}</th>
-                  <th>{gettext("Actions")}</th>
-                </tr>
-              </thead>
-              <tbody>
+        <.table_default id="sync-transfers" variant="zebra" fit wrapper_class="card bg-base-100 shadow overflow-x-auto">
+          <.table_default_header>
+            <.table_default_row>
+              <.table_default_header_cell priority={3}>{gettext("Direction")}</.table_default_header_cell>
+              <.table_default_header_cell lead>{gettext("Table")}</.table_default_header_cell>
+              <.table_default_header_cell priority={2}>{gettext("Records")}</.table_default_header_cell>
+              <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
+              <.table_default_header_cell priority={4}>{gettext("Connection")}</.table_default_header_cell>
+              <.table_default_header_cell priority={1}>{gettext("Date")}</.table_default_header_cell>
+              <.table_default_header_cell>{gettext("Actions")}</.table_default_header_cell>
+            </.table_default_row>
+          </.table_default_header>
+            <.table_default_body>
                 <%= if Enum.empty?(@transfers) do %>
-                  <tr>
-                    <td colspan="7" class="text-center text-base-content/70 py-8">
-                      {gettext("No transfers found")}
-                    </td>
-                  </tr>
+                  <.table_default_row hover={false}>
+                    <.table_default_cell colspan={7}>
+                      <.empty_state icon="hero-arrows-right-left" title={gettext("No transfers found")} />
+                    </.table_default_cell>
+                  </.table_default_row>
                 <% else %>
                   <%= for transfer <- @transfers do %>
-                    <tr>
-                      <td>
+                    <.table_default_row>
+                      <.table_default_cell>
                         <.direction_badge direction={transfer.direction} />
-                      </td>
-                      <td class="font-mono text-sm">{transfer.table_name}</td>
-                      <td>
+                      </.table_default_cell>
+                      <.table_default_cell lead class="font-mono text-sm">{transfer.table_name}</.table_default_cell>
+                      <.table_default_cell>
                         <.record_counts transfer={transfer} />
-                      </td>
-                      <td>
+                      </.table_default_cell>
+                      <.table_default_cell>
                         <.status_badge status={transfer.status} />
-                      </td>
-                      <td class="text-sm text-base-content/70">
+                      </.table_default_cell>
+                      <.table_default_cell class="text-sm text-base-content/70">
                         <%= if transfer.connection do %>
                           {transfer.connection.name}
                         <% else %>
                           <span class="opacity-50">{gettext("Session")}</span>
                         <% end %>
-                      </td>
-                      <td class="text-sm text-base-content/70">
+                      </.table_default_cell>
+                      <.table_default_cell class="text-sm text-base-content/70">
                         <.time_ago datetime={transfer.inserted_at} />
-                      </td>
-                      <td>
+                      </.table_default_cell>
+                      <.table_default_cell>
                         <%= if transfer.status == "pending_approval" do %>
                           <button
                             type="button"
@@ -455,48 +455,25 @@ defmodule PhoenixKitSync.Web.History do
                             <span class="sm:hidden whitespace-nowrap">{gettext("Details")}</span>
                           </button>
                         <% end %>
-                      </td>
-                    </tr>
+                      </.table_default_cell>
+                    </.table_default_row>
                   <% end %>
                 <% end %>
-              </tbody>
-            </table>
-          </div>
-        </div>
+            </.table_default_body>
+        </.table_default>
 
         <%!-- Pagination --%>
-        <%= if @total_pages > 1 do %>
-          <div class="flex justify-center mt-6">
-            <div class="join">
-              <button
-                type="button"
-                class="join-item btn btn-sm"
-                disabled={@page <= 1}
-                phx-click="page"
-                phx-value-page={@page - 1}
-              >
-                «
-              </button>
-              <button class="join-item btn btn-sm">
-                {gettext("Page %{page} of %{total}", page: @page, total: @total_pages)}
-              </button>
-              <button
-                type="button"
-                class="join-item btn btn-sm"
-                disabled={@page >= @total_pages}
-                phx-click="page"
-                phx-value-page={@page + 1}
-              >
-                »
-              </button>
-            </div>
-          </div>
-        <% end %>
+        <div :if={@total_pages > 1} class="flex flex-col items-center gap-2 mt-6">
+          <.pagination_controls page={@page} total_pages={@total_pages} on_page="page" />
+          <span class="text-sm text-base-content/70">
+            {gettext("Page %{page} of %{total}", page: @page, total: @total_pages)}
+          </span>
+        </div>
       </div>
 
       <%!-- Approval/Details Modal --%>
       <%= if @show_approval_modal && @selected_transfer do %>
-        <.transfer_modal transfer={@selected_transfer} />
+        <.transfer_modal transfer={@selected_transfer} viewer={assigns[:phoenix_kit_current_scope]} />
       <% end %>
     </div>
     """
@@ -545,21 +522,30 @@ defmodule PhoenixKitSync.Web.History do
     """
   end
 
+  attr :transfer, :map, required: true
+  attr :viewer, :any, default: nil
+
   defp transfer_modal(assigns) do
     ~H"""
-    <div class="modal modal-open" phx-window-keydown="close_approval_modal" phx-key="escape">
-      <div class="modal-box max-w-2xl">
+    <.modal
+      id="transfer-modal"
+      show
+      on_close="close_approval_modal"
+      max_width="2xl"
+      max_height="75vh"
+      class="relative"
+    >
         <button
           type="button"
           class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
           phx-click="close_approval_modal"
+          aria-label={gettext("Close")}
         >
           ✕
         </button>
-
-        <h3 class="font-bold text-lg mb-4">
-          {gettext("Transfer Details")} <.status_badge status={@transfer.status} />
-        </h3>
+      <:title>
+        {gettext("Transfer Details")} <.status_badge status={@transfer.status} />
+      </:title>
 
         <div class="grid gap-4">
           <%!-- Basic Info --%>
@@ -657,18 +643,18 @@ defmodule PhoenixKitSync.Web.History do
           <div class="grid grid-cols-2 gap-4 text-sm">
             <div>
               <label class="text-base-content/70">{gettext("Created")}</label>
-              <p>{Calendar.strftime(@transfer.inserted_at, "%Y-%m-%d %H:%M:%S")}</p>
+              <p>{UtilsDate.for_viewer(@transfer.inserted_at, @viewer, seconds: true)}</p>
             </div>
             <%= if @transfer.started_at do %>
               <div>
                 <label class="text-base-content/70">{gettext("Started")}</label>
-                <p>{Calendar.strftime(@transfer.started_at, "%Y-%m-%d %H:%M:%S")}</p>
+                <p>{UtilsDate.for_viewer(@transfer.started_at, @viewer, seconds: true)}</p>
               </div>
             <% end %>
             <%= if @transfer.completed_at do %>
               <div>
                 <label class="text-base-content/70">{gettext("Completed")}</label>
-                <p>{Calendar.strftime(@transfer.completed_at, "%Y-%m-%d %H:%M:%S")}</p>
+                <p>{UtilsDate.for_viewer(@transfer.completed_at, @viewer, seconds: true)}</p>
               </div>
             <% end %>
           </div>
@@ -710,9 +696,7 @@ defmodule PhoenixKitSync.Web.History do
             </button>
           <% end %>
         </div>
-      </div>
-      <div class="modal-backdrop" phx-click="close_approval_modal"></div>
-    </div>
+    </.modal>
     """
   end
 
@@ -737,14 +721,5 @@ defmodule PhoenixKitSync.Web.History do
   defp direction_label("receive"), do: gettext("Received")
   defp direction_label(other), do: other
 
-  defp format_bytes(bytes) when is_nil(bytes) or bytes == 0, do: "0 B"
-
-  defp format_bytes(bytes) do
-    cond do
-      bytes >= 1_073_741_824 -> "#{Float.round(bytes / 1_073_741_824, 1)} GB"
-      bytes >= 1_048_576 -> "#{Float.round(bytes / 1_048_576, 1)} MB"
-      bytes >= 1024 -> "#{Float.round(bytes / 1024, 1)} KB"
-      true -> "#{bytes} B"
-    end
-  end
+  defp format_bytes(bytes), do: Format.bytes(bytes || 0)
 end

@@ -1183,25 +1183,24 @@ defmodule PhoenixKitSync.Web.Receiver do
               </span>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="table table-zebra">
-                <thead>
-                  <tr>
-                    <th class="w-12"></th>
-                    <th>Table Name</th>
-                    <th class="text-right">Sender</th>
-                    <th class="text-right">Local</th>
-                    <th class="text-center">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <.table_default id="sync-receiver-tables" fit wrapper_class="overflow-x-auto" variant="zebra">
+              <.table_default_header>
+                <.table_default_row>
+                  <.table_default_header_cell class="w-12"></.table_default_header_cell>
+                  <.table_default_header_cell lead>Table Name</.table_default_header_cell>
+                  <.table_default_header_cell priority={2} class="text-right">Sender</.table_default_header_cell>
+                  <.table_default_header_cell priority={1} class="text-right">Local</.table_default_header_cell>
+                  <.table_default_header_cell class="text-center">Status</.table_default_header_cell>
+                </.table_default_row>
+              </.table_default_header>
+              <.table_default_body>
                   <%= for table <- @tables do %>
                     <% sender_count = table["estimated_count"] || 0 %>
                     <% local_count = Map.get(@local_counts, table["name"]) %>
                     <% has_local = not is_nil(local_count) %>
                     <% is_different = has_local and local_count != sender_count %>
                     <% is_large = sender_count > 100 %>
-                    <tr
+                    <.table_default_row
                       class={[
                         "cursor-pointer hover",
                         is_different && "bg-warning/10"
@@ -1209,7 +1208,7 @@ defmodule PhoenixKitSync.Web.Receiver do
                       phx-click="toggle_table"
                       phx-value-table={table["name"]}
                     >
-                      <td>
+                      <.table_default_cell>
                         <input
                           type="checkbox"
                           class="checkbox checkbox-primary"
@@ -1217,17 +1216,17 @@ defmodule PhoenixKitSync.Web.Receiver do
                           phx-click="toggle_table"
                           phx-value-table={table["name"]}
                         />
-                      </td>
-                      <td class="font-mono">
+                      </.table_default_cell>
+                      <.table_default_cell lead class="font-mono">
                         {table["name"]}
                         <%= if is_large do %>
                           <span class="badge badge-ghost badge-xs ml-1">large</span>
                         <% end %>
-                      </td>
-                      <td class="text-right font-semibold text-primary">
+                      </.table_default_cell>
+                      <.table_default_cell class="text-right font-semibold text-primary">
                         {format_number(sender_count)}
-                      </td>
-                      <td class="text-right">
+                      </.table_default_cell>
+                      <.table_default_cell class="text-right">
                         <%= if has_local do %>
                           <span class={
                             if is_different, do: "font-semibold text-warning", else: "text-success"
@@ -1237,8 +1236,8 @@ defmodule PhoenixKitSync.Web.Receiver do
                         <% else %>
                           <span class="text-base-content/40 italic">none</span>
                         <% end %>
-                      </td>
-                      <td class="text-center">
+                      </.table_default_cell>
+                      <.table_default_cell class="text-center">
                         <%= cond do %>
                           <% not has_local -> %>
                             <span class="badge badge-info badge-sm">new</span>
@@ -1254,12 +1253,11 @@ defmodule PhoenixKitSync.Web.Receiver do
                               <.icon name="hero-check" class="w-3 h-3" /> same
                             </span>
                         <% end %>
-                      </td>
-                    </tr>
+                      </.table_default_cell>
+                    </.table_default_row>
                   <% end %>
-                </tbody>
-              </table>
-            </div>
+                </.table_default_body>
+            </.table_default>
 
             <%!-- Summary Stats --%>
             <div class="mt-4 pt-4 border-t border-base-300">
