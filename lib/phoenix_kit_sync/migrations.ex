@@ -50,9 +50,13 @@ defmodule PhoenixKitSync.Migrations do
 
   use Ecto.Migration
 
+  alias PhoenixKit.Migrations.ModuleChain
+
   @current_version 1
   @marker_prefix "pksyn_schema:"
   @version_table "phoenix_kit_sync_connections"
+  # A namespaced marker; a table without one (or with a foreign comment) reads 0.
+  @marker [marker_prefix: @marker_prefix]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -62,11 +66,8 @@ defmodule PhoenixKitSync.Migrations do
   def version_table, do: @version_table
 
   @doc "The chain version read from INSIDE a migration (migration repo)."
-  def migrated_version(opts \\ []) do
-    prefix = validated_prefix(opts)
-    %{rows: rows} = repo().query!(marker_query(), [prefix])
-    rows |> List.first() |> marker_to_version()
-  end
+  def migrated_version(opts \\ []),
+    do: ModuleChain.migrated_version(@version_table, opts, @marker)
 
   @doc """
   The chain version currently applied in the database, read OUTSIDE a
@@ -75,29 +76,15 @@ defmodule PhoenixKitSync.Migrations do
   reads as `0` (core's shape — V1 is purely adoptive, there is no pre-chain
   content to defend).
 
-  `catch :exit` matters as much as `rescue`: a dead or unstarted pool exits
-  rather than raising, and `mix phoenix_kit.status` calls this across every
-  installed module.
+  Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that
+  cannot be read raises, never answers `0`.
   """
-  def migrated_version_runtime(opts \\ []) do
-    prefix = validated_prefix(opts)
-
-    case PhoenixKit.RepoHelper.repo().query(marker_query(), [prefix]) do
-      {:ok, %{rows: rows}} -> rows |> List.first() |> marker_to_version()
-      _ -> 0
-    end
-  rescue
-    # An invalid prefix must surface as the validation error, not be
-    # swallowed into 0 ("not installed").
-    e in ArgumentError -> reraise e, __STACKTRACE__
-    _ -> 0
-  catch
-    :exit, _ -> 0
-  end
+  def migrated_version_runtime(opts \\ []),
+    do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
 
   @doc "Applies every chain version up to `target` (`:version` in `opts`, default `current_version/0`); idempotent."
   def up(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
 
     target =
       if is_list(opts), do: Keyword.get(opts, :version, @current_version), else: @current_version
@@ -109,7 +96,7 @@ defmodule PhoenixKitSync.Migrations do
 
   @doc "Rolls back to `target` (`:version` in `opts`). Never drops a table — see the moduledoc."
   def down(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
     target = if is_list(opts), do: Keyword.get(opts, :version, 0), else: 0
 
     prefix
@@ -135,7 +122,7 @@ defmodule PhoenixKitSync.Migrations do
   def up_statements(prefix \\ "public", target \\ @current_version)
 
   def up_statements(prefix, target) when is_integer(target) and target >= 1 do
-    prefix = validated_prefix(prefix: prefix)
+    prefix = ModuleChain.prefix!(prefix: prefix)
     p = "#{prefix}."
     target = min(target, @current_version)
 
@@ -149,7 +136,7 @@ defmodule PhoenixKitSync.Migrations do
   @spec down_statements(String.t(), non_neg_integer()) :: [String.t()]
   def down_statements(prefix \\ "public", target \\ 0)
       when is_integer(target) and target >= 0 do
-    prefix = validated_prefix(prefix: prefix)
+    prefix = ModuleChain.prefix!(prefix: prefix)
     p = "#{prefix}."
 
     if target > 0 do
@@ -255,61 +242,61 @@ defmodule PhoenixKitSync.Migrations do
   # Core's constraint names.
   defp constraints(prefix, p) do
     [
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_connections",
         "phoenix_kit_sync_connections_pkey",
         "ALTER TABLE #{p}phoenix_kit_sync_connections ADD CONSTRAINT phoenix_kit_sync_connections_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_transfers",
         "phoenix_kit_sync_transfers_pkey",
         "ALTER TABLE #{p}phoenix_kit_sync_transfers ADD CONSTRAINT phoenix_kit_sync_transfers_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_connections",
         "fk_sync_connections_approved_by_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_connections ADD CONSTRAINT fk_sync_connections_approved_by_uuid FOREIGN KEY (approved_by_uuid) REFERENCES #{p}phoenix_kit_users(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_connections",
         "fk_sync_connections_created_by_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_connections ADD CONSTRAINT fk_sync_connections_created_by_uuid FOREIGN KEY (created_by_uuid) REFERENCES #{p}phoenix_kit_users(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_connections",
         "fk_sync_connections_revoked_by_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_connections ADD CONSTRAINT fk_sync_connections_revoked_by_uuid FOREIGN KEY (revoked_by_uuid) REFERENCES #{p}phoenix_kit_users(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_connections",
         "fk_sync_connections_suspended_by_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_connections ADD CONSTRAINT fk_sync_connections_suspended_by_uuid FOREIGN KEY (suspended_by_uuid) REFERENCES #{p}phoenix_kit_users(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_transfers",
         "fk_sync_transfers_approved_by_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_transfers ADD CONSTRAINT fk_sync_transfers_approved_by_uuid FOREIGN KEY (approved_by_uuid) REFERENCES #{p}phoenix_kit_users(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_transfers",
         "fk_sync_transfers_connection_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_transfers ADD CONSTRAINT fk_sync_transfers_connection_uuid FOREIGN KEY (connection_uuid) REFERENCES #{p}phoenix_kit_sync_connections(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_transfers",
         "fk_sync_transfers_denied_by_uuid",
         "ALTER TABLE #{p}phoenix_kit_sync_transfers ADD CONSTRAINT fk_sync_transfers_denied_by_uuid FOREIGN KEY (denied_by_uuid) REFERENCES #{p}phoenix_kit_users(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_sync_transfers",
         "fk_sync_transfers_initiated_by_uuid",
@@ -346,65 +333,9 @@ defmodule PhoenixKitSync.Migrations do
     ]
   end
 
-  defp guarded_constraint(prefix, table, constraint_name, add_sql) do
-    """
-    DO $$
-    BEGIN
-      IF NOT EXISTS (
-        SELECT 1
-        FROM pg_constraint c
-        JOIN pg_class t ON t.oid = c.conrelid
-        JOIN pg_namespace n ON n.oid = t.relnamespace
-        WHERE c.conname = '#{constraint_name}'
-          AND t.relname = '#{table}'
-          AND n.nspname = '#{prefix}'
-      ) THEN
-        #{add_sql};
-      END IF;
-    END
-    $$
-    """
-  end
-
   # Core's V56 convention puts the schema name in front of a few index names
   # on a named-schema install, and none on `public`; the chain names them the
   # same way, so it adopts core's index instead of building a second one.
   defp name_prefix("public"), do: ""
   defp name_prefix(prefix), do: "#{prefix}_"
-
-  defp marker_query do
-    """
-    SELECT d.description
-    FROM pg_class c
-    JOIN pg_namespace n ON n.oid = c.relnamespace
-    LEFT JOIN pg_description d
-      ON d.objoid = c.oid AND d.objsubid = 0 AND d.classoid = 'pg_class'::regclass
-    WHERE n.nspname = $1 AND c.relname = '#{@version_table}' AND c.relkind = 'r'
-    """
-  end
-
-  defp marker_to_version([@marker_prefix <> n]) do
-    case Integer.parse(n) do
-      {v, ""} when v >= 0 -> v
-      _ -> 0
-    end
-  end
-
-  defp marker_to_version(_), do: 0
-
-  defp validated_prefix(opts) do
-    prefix =
-      case opts do
-        opts when is_list(opts) -> Keyword.get(opts, :prefix) || "public"
-        %{prefix: prefix} when is_binary(prefix) -> prefix
-        _ -> "public"
-      end
-
-    # Interpolated into DDL and into the guard blocks' string literals.
-    unless prefix =~ ~r/^[a-zA-Z_][a-zA-Z0-9_]*$/ do
-      raise ArgumentError, "invalid schema prefix: #{inspect(prefix)}"
-    end
-
-    prefix
-  end
 end
