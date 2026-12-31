@@ -1183,80 +1183,91 @@ defmodule PhoenixKitSync.Web.Receiver do
               </span>
             </div>
 
-            <.table_default id="sync-receiver-tables" fit wrapper_class="overflow-x-auto" variant="zebra">
+            <.table_default
+              id="sync-receiver-tables"
+              fit
+              wrapper_class="overflow-x-auto"
+              variant="zebra"
+            >
               <.table_default_header>
                 <.table_default_row>
                   <.table_default_header_cell class="w-12"></.table_default_header_cell>
                   <.table_default_header_cell lead>Table Name</.table_default_header_cell>
-                  <.table_default_header_cell priority={2} class="text-right">Sender</.table_default_header_cell>
-                  <.table_default_header_cell priority={1} class="text-right">Local</.table_default_header_cell>
+                  <.table_default_header_cell priority={2} class="text-right">
+                    Sender
+                  </.table_default_header_cell>
+                  <.table_default_header_cell priority={1} class="text-right">
+                    Local
+                  </.table_default_header_cell>
                   <.table_default_header_cell class="text-center">Status</.table_default_header_cell>
                 </.table_default_row>
               </.table_default_header>
               <.table_default_body>
-                  <%= for table <- @tables do %>
-                    <% sender_count = table["estimated_count"] || 0 %>
-                    <% local_count = Map.get(@local_counts, table["name"]) %>
-                    <% has_local = not is_nil(local_count) %>
-                    <% is_different = has_local and local_count != sender_count %>
-                    <% is_large = sender_count > 100 %>
-                    <.table_default_row
-                      class={[
-                        "cursor-pointer hover",
-                        is_different && "bg-warning/10"
-                      ]}
-                      phx-click="toggle_table"
-                      phx-value-table={table["name"]}
-                    >
-                      <.table_default_cell>
-                        <input
-                          type="checkbox"
-                          class="checkbox checkbox-primary"
-                          checked={MapSet.member?(@selected_tables, table["name"])}
-                          phx-click="toggle_table"
-                          phx-value-table={table["name"]}
-                        />
-                      </.table_default_cell>
-                      <.table_default_cell lead class="font-mono">
-                        {table["name"]}
+                <%= for table <- @tables do %>
+                  <% sender_count = table["estimated_count"] || 0 %>
+                  <% local_count = Map.get(@local_counts, table["name"]) %>
+                  <% has_local = not is_nil(local_count) %>
+                  <% is_different = has_local and local_count != sender_count %>
+                  <% is_large = sender_count > 100 %>
+                  <.table_default_row
+                    class={[
+                      "cursor-pointer hover",
+                      is_different && "bg-warning/10"
+                    ]}
+                    phx-click="toggle_table"
+                    phx-value-table={table["name"]}
+                  >
+                    <.table_default_cell>
+                      <input
+                        type="checkbox"
+                        class="checkbox checkbox-primary"
+                        checked={MapSet.member?(@selected_tables, table["name"])}
+                        phx-click="toggle_table"
+                        phx-value-table={table["name"]}
+                      />
+                    </.table_default_cell>
+                    <.table_default_cell lead class="font-mono">
+                      <div class="flex items-center gap-1">
+                        <span class="truncate" title={table["name"]}>{table["name"]}</span>
                         <%= if is_large do %>
-                          <span class="badge badge-ghost badge-xs ml-1">large</span>
+                          <span class="badge badge-ghost badge-xs shrink-0">large</span>
                         <% end %>
-                      </.table_default_cell>
-                      <.table_default_cell class="text-right font-semibold text-primary">
-                        {format_number(sender_count)}
-                      </.table_default_cell>
-                      <.table_default_cell class="text-right">
-                        <%= if has_local do %>
-                          <span class={
-                            if is_different, do: "font-semibold text-warning", else: "text-success"
-                          }>
-                            {format_number(local_count)}
+                      </div>
+                    </.table_default_cell>
+                    <.table_default_cell class="text-right font-semibold text-primary">
+                      {format_number(sender_count)}
+                    </.table_default_cell>
+                    <.table_default_cell class="text-right">
+                      <%= if has_local do %>
+                        <span class={
+                          if is_different, do: "font-semibold text-warning", else: "text-success"
+                        }>
+                          {format_number(local_count)}
+                        </span>
+                      <% else %>
+                        <span class="text-base-content/40 italic">none</span>
+                      <% end %>
+                    </.table_default_cell>
+                    <.table_default_cell class="text-center">
+                      <%= cond do %>
+                        <% not has_local -> %>
+                          <span class="badge badge-info badge-sm">new</span>
+                        <% is_different -> %>
+                          <span class="badge badge-warning badge-sm gap-1">
+                            <.icon name="hero-exclamation-triangle" class="w-3 h-3" />
+                            {if sender_count > local_count,
+                              do: "+#{format_number(sender_count - local_count)}",
+                              else: "-#{format_number(local_count - sender_count)}"}
                           </span>
-                        <% else %>
-                          <span class="text-base-content/40 italic">none</span>
-                        <% end %>
-                      </.table_default_cell>
-                      <.table_default_cell class="text-center">
-                        <%= cond do %>
-                          <% not has_local -> %>
-                            <span class="badge badge-info badge-sm">new</span>
-                          <% is_different -> %>
-                            <span class="badge badge-warning badge-sm gap-1">
-                              <.icon name="hero-exclamation-triangle" class="w-3 h-3" />
-                              {if sender_count > local_count,
-                                do: "+#{format_number(sender_count - local_count)}",
-                                else: "-#{format_number(local_count - sender_count)}"}
-                            </span>
-                          <% true -> %>
-                            <span class="badge badge-success badge-sm gap-1">
-                              <.icon name="hero-check" class="w-3 h-3" /> same
-                            </span>
-                        <% end %>
-                      </.table_default_cell>
-                    </.table_default_row>
-                  <% end %>
-                </.table_default_body>
+                        <% true -> %>
+                          <span class="badge badge-success badge-sm gap-1">
+                            <.icon name="hero-check" class="w-3 h-3" /> same
+                          </span>
+                      <% end %>
+                    </.table_default_cell>
+                  </.table_default_row>
+                <% end %>
+              </.table_default_body>
             </.table_default>
 
             <%!-- Summary Stats --%>
@@ -1857,8 +1868,7 @@ defmodule PhoenixKitSync.Web.Receiver do
                 else: @transfer_progress.tables_done
             }
             max={@transfer_progress.total_tables}
-          >
-          </progress>
+          ></progress>
           <p class="text-sm text-base-content/50 mt-2">
             <%= if @transfer_progress.status == :fetching_schemas do %>
               {@transfer_progress.total_tables - length(@pending_schemas)} / {@transfer_progress.total_tables} schemas loaded

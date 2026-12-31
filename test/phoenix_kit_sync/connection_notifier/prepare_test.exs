@@ -89,6 +89,7 @@ defmodule PhoenixKitSync.ConnectionNotifier.PrepareTest do
   end
 
   describe "numeric_column_types/1" do
+    @tag :integration
     test "returns an empty map for an unknown table (safe fallback)" do
       assert Prepare.numeric_column_types("definitely_not_a_real_table_aaaaa") == %{}
     end

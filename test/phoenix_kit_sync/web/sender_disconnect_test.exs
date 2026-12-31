@@ -90,7 +90,8 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
     refute html =~ code
     # The socket's own goodbye does not replace what the admin was told.
     assert html =~ "Receiver disconnected"
-    assert %{session: nil, step: :generate_code, receivers: %{}} = assigns(view)
+    assert %{session: nil, step: :generate_code} = assigns(view)
+    assert assigns(view).receivers == %{}
   end
 
   for event <- ["cancel", "disconnect", "regenerate_code"] do
@@ -149,6 +150,18 @@ defmodule PhoenixKitSync.Web.SenderDisconnectTest do
     assert html =~ "Receiver disconnected"
     refute html =~ code
     assert {:error, :not_found} = PhoenixKitSync.get_session(code)
+  end
+
+  test "closing the page closes the receiver's socket", %{conn: conn} do
+    %{view: view, code: code, client: client, socket_pid: socket_pid} = connected_sender(conn)
+    ref = Process.monitor(socket_pid)
+
+    GenServer.stop(view.pid)
+
+    assert_receive {:DOWN, ^ref, :process, ^socket_pid, _reason}, 5_000
+    assert_receive {:sync_client, {:disconnected, _reason}}, 5_000
+    assert_receive {:EXIT, ^client, _reason}, 5_000
+    assert_no_way_back(code)
   end
 
   test "disconnecting a receiver whose process is gone leaves the page up", %{conn: conn} do

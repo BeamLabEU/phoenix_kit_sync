@@ -125,6 +125,15 @@ defmodule PhoenixKitSync.ErrorsTest do
       assert Errors.public_message(error) == Errors.message(:unexpected_response)
     end
 
+    test "any other exception is worded, not printed" do
+      for error <- [%DBConnection.ConnectionError{message: "tcp recv: closed"}, %KeyError{}] do
+        text = Errors.message(error)
+
+        assert text == "Unexpected error. See the server log for details."
+        assert Errors.message({:error, error}) == text
+      end
+    end
+
     test "unknown atom falls back to inspect/1 rather than crashing" do
       assert Errors.message(:something_never_defined) == ":something_never_defined"
     end

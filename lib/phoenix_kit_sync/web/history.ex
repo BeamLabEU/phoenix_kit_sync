@@ -386,80 +386,93 @@ defmodule PhoenixKitSync.Web.History do
         </div>
 
         <%!-- Transfers Table --%>
-        <.table_default id="sync-transfers" variant="zebra" fit wrapper_class="card bg-base-100 shadow overflow-x-auto">
+        <.table_default
+          id="sync-transfers"
+          variant="zebra"
+          fit
+          wrapper_class="card bg-base-100 shadow overflow-x-auto"
+        >
           <.table_default_header>
             <.table_default_row>
-              <.table_default_header_cell priority={3}>{gettext("Direction")}</.table_default_header_cell>
+              <.table_default_header_cell priority={3}>
+                {gettext("Direction")}
+              </.table_default_header_cell>
               <.table_default_header_cell lead>{gettext("Table")}</.table_default_header_cell>
-              <.table_default_header_cell priority={2}>{gettext("Records")}</.table_default_header_cell>
+              <.table_default_header_cell priority={2}>
+                {gettext("Records")}
+              </.table_default_header_cell>
               <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
-              <.table_default_header_cell priority={4}>{gettext("Connection")}</.table_default_header_cell>
+              <.table_default_header_cell priority={4}>
+                {gettext("Connection")}
+              </.table_default_header_cell>
               <.table_default_header_cell priority={1}>{gettext("Date")}</.table_default_header_cell>
               <.table_default_header_cell>{gettext("Actions")}</.table_default_header_cell>
             </.table_default_row>
           </.table_default_header>
-            <.table_default_body>
-                <%= if Enum.empty?(@transfers) do %>
-                  <.table_default_row hover={false}>
-                    <.table_default_cell colspan={7}>
-                      <.empty_state icon="hero-arrows-right-left" title={gettext("No transfers found")} />
-                    </.table_default_cell>
-                  </.table_default_row>
-                <% else %>
-                  <%= for transfer <- @transfers do %>
-                    <.table_default_row>
-                      <.table_default_cell>
-                        <.direction_badge direction={transfer.direction} />
-                      </.table_default_cell>
-                      <.table_default_cell lead class="font-mono text-sm">{transfer.table_name}</.table_default_cell>
-                      <.table_default_cell>
-                        <.record_counts transfer={transfer} />
-                      </.table_default_cell>
-                      <.table_default_cell>
-                        <.status_badge status={transfer.status} />
-                      </.table_default_cell>
-                      <.table_default_cell class="text-sm text-base-content/70">
-                        <%= if transfer.connection do %>
-                          {transfer.connection.name}
-                        <% else %>
-                          <span class="opacity-50">{gettext("Session")}</span>
-                        <% end %>
-                      </.table_default_cell>
-                      <.table_default_cell class="text-sm text-base-content/70">
-                        <.time_ago datetime={transfer.inserted_at} />
-                      </.table_default_cell>
-                      <.table_default_cell>
-                        <%= if transfer.status == "pending_approval" do %>
-                          <button
-                            type="button"
-                            phx-click="show_approval_modal"
-                            phx-value-uuid={transfer.uuid}
-                            class="btn btn-primary btn-xs tooltip tooltip-bottom"
-                            data-tip={gettext("Review")}
-                          >
-                            <.icon
-                              name="hero-clipboard-document-check"
-                              class="h-4 w-4 hidden sm:inline"
-                            />
-                            <span class="sm:hidden whitespace-nowrap">{gettext("Review")}</span>
-                          </button>
-                        <% else %>
-                          <button
-                            type="button"
-                            phx-click="show_approval_modal"
-                            phx-value-uuid={transfer.uuid}
-                            class="btn btn-ghost btn-xs tooltip tooltip-bottom"
-                            data-tip={gettext("Details")}
-                          >
-                            <.icon name="hero-eye" class="h-4 w-4 hidden sm:inline" />
-                            <span class="sm:hidden whitespace-nowrap">{gettext("Details")}</span>
-                          </button>
-                        <% end %>
-                      </.table_default_cell>
-                    </.table_default_row>
-                  <% end %>
-                <% end %>
-            </.table_default_body>
+          <.table_default_body>
+            <%= if Enum.empty?(@transfers) do %>
+              <.table_default_row hover={false}>
+                <.table_default_cell colspan={7}>
+                  <.empty_state icon="hero-arrows-right-left" title={gettext("No transfers found")} />
+                </.table_default_cell>
+              </.table_default_row>
+            <% else %>
+              <%= for transfer <- @transfers do %>
+                <.table_default_row>
+                  <.table_default_cell>
+                    <.direction_badge direction={transfer.direction} />
+                  </.table_default_cell>
+                  <.table_default_cell lead class="font-mono text-sm">
+                    <div class="truncate" title={transfer.table_name}>{transfer.table_name}</div>
+                  </.table_default_cell>
+                  <.table_default_cell>
+                    <.record_counts transfer={transfer} />
+                  </.table_default_cell>
+                  <.table_default_cell>
+                    <.status_badge status={transfer.status} />
+                  </.table_default_cell>
+                  <.table_default_cell class="text-sm text-base-content/70">
+                    <%= if transfer.connection do %>
+                      {transfer.connection.name}
+                    <% else %>
+                      <span class="opacity-50">{gettext("Session")}</span>
+                    <% end %>
+                  </.table_default_cell>
+                  <.table_default_cell class="text-sm text-base-content/70">
+                    <.time_ago datetime={transfer.inserted_at} />
+                  </.table_default_cell>
+                  <.table_default_cell>
+                    <%= if transfer.status == "pending_approval" do %>
+                      <button
+                        type="button"
+                        phx-click="show_approval_modal"
+                        phx-value-uuid={transfer.uuid}
+                        class="btn btn-primary btn-xs tooltip tooltip-bottom"
+                        data-tip={gettext("Review")}
+                      >
+                        <.icon
+                          name="hero-clipboard-document-check"
+                          class="h-4 w-4 hidden sm:inline"
+                        />
+                        <span class="sm:hidden whitespace-nowrap">{gettext("Review")}</span>
+                      </button>
+                    <% else %>
+                      <button
+                        type="button"
+                        phx-click="show_approval_modal"
+                        phx-value-uuid={transfer.uuid}
+                        class="btn btn-ghost btn-xs tooltip tooltip-bottom"
+                        data-tip={gettext("Details")}
+                      >
+                        <.icon name="hero-eye" class="h-4 w-4 hidden sm:inline" />
+                        <span class="sm:hidden whitespace-nowrap">{gettext("Details")}</span>
+                      </button>
+                    <% end %>
+                  </.table_default_cell>
+                </.table_default_row>
+              <% end %>
+            <% end %>
+          </.table_default_body>
         </.table_default>
 
         <%!-- Pagination --%>
@@ -535,167 +548,167 @@ defmodule PhoenixKitSync.Web.History do
       max_height="75vh"
       class="relative"
     >
-        <button
-          type="button"
-          class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-          phx-click="close_approval_modal"
-          aria-label={gettext("Close")}
-        >
-          ✕
-        </button>
       <:title>
         {gettext("Transfer Details")} <.status_badge status={@transfer.status} />
       </:title>
+      <button
+        type="button"
+        class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+        phx-click="close_approval_modal"
+        aria-label={gettext("Close")}
+      >
+        ✕
+      </button>
 
-        <div class="grid gap-4">
-          <%!-- Basic Info --%>
+      <div class="grid gap-4">
+        <%!-- Basic Info --%>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Direction")}</label>
+            <p class="font-semibold">
+              <.direction_badge direction={@transfer.direction} />
+            </p>
+          </div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Table")}</label>
+            <p class="font-mono">{@transfer.table_name}</p>
+          </div>
+        </div>
+
+        <%!-- Records Info --%>
+        <div class="grid grid-cols-3 gap-4">
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Requested")}</label>
+            <p class="font-semibold">{@transfer.records_requested || 0}</p>
+          </div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Transferred")}</label>
+            <p class="font-semibold">{@transfer.records_transferred}</p>
+          </div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Bytes")}</label>
+            <p class="font-semibold">{format_bytes(@transfer.bytes_transferred)}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Created")}</label>
+            <p class="text-success font-semibold">{@transfer.records_created}</p>
+          </div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Updated")}</label>
+            <p class="text-info font-semibold">{@transfer.records_updated}</p>
+          </div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Skipped")}</label>
+            <p class="text-warning font-semibold">{@transfer.records_skipped}</p>
+          </div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Failed")}</label>
+            <p class="text-error font-semibold">{@transfer.records_failed}</p>
+          </div>
+        </div>
+
+        <%!-- Connection Info --%>
+        <%= if @transfer.connection do %>
+          <div class="divider my-2"></div>
+          <div>
+            <label class="text-sm text-base-content/70">{gettext("Connection")}</label>
+            <p>{@transfer.connection.name}</p>
+            <p class="text-sm text-base-content/50">{@transfer.connection.site_url}</p>
+          </div>
+        <% end %>
+
+        <%!-- Request Context (for approval) --%>
+        <%= if @transfer.requires_approval do %>
+          <div class="divider my-2"></div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="text-sm text-base-content/70">{gettext("Direction")}</label>
-              <p class="font-semibold">
-                <.direction_badge direction={@transfer.direction} />
-              </p>
+              <label class="text-sm text-base-content/70">{gettext("Requester IP")}</label>
+              <p class="font-mono text-sm">{@transfer.requester_ip || gettext("Unknown")}</p>
             </div>
             <div>
-              <label class="text-sm text-base-content/70">{gettext("Table")}</label>
-              <p class="font-mono">{@transfer.table_name}</p>
+              <label class="text-sm text-base-content/70">{gettext("Conflict Strategy")}</label>
+              <p>{@transfer.conflict_strategy || gettext("default")}</p>
             </div>
           </div>
+        <% end %>
 
-          <%!-- Records Info --%>
-          <div class="grid grid-cols-3 gap-4">
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Requested")}</label>
-              <p class="font-semibold">{@transfer.records_requested || 0}</p>
-            </div>
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Transferred")}</label>
-              <p class="font-semibold">{@transfer.records_transferred}</p>
-            </div>
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Bytes")}</label>
-              <p class="font-semibold">{format_bytes(@transfer.bytes_transferred)}</p>
-            </div>
+        <%!-- Error Message --%>
+        <%= if @transfer.error_message do %>
+          <div class="alert alert-error">
+            <.icon name="hero-exclamation-circle" class="w-5 h-5" />
+            <span>{Errors.transfer_error(@transfer.error_message)}</span>
           </div>
+        <% end %>
 
-          <div class="grid grid-cols-4 gap-4">
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Created")}</label>
-              <p class="text-success font-semibold">{@transfer.records_created}</p>
-            </div>
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Updated")}</label>
-              <p class="text-info font-semibold">{@transfer.records_updated}</p>
-            </div>
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Skipped")}</label>
-              <p class="text-warning font-semibold">{@transfer.records_skipped}</p>
-            </div>
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Failed")}</label>
-              <p class="text-error font-semibold">{@transfer.records_failed}</p>
-            </div>
+        <%!-- Denial Reason --%>
+        <%= if @transfer.denial_reason do %>
+          <div class="alert alert-warning">
+            <.icon name="hero-x-circle" class="w-5 h-5" />
+            <span>{gettext("Denied: %{reason}", reason: @transfer.denial_reason)}</span>
           </div>
+        <% end %>
 
-          <%!-- Connection Info --%>
-          <%= if @transfer.connection do %>
-            <div class="divider my-2"></div>
-            <div>
-              <label class="text-sm text-base-content/70">{gettext("Connection")}</label>
-              <p>{@transfer.connection.name}</p>
-              <p class="text-sm text-base-content/50">{@transfer.connection.site_url}</p>
-            </div>
-          <% end %>
-
-          <%!-- Request Context (for approval) --%>
-          <%= if @transfer.requires_approval do %>
-            <div class="divider my-2"></div>
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="text-sm text-base-content/70">{gettext("Requester IP")}</label>
-                <p class="font-mono text-sm">{@transfer.requester_ip || gettext("Unknown")}</p>
-              </div>
-              <div>
-                <label class="text-sm text-base-content/70">{gettext("Conflict Strategy")}</label>
-                <p>{@transfer.conflict_strategy || gettext("default")}</p>
-              </div>
-            </div>
-          <% end %>
-
-          <%!-- Error Message --%>
-          <%= if @transfer.error_message do %>
-            <div class="alert alert-error">
-              <.icon name="hero-exclamation-circle" class="w-5 h-5" />
-              <span>{Errors.transfer_error(@transfer.error_message)}</span>
-            </div>
-          <% end %>
-
-          <%!-- Denial Reason --%>
-          <%= if @transfer.denial_reason do %>
-            <div class="alert alert-warning">
-              <.icon name="hero-x-circle" class="w-5 h-5" />
-              <span>{gettext("Denied: %{reason}", reason: @transfer.denial_reason)}</span>
-            </div>
-          <% end %>
-
-          <%!-- Timestamps --%>
-          <div class="divider my-2"></div>
-          <div class="grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <label class="text-base-content/70">{gettext("Created")}</label>
-              <p>{UtilsDate.for_viewer(@transfer.inserted_at, @viewer, seconds: true)}</p>
-            </div>
-            <%= if @transfer.started_at do %>
-              <div>
-                <label class="text-base-content/70">{gettext("Started")}</label>
-                <p>{UtilsDate.for_viewer(@transfer.started_at, @viewer, seconds: true)}</p>
-              </div>
-            <% end %>
-            <%= if @transfer.completed_at do %>
-              <div>
-                <label class="text-base-content/70">{gettext("Completed")}</label>
-                <p>{UtilsDate.for_viewer(@transfer.completed_at, @viewer, seconds: true)}</p>
-              </div>
-            <% end %>
+        <%!-- Timestamps --%>
+        <div class="divider my-2"></div>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <label class="text-base-content/70">{gettext("Created")}</label>
+            <p>{UtilsDate.for_viewer(@transfer.inserted_at, @viewer, seconds: true)}</p>
           </div>
+          <%= if @transfer.started_at do %>
+            <div>
+              <label class="text-base-content/70">{gettext("Started")}</label>
+              <p>{UtilsDate.for_viewer(@transfer.started_at, @viewer, seconds: true)}</p>
+            </div>
+          <% end %>
+          <%= if @transfer.completed_at do %>
+            <div>
+              <label class="text-base-content/70">{gettext("Completed")}</label>
+              <p>{UtilsDate.for_viewer(@transfer.completed_at, @viewer, seconds: true)}</p>
+            </div>
+          <% end %>
         </div>
+      </div>
 
-        <%!-- Action Buttons --%>
-        <div class="modal-action">
-          <%= if @transfer.status == "pending_approval" do %>
-            <form phx-submit="deny_transfer" class="flex gap-2 items-end">
-              <input type="hidden" name="transfer_uuid" value={@transfer.uuid} />
-              <div class="fieldset">
-                <input
-                  type="text"
-                  name="reason"
-                  placeholder={gettext("Reason (optional)")}
-                  class="input input-sm w-48"
-                />
-              </div>
-              <button
-                type="submit"
-                class="btn btn-error btn-sm"
-                phx-disable-with={gettext("Denying…")}
-              >
-                {gettext("Deny")}
-              </button>
-            </form>
+      <%!-- Action Buttons --%>
+      <:actions>
+        <%= if @transfer.status == "pending_approval" do %>
+          <form phx-submit="deny_transfer" class="flex gap-2 items-end">
+            <input type="hidden" name="transfer_uuid" value={@transfer.uuid} />
+            <div class="fieldset">
+              <input
+                type="text"
+                name="reason"
+                placeholder={gettext("Reason (optional)")}
+                class="input input-sm w-48"
+              />
+            </div>
             <button
-              type="button"
-              phx-click="approve_transfer"
-              phx-value-uuid={@transfer.uuid}
-              phx-disable-with={gettext("Approving…")}
-              class="btn btn-success btn-sm"
+              type="submit"
+              class="btn btn-error btn-sm"
+              phx-disable-with={gettext("Denying…")}
             >
-              {gettext("Approve")}
+              {gettext("Deny")}
             </button>
-          <% else %>
-            <button type="button" phx-click="close_approval_modal" class="btn btn-ghost">
-              {gettext("Close")}
-            </button>
-          <% end %>
-        </div>
+          </form>
+          <button
+            type="button"
+            phx-click="approve_transfer"
+            phx-value-uuid={@transfer.uuid}
+            phx-disable-with={gettext("Approving…")}
+            class="btn btn-success btn-sm"
+          >
+            {gettext("Approve")}
+          </button>
+        <% else %>
+          <button type="button" phx-click="close_approval_modal" class="btn btn-ghost">
+            {gettext("Close")}
+          </button>
+        <% end %>
+      </:actions>
     </.modal>
     """
   end

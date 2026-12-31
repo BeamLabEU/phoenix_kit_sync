@@ -4,7 +4,8 @@ defmodule PhoenixKitSync.SessionStore do
 
   Stores sync sessions in ETS for fast, ephemeral access.
   Sessions remain valid as long as the owning LiveView process is alive.
-  When the LiveView terminates (page closed), the session is automatically deleted.
+  When the LiveView terminates (page closed), the session is automatically deleted
+  and the socket recorded on it (`channel_pid`) is told to close.
 
   ## Architecture
 
@@ -294,8 +295,7 @@ defmodule PhoenixKitSync.SessionStore do
     case :ets.lookup(@monitors_table, ref) do
       [{^ref, code}] ->
         :ets.delete(@monitors_table, ref)
-        :ets.delete(@table_name, code)
-        :ets.delete(@claims_table, code)
+        end_session(code)
 
         Logger.debug("Sync.SessionStore: Session deleted (owner process terminated)")
 
@@ -326,6 +326,19 @@ defmodule PhoenixKitSync.SessionStore do
     Process.send_after(self(), :cleanup_orphaned, @cleanup_interval)
   end
 
+  # The owner is gone, so nobody else can tell the receiver's socket. Deleted
+  # first: a request already queued ahead of the message is refused, not served.
+  defp end_session(code) do
+    session = :ets.lookup(@table_name, code)
+    :ets.delete(@table_name, code)
+    :ets.delete(@claims_table, code)
+
+    case session do
+      [{^code, %{channel_pid: pid}}] when is_pid(pid) -> send(pid, {:sync, :disconnect})
+      _ -> :ok
+    end
+  end
+
   defp cleanup_orphaned_sessions do
     # This is a fallback cleanup for any orphaned sessions
     # (e.g., if monitor somehow failed to fire)
@@ -341,10 +354,7 @@ defmodule PhoenixKitSync.SessionStore do
       )
 
     # Delete orphaned sessions
-    Enum.each(orphaned, fn code ->
-      :ets.delete(@table_name, code)
-      :ets.delete(@claims_table, code)
-    end)
+    Enum.each(orphaned, &end_session/1)
 
     if orphaned != [] do
       Logger.debug("Sync.SessionStore: Cleaned up #{length(orphaned)} orphaned sessions")

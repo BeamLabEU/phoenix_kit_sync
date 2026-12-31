@@ -85,12 +85,11 @@ defmodule PhoenixKitSync.MixProject do
 
   defp deps do
     [
-      # Floor 3.14.1, the core this module is built and tested against (core's
-      # `data-pk-copy` listener and `PhoenixKitWeb.CSP` are there since 3.10.0),
-      # ceiling open through every core 3.x. Compound form, never a
+      # Floor 3.15.0, the first core with `PhoenixKit.Migrations.ModuleChain`
+      # and `Utils.Date.for_viewer/3`, both used here; ceiling open through every core 3.x. Compound form, never a
       # three-segment `~>`, which would pin a single core minor (see
       # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:phoenix, "~> 1.8.1"},
       {:ecto_sql, "~> 3.10"},

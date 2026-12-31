@@ -282,6 +282,11 @@ defmodule PhoenixKitSync.Errors do
   # site's admin. `public_message/1` never gets here with it.
   def message(%{postgres: %{message: text}}) when is_binary(text), do: text
 
+  # Any other exception (a lost database connection has no `postgres` map): its
+  # struct is for the log, which the callers that can get one write.
+  def message(%{__exception__: true}),
+    do: gettext("Unexpected error. See the server log for details.")
+
   def message(reason) when is_binary(reason), do: reason
   def message(reason), do: inspect(reason)
 

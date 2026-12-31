@@ -102,23 +102,12 @@ defmodule PhoenixKitSync.Web.Sender do
 
   @impl true
   def handle_event("cancel", _params, socket) do
-    socket = revoke_session(socket)
-
-    {:noreply, reset_to_start(socket)}
+    {:noreply, end_session(socket)}
   end
 
   @impl true
   def handle_event("disconnect", _params, socket) do
-    socket = revoke_session(socket)
-
-    socket =
-      socket
-      |> assign(:session, nil)
-      |> assign(:step, :generate_code)
-      |> assign(:receivers, %{})
-      |> assign(:connection_status, nil)
-
-    {:noreply, socket}
+    {:noreply, end_session(socket)}
   end
 
   @impl true
@@ -164,9 +153,11 @@ defmodule PhoenixKitSync.Web.Sender do
   def handle_info({:sync, {:receiver_disconnected, channel_pid}}, socket) do
     Logger.info("Sync.Sender: Receiver disconnected - #{inspect(channel_pid)}")
 
-    # A socket this page closed is off the list already, and what the page said
-    # about that stays.
-    if Map.has_key?(socket.assigns.receivers, channel_pid) do
+    # A socket this page closed is off the list and its session is gone, so what
+    # the page said about that stays. One that used the code and left before it
+    # joined was never listed: the session names it.
+    if Map.has_key?(socket.assigns.receivers, channel_pid) or
+         current_receiver?(socket.assigns.session, channel_pid) do
       # The code admitted this socket and no other, so there is nothing left
       # to wait for on it.
       {:noreply, end_session_of_receiver(socket)}
@@ -192,7 +183,10 @@ defmodule PhoenixKitSync.Web.Sender do
     |> assign(:session, nil)
     |> assign(:step, :generate_code)
     |> assign(:receivers, %{})
+    |> assign(:connection_status, nil)
   end
+
+  defp end_session(socket), do: socket |> revoke_session() |> reset_to_start()
 
   # The session store refuses only a code already in use, so trying again is the
   # whole remedy; the reason is for the log.
@@ -395,6 +389,7 @@ defmodule PhoenixKitSync.Web.Sender do
       <%= for {_pid, receiver_data} <- @receivers do %>
         <.render_receiver_card
           receiver_data={receiver_data}
+          viewer={assigns[:phoenix_kit_current_scope]}
           show_disconnect={@receiver_count > 0}
         />
       <% end %>
@@ -429,6 +424,7 @@ defmodule PhoenixKitSync.Web.Sender do
   end
 
   attr :receiver_data, :map, required: true
+  attr :viewer, :any, default: nil
   attr :show_disconnect, :boolean, default: true
 
   defp render_receiver_card(assigns) do
@@ -488,7 +484,7 @@ defmodule PhoenixKitSync.Web.Sender do
           <% end %>
           <.info_field
             label="Connected"
-            value={format_datetime(@receiver_data.connected_at)}
+            value={UtilsDate.for_viewer(@receiver_data.connected_at, @viewer, seconds: true)}
             icon="hero-clock"
           />
           <%= if @connection_info[:origin] do %>
@@ -575,13 +571,6 @@ defmodule PhoenixKitSync.Web.Sender do
     """
   end
 
-  defp format_datetime(nil), do: nil
-
-  # The site's time zone and formats (this card has no viewer of its own).
-  defp format_datetime(%DateTime{} = dt), do: UtilsDate.for_viewer(dt, nil, seconds: true)
-
-  defp format_datetime(_), do: nil
-
   defp format_host(%{scheme: scheme, host: host, port: port}) when not is_nil(host) do
     "#{scheme}://#{host}:#{port}"
   end
@@ -637,8 +626,7 @@ defmodule PhoenixKitSync.Web.Sender do
   end
 
   defp end_session_of_receiver(socket) do
-    {:noreply, socket} = handle_event("disconnect", %{}, socket)
-    put_flash(socket, :info, gettext("Receiver disconnected"))
+    socket |> end_session() |> put_flash(:info, gettext("Receiver disconnected"))
   end
 
   defp find_receiver_by_token(receivers, token) when is_binary(token) do

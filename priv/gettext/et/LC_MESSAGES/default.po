@@ -11,17 +11,17 @@ msgstr ""
 "Language: et\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2740
+#: lib/phoenix_kit_sync/web/connections_live.ex:2764
 #, elixir-autogen, elixir-format
 msgid "%{count} diff"
 msgstr "%{count} erinevus"
 
-#: lib/phoenix_kit_sync/web/history.ex:518
+#: lib/phoenix_kit_sync/web/history.ex:531
 #, elixir-autogen, elixir-format
 msgid "%{count} requested"
 msgstr "%{count} küsitud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2776
+#: lib/phoenix_kit_sync/web/connections_live.ex:2802
 #, elixir-autogen, elixir-format
 msgid "%{count} table selected"
 msgid_plural "%{count} tables selected"
@@ -42,17 +42,17 @@ msgid_plural "%{count} transfers pending approval"
 msgstr[0] "%{count} edastus ootab kinnitamist"
 msgstr[1] "%{count} edastust ootab kinnitamist"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2598
+#: lib/phoenix_kit_sync/web/connections_live.ex:2620
 #, elixir-autogen, elixir-format
 msgid "%{selected} of %{total} selected"
 msgstr "Valitud %{selected} / %{total}"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2909
+#: lib/phoenix_kit_sync/web/connections_live.ex:2940
 #, elixir-autogen, elixir-format
 msgid "%{table} (%{count} records)"
 msgstr "%{table} (%{count} kirjet)"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2903
+#: lib/phoenix_kit_sync/web/connections_live.ex:2933
 #, elixir-autogen, elixir-format
 msgid "-- Select a table --"
 msgstr "-- Vali tabel --"
@@ -62,15 +62,15 @@ msgstr "-- Vali tabel --"
 msgid "A connection already exists"
 msgstr "Ühendus on juba olemas"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1805
-#: lib/phoenix_kit_sync/web/connections_live.ex:1848
-#: lib/phoenix_kit_sync/web/connections_live.ex:2267
-#: lib/phoenix_kit_sync/web/history.ex:398
+#: lib/phoenix_kit_sync/web/connections_live.ex:1811
+#: lib/phoenix_kit_sync/web/connections_live.ex:1862
+#: lib/phoenix_kit_sync/web/connections_live.ex:2285
+#: lib/phoenix_kit_sync/web/history.ex:409
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Tegevused"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1889
+#: lib/phoenix_kit_sync/web/connections_live.ex:1905
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Aktiivne"
@@ -81,7 +81,7 @@ msgstr "Aktiivne"
 msgid "All"
 msgstr "Kõik"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1769
+#: lib/phoenix_kit_sync/web/connections_live.ex:1770
 #, elixir-autogen, elixir-format
 msgid "All Connections"
 msgstr "Kõik ühendused"
@@ -91,12 +91,12 @@ msgstr "Kõik ühendused"
 msgid "All connections use token-based authentication."
 msgstr "Kõik ühendused kasutavad tokenipõhist autentimist."
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3033
+#: lib/phoenix_kit_sync/web/connections_live.ex:3066
 #, elixir-autogen, elixir-format
 msgid "All records"
 msgstr "Kõik kirjed"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2075
+#: lib/phoenix_kit_sync/web/connections_live.ex:2095
 #, elixir-autogen, elixir-format
 msgid "Allow remote site to pull data from here"
 msgstr "Luba kaugsaidil siit andmeid tõmmata"
@@ -116,7 +116,7 @@ msgstr "On juba kasutatud"
 msgid "Another site creates a connection to you"
 msgstr "Teine sait loob sinuga ühenduse"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1907
+#: lib/phoenix_kit_sync/web/connections_live.ex:1923
 #, elixir-autogen, elixir-format
 msgid "Append"
 msgstr "Lisa"
@@ -126,9 +126,9 @@ msgstr "Lisa"
 msgid "Append (new IDs)"
 msgstr "Lisa (uued ID-d)"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1992
-#: lib/phoenix_kit_sync/web/connections_live.ex:1995
-#: lib/phoenix_kit_sync/web/history.ex:691
+#: lib/phoenix_kit_sync/web/connections_live.ex:2012
+#: lib/phoenix_kit_sync/web/connections_live.ex:2015
+#: lib/phoenix_kit_sync/web/history.ex:704
 #, elixir-autogen, elixir-format
 msgid "Approve"
 msgstr "Kinnita"
@@ -138,28 +138,28 @@ msgstr "Kinnita"
 msgid "Approve it, then use it to sync data from their site"
 msgstr "Kinnita see ja kasuta seejärel nende saidilt andmete sünkroonimiseks"
 
-#: lib/phoenix_kit_sync/web/history.ex:710
+#: lib/phoenix_kit_sync/web/history.ex:723
 #, elixir-autogen, elixir-format
 msgid "Approved"
 msgstr "Kinnitatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1990
-#: lib/phoenix_kit_sync/web/history.ex:688
+#: lib/phoenix_kit_sync/web/connections_live.ex:2010
+#: lib/phoenix_kit_sync/web/history.ex:701
 #, elixir-autogen, elixir-format
 msgid "Approving…"
 msgstr "Kinnitamine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2317
+#: lib/phoenix_kit_sync/web/connections_live.ex:2334
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete this connection?"
 msgstr "Kas oled kindel, et soovid selle ühenduse kustutada?"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1972
+#: lib/phoenix_kit_sync/web/connections_live.ex:1989
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete this connection? You will need to set it up again."
 msgstr "Kas oled kindel, et soovid selle ühenduse kustutada? Pead selle uuesti seadistama."
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2305
+#: lib/phoenix_kit_sync/web/connections_live.ex:2322
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to revoke this connection?"
 msgstr "Kas oled kindel, et soovid selle ühenduse tagasi võtta?"
@@ -174,34 +174,34 @@ msgstr "Vastuvõtjana"
 msgid "As a Sender"
 msgstr "Saatjana"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2451
+#: lib/phoenix_kit_sync/web/connections_live.ex:2470
 #, elixir-autogen, elixir-format
 msgid "Auto-retried %{count} time to resolve dependencies"
 msgid_plural "Auto-retried %{count} times to resolve dependencies"
 msgstr[0] "Sõltuvuste lahendamiseks prooviti automaatselt uuesti %{count} kord"
 msgstr[1] "Sõltuvuste lahendamiseks prooviti automaatselt uuesti %{count} korda"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2326
+#: lib/phoenix_kit_sync/web/connections_live.ex:2343
 #, elixir-autogen, elixir-format
 msgid "Back to List"
 msgstr "Tagasi loendisse"
 
-#: lib/phoenix_kit_sync/web/history.ex:576
+#: lib/phoenix_kit_sync/web/history.ex:589
 #, elixir-autogen, elixir-format
 msgid "Bytes"
 msgstr "Baidid"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2238
+#: lib/phoenix_kit_sync/web/connections_live.ex:2256
 #, elixir-autogen, elixir-format
 msgid "Bytes Transferred"
 msgstr "Edastatud baidid"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2164
+#: lib/phoenix_kit_sync/web/connections_live.ex:2182
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Tühista"
 
-#: lib/phoenix_kit_sync/web/history.ex:715
+#: lib/phoenix_kit_sync/web/history.ex:728
 #, elixir-autogen, elixir-format
 msgid "Cancelled"
 msgstr "Katkestatud"
@@ -211,7 +211,7 @@ msgstr "Katkestatud"
 msgid "Cannot start"
 msgstr "Ei saa alustada"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2645
+#: lib/phoenix_kit_sync/web/connections_live.ex:2667
 #, elixir-autogen, elixir-format
 msgid "Checksum"
 msgstr "Kontrollsumma"
@@ -226,14 +226,14 @@ msgstr "Vali importimisel konfliktistrateegia"
 msgid "Clear Filters"
 msgstr "Tühjenda filtrid"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2352
-#: lib/phoenix_kit_sync/web/history.ex:542
-#: lib/phoenix_kit_sync/web/history.ex:695
+#: lib/phoenix_kit_sync/web/connections_live.ex:2369
+#: lib/phoenix_kit_sync/web/history.ex:558
+#: lib/phoenix_kit_sync/web/history.ex:708
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Sulge"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2959
+#: lib/phoenix_kit_sync/web/connections_live.ex:2990
 #, elixir-autogen, elixir-format
 msgid "Column"
 msgstr "Veerg"
@@ -243,20 +243,20 @@ msgstr "Veerg"
 msgid "Columns not in the local table: %{columns}"
 msgstr "Veerud, mida kohalikus tabelis pole: %{columns}"
 
-#: lib/phoenix_kit_sync/web/history.ex:656
-#: lib/phoenix_kit_sync/web/history.ex:713
+#: lib/phoenix_kit_sync/web/history.ex:669
+#: lib/phoenix_kit_sync/web/history.ex:726
 #, elixir-autogen, elixir-format
 msgid "Completed"
 msgstr "Lõpetatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2220
-#: lib/phoenix_kit_sync/web/connections_live.ex:3162
-#: lib/phoenix_kit_sync/web/history.ex:619
+#: lib/phoenix_kit_sync/web/connections_live.ex:2238
+#: lib/phoenix_kit_sync/web/connections_live.ex:3195
+#: lib/phoenix_kit_sync/web/history.ex:632
 #, elixir-autogen, elixir-format
 msgid "Conflict Strategy"
 msgstr "Konfliktistrateegia"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2609
+#: lib/phoenix_kit_sync/web/connections_live.ex:2631
 #, elixir-autogen, elixir-format
 msgid "Conflict:"
 msgstr "Konflikt:"
@@ -271,8 +271,8 @@ msgstr "Ühenda"
 msgid "Connecting…"
 msgstr "Ühendamine…"
 
-#: lib/phoenix_kit_sync/web/history.ex:396
-#: lib/phoenix_kit_sync/web/history.ex:604
+#: lib/phoenix_kit_sync/web/history.ex:406
+#: lib/phoenix_kit_sync/web/history.ex:617
 #, elixir-autogen, elixir-format
 msgid "Connection"
 msgstr "Ühendus"
@@ -370,8 +370,8 @@ msgstr "Ühendus uuendatud"
 
 #: lib/phoenix_kit_sync.ex:276
 #: lib/phoenix_kit_sync/web/connections_live.ex:1690
-#: lib/phoenix_kit_sync/web/connections_live.ex:3261
-#: lib/phoenix_kit_sync/web/connections_live.ex:3292
+#: lib/phoenix_kit_sync/web/connections_live.ex:3299
+#: lib/phoenix_kit_sync/web/connections_live.ex:3330
 #, elixir-autogen, elixir-format
 msgid "Connections"
 msgstr "Ühendused"
@@ -401,12 +401,12 @@ msgstr "Tabeli %{table} skeemi ei õnnestunud saada, tabelit ei looda automaatse
 msgid "Could not resolve the remote site's domain"
 msgstr "Kaugsaidi domeeni ei õnnestunud lahendada"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2167
+#: lib/phoenix_kit_sync/web/connections_live.ex:2185
 #, elixir-autogen, elixir-format
 msgid "Create Connection"
 msgstr "Loo ühendus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3014
+#: lib/phoenix_kit_sync/web/connections_live.ex:3047
 #, elixir-autogen, elixir-format
 msgid "Create Table"
 msgstr "Loo tabel"
@@ -421,13 +421,13 @@ msgstr "Loo nimega ühendus"
 msgid "Create connections to share your data with other sites. Incoming connections appear when a remote site connects, and wait for your approval unless this site accepts them automatically."
 msgstr "Loo ühendusi, et jagada oma andmeid teiste saitidega. Sissetulevad ühendused ilmuvad siis, kui kaugsait ühendub, ja ootavad sinu kinnitust, välja arvatud juhul, kui see sait võtab need automaatselt vastu."
 
-#: lib/phoenix_kit_sync/web/history.ex:583
-#: lib/phoenix_kit_sync/web/history.ex:645
+#: lib/phoenix_kit_sync/web/history.ex:596
+#: lib/phoenix_kit_sync/web/history.ex:658
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Loodud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3012
+#: lib/phoenix_kit_sync/web/connections_live.ex:3043
 #, elixir-autogen, elixir-format
 msgid "Creating…"
 msgstr "Loomine…"
@@ -442,84 +442,84 @@ msgstr "Andmebaasi sünkroonimine"
 msgid "DB Sync module is disabled."
 msgstr "Andmebaasi sünkroonimise moodul on välja lülitatud."
 
-#: lib/phoenix_kit_sync/web/history.ex:397
+#: lib/phoenix_kit_sync/web/history.ex:408
 #, elixir-autogen, elixir-format
 msgid "Date"
 msgstr "Kuupäev"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2962
+#: lib/phoenix_kit_sync/web/connections_live.ex:2993
 #, elixir-autogen, elixir-format
 msgid "Default"
 msgstr "Vaikimisi"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2127
+#: lib/phoenix_kit_sync/web/connections_live.ex:2147
 #, elixir-autogen, elixir-format
 msgid "Default Conflict Strategy"
 msgstr "Vaikimisi konfliktistrateegia"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2319
+#: lib/phoenix_kit_sync/web/connections_live.ex:2336
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr "Kustuta"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1970
-#: lib/phoenix_kit_sync/web/connections_live.ex:1979
+#: lib/phoenix_kit_sync/web/connections_live.ex:1986
+#: lib/phoenix_kit_sync/web/connections_live.ex:1999
 #, elixir-autogen, elixir-format
 msgid "Delete connection"
 msgstr "Kustuta ühendus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1965
-#: lib/phoenix_kit_sync/web/connections_live.ex:2315
+#: lib/phoenix_kit_sync/web/connections_live.ex:1981
+#: lib/phoenix_kit_sync/web/connections_live.ex:2332
 #, elixir-autogen, elixir-format
 msgid "Deleting…"
 msgstr "Kustutamine…"
 
-#: lib/phoenix_kit_sync/web/history.ex:711
+#: lib/phoenix_kit_sync/web/history.ex:724
 #, elixir-autogen, elixir-format
 msgid "Denied"
 msgstr "Keelatud"
 
-#: lib/phoenix_kit_sync/web/history.ex:637
+#: lib/phoenix_kit_sync/web/history.ex:650
 #, elixir-autogen, elixir-format
 msgid "Denied: %{reason}"
 msgstr "Keelatud: %{reason}"
 
-#: lib/phoenix_kit_sync/web/history.ex:681
+#: lib/phoenix_kit_sync/web/history.ex:694
 #, elixir-autogen, elixir-format
 msgid "Deny"
 msgstr "Keeldu"
 
-#: lib/phoenix_kit_sync/web/history.ex:679
+#: lib/phoenix_kit_sync/web/history.ex:692
 #, elixir-autogen, elixir-format
 msgid "Denying…"
 msgstr "Keeldumine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2588
+#: lib/phoenix_kit_sync/web/connections_live.ex:2610
 #, elixir-autogen, elixir-format
 msgid "Deselect All"
 msgstr "Tühista kõigi valik"
 
-#: lib/phoenix_kit_sync/web/history.ex:452
-#: lib/phoenix_kit_sync/web/history.ex:455
+#: lib/phoenix_kit_sync/web/history.ex:465
+#: lib/phoenix_kit_sync/web/history.ex:468
 #, elixir-autogen, elixir-format
 msgid "Details"
 msgstr "Üksikasjad"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2762
+#: lib/phoenix_kit_sync/web/connections_live.ex:2788
 #, elixir-autogen, elixir-format
 msgid "Different"
 msgstr "Erinev"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2069
-#: lib/phoenix_kit_sync/web/connections_live.ex:2206
+#: lib/phoenix_kit_sync/web/connections_live.ex:2089
+#: lib/phoenix_kit_sync/web/connections_live.ex:2224
 #: lib/phoenix_kit_sync/web/history.ex:336
-#: lib/phoenix_kit_sync/web/history.ex:392
-#: lib/phoenix_kit_sync/web/history.ex:554
+#: lib/phoenix_kit_sync/web/history.ex:398
+#: lib/phoenix_kit_sync/web/history.ex:567
 #, elixir-autogen, elixir-format
 msgid "Direction"
 msgstr "Suund"
 
-#: lib/phoenix_kit_sync/web/sender.ex:469
+#: lib/phoenix_kit_sync/web/sender.ex:465
 #, elixir-autogen, elixir-format
 msgid "Disconnect this receiver"
 msgstr "Katkesta selle vastuvõtja ühendus"
@@ -535,14 +535,14 @@ msgid "Disconnected from sender"
 msgstr "Ühendus saatjaga katkes"
 
 #: lib/phoenix_kit_sync/web/receiver.ex:1089
-#: lib/phoenix_kit_sync/web/sender.ex:419
-#: lib/phoenix_kit_sync/web/sender.ex:467
+#: lib/phoenix_kit_sync/web/sender.ex:414
+#: lib/phoenix_kit_sync/web/sender.ex:463
 #, elixir-autogen, elixir-format
 msgid "Disconnecting…"
 msgstr "Ühenduse katkestamine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2523
-#: lib/phoenix_kit_sync/web/connections_live.ex:2892
+#: lib/phoenix_kit_sync/web/connections_live.ex:2542
+#: lib/phoenix_kit_sync/web/connections_live.ex:2922
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr "Valmis"
@@ -552,14 +552,14 @@ msgstr "Valmis"
 msgid "Download limit reached"
 msgstr "Allalaadimiste limiit on täis"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1955
-#: lib/phoenix_kit_sync/web/connections_live.ex:1958
-#: lib/phoenix_kit_sync/web/connections_live.ex:2196
+#: lib/phoenix_kit_sync/web/connections_live.ex:1971
+#: lib/phoenix_kit_sync/web/connections_live.ex:1974
+#: lib/phoenix_kit_sync/web/connections_live.ex:2214
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Muuda"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2048
+#: lib/phoenix_kit_sync/web/connections_live.ex:2068
 #, elixir-autogen, elixir-format
 msgid "Edit Connection"
 msgstr "Muuda ühendust"
@@ -569,12 +569,12 @@ msgstr "Muuda ühendust"
 msgid "Enable it on the Modules page"
 msgstr "Lülita see sisse moodulite lehel"
 
-#: lib/phoenix_kit_sync/web/sender.ex:422
+#: lib/phoenix_kit_sync/web/sender.ex:417
 #, elixir-autogen, elixir-format
 msgid "End All Sessions"
 msgstr "Lõpeta kõik seansid"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3062
+#: lib/phoenix_kit_sync/web/connections_live.ex:3095
 #, elixir-autogen, elixir-format
 msgid "Enter IDs (e.g., 1,2,3)"
 msgstr "Sisesta ID-d (nt 1,2,3)"
@@ -584,25 +584,25 @@ msgstr "Sisesta ID-d (nt 1,2,3)"
 msgid "Enter the remote site's URL"
 msgstr "Sisesta kaugsaidi URL"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1896
+#: lib/phoenix_kit_sync/web/connections_live.ex:1912
 #, elixir-autogen, elixir-format
 msgid "Error"
 msgstr "Viga"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2467
-#: lib/phoenix_kit_sync/web/connections_live.ex:2837
+#: lib/phoenix_kit_sync/web/connections_live.ex:2486
+#: lib/phoenix_kit_sync/web/connections_live.ex:2867
 #, elixir-autogen, elixir-format
 msgid "Errors"
 msgstr "Vead"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1892
-#: lib/phoenix_kit_sync/web/history.ex:716
+#: lib/phoenix_kit_sync/web/connections_live.ex:1908
+#: lib/phoenix_kit_sync/web/history.ex:729
 #, elixir-autogen, elixir-format
 msgid "Expired"
 msgstr "Aegunud"
 
-#: lib/phoenix_kit_sync/web/history.ex:595
-#: lib/phoenix_kit_sync/web/history.ex:714
+#: lib/phoenix_kit_sync/web/history.ex:608
+#: lib/phoenix_kit_sync/web/history.ex:727
 #, elixir-autogen, elixir-format
 msgid "Failed"
 msgstr "Ebaõnnestunud"
@@ -683,27 +683,27 @@ msgstr "Ühenduse peatamine ebaõnnestus"
 msgid "Fetch failed"
 msgstr "Toomine ebaõnnestus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2433
+#: lib/phoenix_kit_sync/web/connections_live.ex:2450
 #, elixir-autogen, elixir-format
 msgid "Fetching available tables…"
 msgstr "Saadaolevate tabelite toomine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3022
+#: lib/phoenix_kit_sync/web/connections_live.ex:3055
 #, elixir-autogen, elixir-format
 msgid "Filter Records"
 msgstr "Filtreeri kirjeid"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3072
+#: lib/phoenix_kit_sync/web/connections_live.ex:3105
 #, elixir-autogen, elixir-format
 msgid "From"
 msgstr "Alates"
 
-#: lib/phoenix_kit_sync/web/sender.ex:260
+#: lib/phoenix_kit_sync/web/sender.ex:254
 #, elixir-autogen, elixir-format
 msgid "Generate Connection Code"
 msgstr "Loo ühenduskood"
 
-#: lib/phoenix_kit_sync/web/sender.ex:257
+#: lib/phoenix_kit_sync/web/sender.ex:251
 #, elixir-autogen, elixir-format
 msgid "Generating…"
 msgstr "Loomine…"
@@ -719,7 +719,7 @@ msgstr "Ajalugu"
 msgid "How Cross-Site Connections Work"
 msgstr "Kuidas saitidevahelised ühendused töötavad"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3053
+#: lib/phoenix_kit_sync/web/connections_live.ex:3086
 #, elixir-autogen, elixir-format
 msgid "ID Range"
 msgstr "ID-vahemik"
@@ -729,14 +729,14 @@ msgstr "ID-vahemik"
 msgid "IP address not in whitelist"
 msgstr "IP-aadress ei ole lubatud nimekirjas"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2124
-#: lib/phoenix_kit_sync/web/connections_live.ex:2217
+#: lib/phoenix_kit_sync/web/connections_live.ex:2144
+#: lib/phoenix_kit_sync/web/connections_live.ex:2235
 #, elixir-autogen, elixir-format
 msgid "Import Settings"
 msgstr "Impordi seaded"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2465
-#: lib/phoenix_kit_sync/web/connections_live.ex:2835
+#: lib/phoenix_kit_sync/web/connections_live.ex:2484
+#: lib/phoenix_kit_sync/web/connections_live.ex:2865
 #, elixir-autogen, elixir-format
 msgid "Imported"
 msgstr "Imporditud"
@@ -746,17 +746,17 @@ msgstr "Imporditud"
 msgid "Importing this table failed; see the server log for details"
 msgstr "Selle tabeli importimine ebaõnnestus; üksikasjad on serveri logis"
 
-#: lib/phoenix_kit_sync/web/history.ex:712
+#: lib/phoenix_kit_sync/web/history.ex:725
 #, elixir-autogen, elixir-format
 msgid "In Progress"
 msgstr "Töös"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1772
+#: lib/phoenix_kit_sync/web/connections_live.ex:1776
 #, elixir-autogen, elixir-format
 msgid "Incoming Only"
 msgstr "Ainult sissetulevad"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2079
+#: lib/phoenix_kit_sync/web/connections_live.ex:2099
 #, elixir-autogen, elixir-format
 msgid "Incoming connections appear when a remote site connects"
 msgstr "Sissetulevad ühendused ilmuvad siis, kui kaugsait ühendub"
@@ -816,41 +816,41 @@ msgstr "Vigane olek"
 msgid "Invalid table name"
 msgstr "Vigane tabeli nimi"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2245
+#: lib/phoenix_kit_sync/web/connections_live.ex:2263
 #, elixir-autogen, elixir-format
 msgid "Last Connected"
 msgstr "Viimati ühendatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2255
+#: lib/phoenix_kit_sync/web/connections_live.ex:2273
 #, elixir-autogen, elixir-format
 msgid "Last Transfer"
 msgstr "Viimane edastus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1893
+#: lib/phoenix_kit_sync/web/connections_live.ex:1909
 #, elixir-autogen, elixir-format
 msgid "Loading"
 msgstr "Laadimine"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2923
+#: lib/phoenix_kit_sync/web/connections_live.ex:2954
 #, elixir-autogen, elixir-format
 msgid "Loading table schema…"
 msgstr "Tabeli skeemi laadimine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1932
-#: lib/phoenix_kit_sync/web/connections_live.ex:2391
-#: lib/phoenix_kit_sync/web/connections_live.ex:2418
-#: lib/phoenix_kit_sync/web/connections_live.ex:3095
+#: lib/phoenix_kit_sync/web/connections_live.ex:1948
+#: lib/phoenix_kit_sync/web/connections_live.ex:2408
+#: lib/phoenix_kit_sync/web/connections_live.ex:2435
+#: lib/phoenix_kit_sync/web/connections_live.ex:3128
 #, elixir-autogen, elixir-format
 msgid "Loading…"
 msgstr "Laadimine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2569
-#: lib/phoenix_kit_sync/web/connections_live.ex:2643
+#: lib/phoenix_kit_sync/web/connections_live.ex:2589
+#: lib/phoenix_kit_sync/web/connections_live.ex:2665
 #, elixir-autogen, elixir-format
 msgid "Local"
 msgstr "Kohalik"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2940
+#: lib/phoenix_kit_sync/web/connections_live.ex:2971
 #, elixir-autogen, elixir-format
 msgid "Local:"
 msgstr "Kohalik:"
@@ -866,18 +866,18 @@ msgstr "Halda ühendusi"
 msgid "Manage permanent connections for data sync"
 msgstr "Halda püsivaid ühendusi andmete sünkroonimiseks"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2732
-#: lib/phoenix_kit_sync/web/connections_live.ex:2767
+#: lib/phoenix_kit_sync/web/connections_live.ex:2756
+#: lib/phoenix_kit_sync/web/connections_live.ex:2793
 #, elixir-autogen, elixir-format
 msgid "Match"
 msgstr "Ühtib"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1906
+#: lib/phoenix_kit_sync/web/connections_live.ex:1922
 #, elixir-autogen, elixir-format
 msgid "Merge"
 msgstr "Liida"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2154
+#: lib/phoenix_kit_sync/web/connections_live.ex:2172
 #, elixir-autogen, elixir-format
 msgid "Merge - Combine with existing records"
 msgstr "Liida - kombineeri olemasolevate kirjetega"
@@ -902,64 +902,64 @@ msgstr "Kohustuslikud väljad puuduvad"
 msgid "Missing session code"
 msgstr "Seansikood puudub"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2742
+#: lib/phoenix_kit_sync/web/connections_live.ex:2768
 #, elixir-autogen, elixir-format
 msgid "Modified"
 msgstr "Muudetud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1802
+#: lib/phoenix_kit_sync/web/connections_live.ex:1806
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "Nimi"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2062
+#: lib/phoenix_kit_sync/web/connections_live.ex:2082
 #, elixir-autogen, elixir-format
 msgid "Name *"
 msgstr "Nimi *"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2250
-#: lib/phoenix_kit_sync/web/connections_live.ex:2260
+#: lib/phoenix_kit_sync/web/connections_live.ex:2268
+#: lib/phoenix_kit_sync/web/connections_live.ex:2278
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Mitte kunagi"
 
-#: lib/phoenix_kit_sync/web/sender.ex:341
+#: lib/phoenix_kit_sync/web/sender.ex:335
 #, elixir-autogen, elixir-format
 msgid "New Code"
 msgstr "Uus kood"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1778
-#: lib/phoenix_kit_sync/web/connections_live.ex:2046
+#: lib/phoenix_kit_sync/web/connections_live.ex:1782
+#: lib/phoenix_kit_sync/web/connections_live.ex:2066
 #, elixir-autogen, elixir-format
 msgid "New Connection"
 msgstr "Uus ühendus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3267
+#: lib/phoenix_kit_sync/web/connections_live.ex:3305
 #, elixir-autogen, elixir-format
 msgid "New connection"
 msgstr "Uus ühendus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2944
+#: lib/phoenix_kit_sync/web/connections_live.ex:2975
 #, elixir-autogen, elixir-format
 msgid "New table"
 msgstr "Uus tabel"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2757
+#: lib/phoenix_kit_sync/web/connections_live.ex:2783
 #, elixir-autogen, elixir-format
 msgid "New tables"
 msgstr "Uued tabelid"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1840
+#: lib/phoenix_kit_sync/web/connections_live.ex:1852
 #, elixir-autogen, elixir-format
 msgid "No incoming connections configured"
 msgstr "Sissetulevaid ühendusi pole seadistatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1796
+#: lib/phoenix_kit_sync/web/connections_live.ex:1800
 #, elixir-autogen, elixir-format
 msgid "No outgoing connections configured"
 msgstr "Väljuvaid ühendusi pole seadistatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3154
+#: lib/phoenix_kit_sync/web/connections_live.ex:3187
 #, elixir-autogen, elixir-format
 msgid "No records match your filter criteria."
 msgstr "Ükski kirje ei vasta filtri tingimustele."
@@ -969,12 +969,12 @@ msgstr "Ükski kirje ei vasta filtri tingimustele."
 msgid "No table selected or schema not loaded"
 msgstr "Tabelit pole valitud või skeemi pole laaditud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2558
+#: lib/phoenix_kit_sync/web/connections_live.ex:2577
 #, elixir-autogen, elixir-format
 msgid "No tables available for sync"
 msgstr "Sünkroonimiseks pole ühtegi tabelit saadaval"
 
-#: lib/phoenix_kit_sync/web/history.ex:405
+#: lib/phoenix_kit_sync/web/history.ex:416
 #, elixir-autogen, elixir-format
 msgid "No transfers found"
 msgstr "Edastusi ei leitud"
@@ -985,7 +985,7 @@ msgid "Not connected to sender"
 msgstr "Saatjaga pole ühendust"
 
 #: lib/phoenix_kit_sync/errors.ex:171
-#: lib/phoenix_kit_sync/web/connections_live.ex:1895
+#: lib/phoenix_kit_sync/web/connections_live.ex:1911
 #, elixir-autogen, elixir-format
 msgid "Not found"
 msgstr "Ei leitud"
@@ -1010,12 +1010,12 @@ msgstr "Ei tõmmatud: tabelil pole lähtesaidil primaarvõtit, seega pole selle 
 msgid "Not pulled: this table does not exist on this site. Create it from the Precise Transfer tab first"
 msgstr "Ei tõmmatud: seda tabelit sellel saidil ei ole. Loo see esmalt täpse edastuse vahekaardil"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2961
+#: lib/phoenix_kit_sync/web/connections_live.ex:2992
 #, elixir-autogen, elixir-format
 msgid "Nullable"
 msgstr "Lubab NULL-i"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1894
+#: lib/phoenix_kit_sync/web/connections_live.ex:1910
 #, elixir-autogen, elixir-format
 msgid "Offline"
 msgstr "Võrgust väljas"
@@ -1025,7 +1025,7 @@ msgstr "Võrgust väljas"
 msgid "Once it accepts, it can pull data from your tables"
 msgstr "Kui see nõustub, saab see sinu tabelitest andmeid tõmmata"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1770
+#: lib/phoenix_kit_sync/web/connections_live.ex:1773
 #, elixir-autogen, elixir-format
 msgid "Outgoing Only"
 msgstr "Ainult väljuvad"
@@ -1040,12 +1040,12 @@ msgstr "Väljaspool lubatud ühendusaega"
 msgid "Overview"
 msgstr "Ülevaade"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1905
+#: lib/phoenix_kit_sync/web/connections_live.ex:1921
 #, elixir-autogen, elixir-format
 msgid "Overwrite"
 msgstr "Kirjuta üle"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2146
+#: lib/phoenix_kit_sync/web/connections_live.ex:2164
 #, elixir-autogen, elixir-format
 msgid "Overwrite - Replace existing records"
 msgstr "Kirjuta üle - asenda olemasolevad kirjed"
@@ -1055,12 +1055,12 @@ msgstr "Kirjuta üle - asenda olemasolevad kirjed"
 msgid "Overwrite existing"
 msgstr "Kirjuta olemasolevad üle"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2971
+#: lib/phoenix_kit_sync/web/connections_live.ex:3002
 #, elixir-autogen, elixir-format
 msgid "PK"
 msgstr "PK"
 
-#: lib/phoenix_kit_sync/web/history.ex:469
+#: lib/phoenix_kit_sync/web/history.ex:482
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
 msgstr "Lehekülg %{page} / %{total}"
@@ -1070,13 +1070,13 @@ msgstr "Lehekülg %{page} / %{total}"
 msgid "Password required"
 msgstr "Parool on nõutav"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1888
-#: lib/phoenix_kit_sync/web/history.ex:708
+#: lib/phoenix_kit_sync/web/connections_live.ex:1904
+#: lib/phoenix_kit_sync/web/history.ex:721
 #, elixir-autogen, elixir-format
 msgid "Pending"
 msgstr "Ootel"
 
-#: lib/phoenix_kit_sync/web/history.ex:709
+#: lib/phoenix_kit_sync/web/history.ex:722
 #, elixir-autogen, elixir-format
 msgid "Pending Approval"
 msgstr "Ootab kinnitamist"
@@ -1092,36 +1092,36 @@ msgstr "Palun vali esmalt tabel"
 msgid "Please select at least one table"
 msgstr "Palun vali vähemalt üks tabel"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2549
+#: lib/phoenix_kit_sync/web/connections_live.ex:2568
 #, elixir-autogen, elixir-format
 msgid "Preparing…"
 msgstr "Ettevalmistamine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3115
+#: lib/phoenix_kit_sync/web/connections_live.ex:3148
 #, elixir-autogen, elixir-format
 msgid "Preview (%{count} matching record)"
 msgid_plural "Preview (%{count} matching records)"
 msgstr[0] "Eelvaade (%{count} sobiv kirje)"
 msgstr[1] "Eelvaade (%{count} sobivat kirjet)"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2547
+#: lib/phoenix_kit_sync/web/connections_live.ex:2566
 #, elixir-autogen, elixir-format
 msgid "Processing:"
 msgstr "Töötlemine:"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2063
+#: lib/phoenix_kit_sync/web/connections_live.ex:2083
 #, elixir-autogen, elixir-format
 msgid "Production Server"
 msgstr "Tootmisserver"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2789
+#: lib/phoenix_kit_sync/web/connections_live.ex:2815
 #, elixir-autogen, elixir-format
 msgid "Pull %{count} Table"
 msgid_plural "Pull %{count} Tables"
 msgstr[0] "Tõmba %{count} tabel"
 msgstr[1] "Tõmba %{count} tabelit"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2348
+#: lib/phoenix_kit_sync/web/connections_live.ex:2365
 #, elixir-autogen, elixir-format
 msgid "Pull data from"
 msgstr "Tõmba andmed saidilt"
@@ -1131,20 +1131,20 @@ msgstr "Tõmba andmed saidilt"
 msgid "Pulling this table failed; see the server log for details"
 msgstr "Selle tabeli tõmbamine ebaõnnestus; üksikasjad on serveri logis"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2020
-#: lib/phoenix_kit_sync/web/connections_live.ex:2023
-#: lib/phoenix_kit_sync/web/connections_live.ex:2292
+#: lib/phoenix_kit_sync/web/connections_live.ex:2040
+#: lib/phoenix_kit_sync/web/connections_live.ex:2043
+#: lib/phoenix_kit_sync/web/connections_live.ex:2310
 #, elixir-autogen, elixir-format
 msgid "Reactivate"
 msgstr "Taasaktiveeri"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2018
-#: lib/phoenix_kit_sync/web/connections_live.ex:2289
+#: lib/phoenix_kit_sync/web/connections_live.ex:2038
+#: lib/phoenix_kit_sync/web/connections_live.ex:2307
 #, elixir-autogen, elixir-format
 msgid "Reactivating…"
 msgstr "Taasaktiveerimine…"
 
-#: lib/phoenix_kit_sync/web/history.ex:672
+#: lib/phoenix_kit_sync/web/history.ex:685
 #, elixir-autogen, elixir-format
 msgid "Reason (optional)"
 msgstr "Põhjus (valikuline)"
@@ -1154,22 +1154,22 @@ msgstr "Põhjus (valikuline)"
 msgid "Receive Data"
 msgstr "Võta andmed vastu"
 
-#: lib/phoenix_kit_sync/web/history.ex:721
+#: lib/phoenix_kit_sync/web/history.ex:734
 #, elixir-autogen, elixir-format
 msgid "Received"
 msgstr "Vastu võetud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1901
+#: lib/phoenix_kit_sync/web/connections_live.ex:1917
 #, elixir-autogen, elixir-format
 msgid "Receiver"
 msgstr "Vastuvõtja"
 
-#: lib/phoenix_kit_sync/web/sender.ex:641
+#: lib/phoenix_kit_sync/web/sender.ex:629
 #, elixir-autogen, elixir-format
 msgid "Receiver disconnected"
 msgstr "Vastuvõtja ühendus katkes"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2564
+#: lib/phoenix_kit_sync/web/connections_live.ex:2583
 #, elixir-autogen, elixir-format
 msgid "Record counts:"
 msgstr "Kirjete arv:"
@@ -1179,17 +1179,17 @@ msgstr "Kirjete arv:"
 msgid "Record limit reached"
 msgstr "Kirjete limiit on täis"
 
-#: lib/phoenix_kit_sync/web/history.ex:394
+#: lib/phoenix_kit_sync/web/history.ex:402
 #, elixir-autogen, elixir-format
 msgid "Records"
 msgstr "Kirjed"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2234
+#: lib/phoenix_kit_sync/web/connections_live.ex:2252
 #, elixir-autogen, elixir-format
 msgid "Records Transferred"
 msgstr "Edastatud kirjed"
 
-#: lib/phoenix_kit_sync/web/sender.ex:338
+#: lib/phoenix_kit_sync/web/sender.ex:332
 #, elixir-autogen, elixir-format
 msgid "Regenerating…"
 msgstr "Uuesti loomine…"
@@ -1204,38 +1204,38 @@ msgstr "Kaugsait on võrgust väljas"
 msgid "Request timed out"
 msgstr "Päring aegus"
 
-#: lib/phoenix_kit_sync/web/history.ex:568
+#: lib/phoenix_kit_sync/web/history.ex:581
 #, elixir-autogen, elixir-format
 msgid "Requested"
 msgstr "Küsitud"
 
-#: lib/phoenix_kit_sync/web/history.ex:615
+#: lib/phoenix_kit_sync/web/history.ex:628
 #, elixir-autogen, elixir-format
 msgid "Requester IP"
 msgstr "Päringu esitaja IP"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2394
+#: lib/phoenix_kit_sync/web/connections_live.ex:2411
 #, elixir-autogen, elixir-format
 msgid "Retry"
 msgstr "Proovi uuesti"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2533
+#: lib/phoenix_kit_sync/web/connections_live.ex:2552
 #, elixir-autogen, elixir-format
 msgid "Retry pass %{pass} — %{current}/%{total}"
 msgstr "Korduskatse %{pass} — %{current}/%{total}"
 
-#: lib/phoenix_kit_sync/web/history.ex:438
-#: lib/phoenix_kit_sync/web/history.ex:444
+#: lib/phoenix_kit_sync/web/history.ex:451
+#: lib/phoenix_kit_sync/web/history.ex:457
 #, elixir-autogen, elixir-format
 msgid "Review"
 msgstr "Vaata üle"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2307
+#: lib/phoenix_kit_sync/web/connections_live.ex:2324
 #, elixir-autogen, elixir-format
 msgid "Revoke"
 msgstr "Võta tagasi"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1891
+#: lib/phoenix_kit_sync/web/connections_live.ex:1907
 #, elixir-autogen, elixir-format
 msgid "Revoked"
 msgstr "Tagasi võetud"
@@ -1245,17 +1245,17 @@ msgstr "Tagasi võetud"
 msgid "Revoked by admin"
 msgstr "Administraatori poolt tagasi võetud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2303
+#: lib/phoenix_kit_sync/web/connections_live.ex:2320
 #, elixir-autogen, elixir-format
 msgid "Revoking…"
 msgstr "Tagasivõtmine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2167
+#: lib/phoenix_kit_sync/web/connections_live.ex:2185
 #, elixir-autogen, elixir-format
 msgid "Save Changes"
 msgstr "Salvesta muudatused"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2166
+#: lib/phoenix_kit_sync/web/connections_live.ex:2184
 #, elixir-autogen, elixir-format
 msgid "Saving…"
 msgstr "Salvestamine…"
@@ -1265,27 +1265,27 @@ msgstr "Salvestamine…"
 msgid "Security:"
 msgstr "Turvalisus:"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2581
+#: lib/phoenix_kit_sync/web/connections_live.ex:2603
 #, elixir-autogen, elixir-format
 msgid "Select All"
 msgstr "Vali kõik"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2595
+#: lib/phoenix_kit_sync/web/connections_live.ex:2617
 #, elixir-autogen, elixir-format
 msgid "Select Different"
 msgstr "Vali erinevad"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2899
+#: lib/phoenix_kit_sync/web/connections_live.ex:2929
 #, elixir-autogen, elixir-format
 msgid "Select Table"
 msgstr "Vali tabel"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3198
+#: lib/phoenix_kit_sync/web/connections_live.ex:3231
 #, elixir-autogen, elixir-format
 msgid "Select a table above to view details and transfer options"
 msgstr "Üksikasjade ja edastusvalikute nägemiseks vali ülal tabel"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2800
+#: lib/phoenix_kit_sync/web/connections_live.ex:2826
 #, elixir-autogen, elixir-format
 msgid "Selected"
 msgstr "Valitud"
@@ -1295,9 +1295,9 @@ msgstr "Valitud"
 msgid "Send Data"
 msgstr "Saada andmed"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1900
-#: lib/phoenix_kit_sync/web/connections_live.ex:2566
-#: lib/phoenix_kit_sync/web/connections_live.ex:2642
+#: lib/phoenix_kit_sync/web/connections_live.ex:1916
+#: lib/phoenix_kit_sync/web/connections_live.ex:2585
+#: lib/phoenix_kit_sync/web/connections_live.ex:2664
 #, elixir-autogen, elixir-format
 msgid "Sender"
 msgstr "Saatja"
@@ -1317,65 +1317,65 @@ msgstr "Saatja on võrgust väljas"
 msgid "Sender site is offline or unreachable"
 msgstr "Saatja sait on võrgust väljas või kättesaamatu"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2936
+#: lib/phoenix_kit_sync/web/connections_live.ex:2967
 #, elixir-autogen, elixir-format
 msgid "Sender:"
 msgstr "Saatja:"
 
-#: lib/phoenix_kit_sync/web/history.ex:720
+#: lib/phoenix_kit_sync/web/history.ex:733
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr "Saadetud"
 
-#: lib/phoenix_kit_sync/web/history.ex:425
+#: lib/phoenix_kit_sync/web/history.ex:438
 #, elixir-autogen, elixir-format
 msgid "Session"
 msgstr "Seanss"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1969
-#: lib/phoenix_kit_sync/web/connections_live.ex:1977
+#: lib/phoenix_kit_sync/web/connections_live.ex:1985
+#: lib/phoenix_kit_sync/web/connections_live.ex:1997
 #, elixir-autogen, elixir-format
 msgid "Sever connection"
 msgstr "Katkesta ühendus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3146
+#: lib/phoenix_kit_sync/web/connections_live.ex:3179
 #, elixir-autogen, elixir-format
 msgid "Showing first 10 of %{total} records"
 msgstr "Kuvatakse esimesed 10 kirjet %{total}-st"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1803
-#: lib/phoenix_kit_sync/web/connections_live.ex:1846
-#: lib/phoenix_kit_sync/web/connections_live.ex:2210
+#: lib/phoenix_kit_sync/web/connections_live.ex:1808
+#: lib/phoenix_kit_sync/web/connections_live.ex:1859
+#: lib/phoenix_kit_sync/web/connections_live.ex:2228
 #, elixir-autogen, elixir-format
 msgid "Site URL"
 msgstr "Saidi URL"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2095
+#: lib/phoenix_kit_sync/web/connections_live.ex:2115
 #, elixir-autogen, elixir-format
 msgid "Site URL *"
 msgstr "Saidi URL *"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1791
+#: lib/phoenix_kit_sync/web/connections_live.ex:1795
 #, elixir-autogen, elixir-format
 msgid "Sites that can pull data from this site"
 msgstr "Saidid, mis saavad sellelt saidilt andmeid tõmmata"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1835
+#: lib/phoenix_kit_sync/web/connections_live.ex:1847
 #, elixir-autogen, elixir-format
 msgid "Sites this site can pull data from"
 msgstr "Saidid, kust see sait saab andmeid tõmmata"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2644
+#: lib/phoenix_kit_sync/web/connections_live.ex:2666
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "Suurus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1904
+#: lib/phoenix_kit_sync/web/connections_live.ex:1920
 #, elixir-autogen, elixir-format
 msgid "Skip"
 msgstr "Jäta vahele"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2138
+#: lib/phoenix_kit_sync/web/connections_live.ex:2156
 #, elixir-autogen, elixir-format
 msgid "Skip - Don't overwrite existing records"
 msgstr "Jäta vahele - ära kirjuta olemasolevaid kirjeid üle"
@@ -1385,43 +1385,43 @@ msgstr "Jäta vahele - ära kirjuta olemasolevaid kirjeid üle"
 msgid "Skip existing"
 msgstr "Jäta olemasolevad vahele"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2466
-#: lib/phoenix_kit_sync/web/connections_live.ex:2836
-#: lib/phoenix_kit_sync/web/history.ex:591
+#: lib/phoenix_kit_sync/web/connections_live.ex:2485
+#: lib/phoenix_kit_sync/web/connections_live.ex:2866
+#: lib/phoenix_kit_sync/web/history.ex:604
 #, elixir-autogen, elixir-format
 msgid "Skipped"
 msgstr "Vahele jäetud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3043
+#: lib/phoenix_kit_sync/web/connections_live.ex:3076
 #, elixir-autogen, elixir-format
 msgid "Specific IDs"
 msgstr "Kindlad ID-d"
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1782
+#: lib/phoenix_kit_sync/web/receiver.ex:1793
 #, elixir-autogen, elixir-format
 msgid "Start Transfer"
 msgstr "Alusta edastust"
 
-#: lib/phoenix_kit_sync/web/history.ex:650
+#: lib/phoenix_kit_sync/web/history.ex:663
 #, elixir-autogen, elixir-format
 msgid "Started"
 msgstr "Alustatud"
 
-#: lib/phoenix_kit_sync/web/receiver.ex:1779
+#: lib/phoenix_kit_sync/web/receiver.ex:1790
 #, elixir-autogen, elixir-format
 msgid "Starting…"
 msgstr "Käivitamine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2226
+#: lib/phoenix_kit_sync/web/connections_live.ex:2244
 #, elixir-autogen, elixir-format
 msgid "Statistics"
 msgstr "Statistika"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1804
-#: lib/phoenix_kit_sync/web/connections_live.ex:1847
-#: lib/phoenix_kit_sync/web/connections_live.ex:2646
+#: lib/phoenix_kit_sync/web/connections_live.ex:1810
+#: lib/phoenix_kit_sync/web/connections_live.ex:1861
+#: lib/phoenix_kit_sync/web/connections_live.ex:2668
 #: lib/phoenix_kit_sync/web/history.ex:354
-#: lib/phoenix_kit_sync/web/history.ex:395
+#: lib/phoenix_kit_sync/web/history.ex:404
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Olek"
@@ -1431,25 +1431,25 @@ msgstr "Olek"
 msgid "Stopped at this connection's max_records_per_request limit; the rest of the table was not sent"
 msgstr "Peatuti selle ühenduse max_records_per_request limiidi juures; ülejäänud tabelit ei saadetud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2807
+#: lib/phoenix_kit_sync/web/connections_live.ex:2833
 #, elixir-autogen, elixir-format
 msgid "Suggested"
 msgstr "Soovitatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2007
-#: lib/phoenix_kit_sync/web/connections_live.ex:2010
-#: lib/phoenix_kit_sync/web/connections_live.ex:2280
+#: lib/phoenix_kit_sync/web/connections_live.ex:2027
+#: lib/phoenix_kit_sync/web/connections_live.ex:2030
+#: lib/phoenix_kit_sync/web/connections_live.ex:2298
 #, elixir-autogen, elixir-format
 msgid "Suspend"
 msgstr "Peata"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1890
+#: lib/phoenix_kit_sync/web/connections_live.ex:1906
 #, elixir-autogen, elixir-format
 msgid "Suspended"
 msgstr "Peatatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2005
-#: lib/phoenix_kit_sync/web/connections_live.ex:2277
+#: lib/phoenix_kit_sync/web/connections_live.ex:2025
+#: lib/phoenix_kit_sync/web/connections_live.ex:2295
 #, elixir-autogen, elixir-format
 msgid "Suspending…"
 msgstr "Peatamine…"
@@ -1464,24 +1464,24 @@ msgstr "Peatamine…"
 msgid "Sync"
 msgstr "Sünkroonimine"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2446
+#: lib/phoenix_kit_sync/web/connections_live.ex:2465
 #, elixir-autogen, elixir-format
 msgid "Sync Complete!"
 msgstr "Sünkroonimine lõpetatud!"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2443
+#: lib/phoenix_kit_sync/web/connections_live.ex:2461
 #, elixir-autogen, elixir-format
 msgid "Sync Completed with Errors"
 msgstr "Sünkroonimine lõppes vigadega"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2345
+#: lib/phoenix_kit_sync/web/connections_live.ex:2362
 #, elixir-autogen, elixir-format
 msgid "Sync Data"
 msgstr "Sünkrooni andmed"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1934
-#: lib/phoenix_kit_sync/web/connections_live.ex:1937
-#: lib/phoenix_kit_sync/web/connections_live.ex:3283
+#: lib/phoenix_kit_sync/web/connections_live.ex:1950
+#: lib/phoenix_kit_sync/web/connections_live.ex:1953
+#: lib/phoenix_kit_sync/web/connections_live.ex:3321
 #, elixir-autogen, elixir-format
 msgid "Sync data"
 msgstr "Sünkrooni andmed"
@@ -1496,16 +1496,16 @@ msgstr "Sünkrooni andmeid saitide vahel"
 msgid "Sync module is disabled"
 msgstr "Sünkroonimismoodul on välja lülitatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2539
+#: lib/phoenix_kit_sync/web/connections_live.ex:2558
 #, elixir-autogen, elixir-format
 msgid "Syncing %{current}/%{total}"
 msgstr "Sünkroonimine %{current}/%{total}"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2464
-#: lib/phoenix_kit_sync/web/connections_live.ex:2641
-#: lib/phoenix_kit_sync/web/connections_live.ex:2834
-#: lib/phoenix_kit_sync/web/history.ex:393
-#: lib/phoenix_kit_sync/web/history.ex:560
+#: lib/phoenix_kit_sync/web/connections_live.ex:2483
+#: lib/phoenix_kit_sync/web/connections_live.ex:2663
+#: lib/phoenix_kit_sync/web/connections_live.ex:2864
+#: lib/phoenix_kit_sync/web/history.ex:400
+#: lib/phoenix_kit_sync/web/history.ex:573
 #, elixir-autogen, elixir-format
 msgid "Table"
 msgstr "Tabel"
@@ -1520,12 +1520,12 @@ msgstr "Tabel %{table} loodud"
 msgid "Table '%{table}' created successfully"
 msgstr "Tabel '%{table}' loodud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2954
+#: lib/phoenix_kit_sync/web/connections_live.ex:2985
 #, elixir-autogen, elixir-format
 msgid "Table Schema"
 msgstr "Tabeli skeem"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2997
+#: lib/phoenix_kit_sync/web/connections_live.ex:3028
 #, elixir-autogen, elixir-format
 msgid "Table doesn't exist locally"
 msgstr "Tabelit pole kohalikult olemas"
@@ -1551,7 +1551,7 @@ msgstr "Tabel tõmmati ainult osaliselt: saatja peatus oma max_records_per_reque
 msgid "The DB Sync module is disabled."
 msgstr "Andmebaasi sünkroonimise moodul on välja lülitatud."
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2100
+#: lib/phoenix_kit_sync/web/connections_live.ex:2120
 #, elixir-autogen, elixir-format
 msgid "The URL of the remote site that will connect to pull data"
 msgstr "Kaugsaidi URL, mis ühendub andmete tõmbamiseks"
@@ -1616,7 +1616,7 @@ msgstr "Seda tabelit ei sünkroonita kunagi"
 msgid "This table's key type does not take an ID filter (it takes integer, uuid or text keys)"
 msgstr "Selle tabeli võtmetüüp ei luba ID-filtrit (lubatud on täisarvu-, uuid- või tekstivõtmed)"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3080
+#: lib/phoenix_kit_sync/web/connections_live.ex:3113
 #, elixir-autogen, elixir-format
 msgid "To"
 msgstr "Kuni"
@@ -1626,33 +1626,33 @@ msgstr "Kuni"
 msgid "Too many connection requests are awaiting approval; try again later"
 msgstr "Liiga palju ühendustaotlusi ootab kinnitamist; proovi hiljem uuesti"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2507
-#: lib/phoenix_kit_sync/web/connections_live.ex:2876
+#: lib/phoenix_kit_sync/web/connections_live.ex:2526
+#: lib/phoenix_kit_sync/web/connections_live.ex:2906
 #, elixir-autogen, elixir-format
 msgid "Total"
 msgstr "Kokku"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2230
+#: lib/phoenix_kit_sync/web/connections_live.ex:2248
 #, elixir-autogen, elixir-format
 msgid "Total Transfers"
 msgstr "Edastusi kokku"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3190
+#: lib/phoenix_kit_sync/web/connections_live.ex:3223
 #, elixir-autogen, elixir-format
 msgid "Transfer %{table}"
 msgstr "Edasta %{table}"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2826
+#: lib/phoenix_kit_sync/web/connections_live.ex:2855
 #, elixir-autogen, elixir-format
 msgid "Transfer Complete!"
 msgstr "Edastus lõpetatud!"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2823
+#: lib/phoenix_kit_sync/web/connections_live.ex:2850
 #, elixir-autogen, elixir-format
 msgid "Transfer Completed with Errors"
 msgstr "Edastus lõppes vigadega"
 
-#: lib/phoenix_kit_sync/web/history.ex:547
+#: lib/phoenix_kit_sync/web/history.ex:552
 #, elixir-autogen, elixir-format
 msgid "Transfer Details"
 msgstr "Edastuse üksikasjad"
@@ -1678,18 +1678,18 @@ msgstr "Edastusest keelduti"
 msgid "Transfer stopped: the sender kept answering the same page of the table"
 msgstr "Edastus peatati: saatja vastas korduvalt tabeli sama leheküljega"
 
-#: lib/phoenix_kit_sync/web/history.ex:572
+#: lib/phoenix_kit_sync/web/history.ex:585
 #, elixir-autogen, elixir-format
 msgid "Transferred"
 msgstr "Edastatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3185
-#: lib/phoenix_kit_sync/web/receiver.ex:1667
+#: lib/phoenix_kit_sync/web/connections_live.ex:3218
+#: lib/phoenix_kit_sync/web/receiver.ex:1678
 #, elixir-autogen, elixir-format
 msgid "Transferring…"
 msgstr "Edastamine…"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2960
+#: lib/phoenix_kit_sync/web/connections_live.ex:2991
 #, elixir-autogen, elixir-format
 msgid "Type"
 msgstr "Tüüp"
@@ -1714,7 +1714,7 @@ msgstr "Pole saadaval"
 msgid "Unexpected response from remote site"
 msgstr "Ootamatu vastus kaugsaidilt"
 
-#: lib/phoenix_kit_sync/web/history.ex:616
+#: lib/phoenix_kit_sync/web/history.ex:629
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr "Teadmata"
@@ -1724,12 +1724,12 @@ msgstr "Teadmata"
 msgid "Unknown error"
 msgstr "Tundmatu viga"
 
-#: lib/phoenix_kit_sync/web/history.ex:587
+#: lib/phoenix_kit_sync/web/history.ex:600
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr "Uuendatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2683
+#: lib/phoenix_kit_sync/web/connections_live.ex:2705
 #, elixir-autogen, elixir-format
 msgid "Used by selected tables — consider including"
 msgstr "Kasutusel valitud tabelites — kaalu lisamist"
@@ -1754,8 +1754,8 @@ msgstr "Vaata kõiki andmeedastusi ja jälgi sünkroonimistegevust. Jälgi edast
 msgid "View and manage data transfers"
 msgstr "Vaata ja halda andmeedastusi"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1945
-#: lib/phoenix_kit_sync/web/connections_live.ex:1948
+#: lib/phoenix_kit_sync/web/connections_live.ex:1961
+#: lib/phoenix_kit_sync/web/connections_live.ex:1964
 #, elixir-autogen, elixir-format
 msgid "View details"
 msgstr "Vaata üksikasju"
@@ -1765,88 +1765,88 @@ msgstr "Vaata üksikasju"
 msgid "cannot create a connection to yourself"
 msgstr "iseendaga ei saa ühendust luua"
 
-#: lib/phoenix_kit_sync/web/history.ex:620
+#: lib/phoenix_kit_sync/web/history.ex:633
 #, elixir-autogen, elixir-format
 msgid "default"
 msgstr "vaikimisi"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2572
+#: lib/phoenix_kit_sync/web/connections_live.ex:2594
 #, elixir-autogen, elixir-format
 msgid "differs"
 msgstr "erineb"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3000
+#: lib/phoenix_kit_sync/web/connections_live.ex:3031
 #, elixir-autogen, elixir-format
 msgid "doesn't exist in your local database. Create it first to transfer data."
 msgstr "ei ole sinu kohalikus andmebaasis olemas. Andmete edastamiseks loo see esmalt."
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2938
-#: lib/phoenix_kit_sync/web/connections_live.ex:2942
+#: lib/phoenix_kit_sync/web/connections_live.ex:2969
+#: lib/phoenix_kit_sync/web/connections_live.ex:2973
 #, elixir-autogen, elixir-format
 msgid "records"
 msgstr "kirjet"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2566
+#: lib/phoenix_kit_sync/web/connections_live.ex:2586
 #, elixir-autogen, elixir-format
 msgid "remote data"
 msgstr "kaugandmed"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3074
+#: lib/phoenix_kit_sync/web/connections_live.ex:3107
 #, elixir-autogen, elixir-format
 msgid "to"
 msgstr "kuni"
 
-#: lib/phoenix_kit_sync/web/history.ex:506
+#: lib/phoenix_kit_sync/web/history.ex:519
 #, elixir-autogen, elixir-format
 msgid "transferred"
 msgstr "edastatud"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2569
+#: lib/phoenix_kit_sync/web/connections_live.ex:2590
 #, elixir-autogen, elixir-format
 msgid "your database"
 msgstr "sinu andmebaas"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2808
+#: lib/phoenix_kit_sync/web/connections_live.ex:2834
 #, elixir-autogen, elixir-format
 msgid "— tables that reference selected tables. Consider including them for data to function correctly."
 msgstr "— tabelid, mis viitavad valitud tabelitele. Kaalu nende lisamist, et andmed toimiksid korrektselt."
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2801
+#: lib/phoenix_kit_sync/web/connections_live.ex:2827
 #, elixir-autogen, elixir-format
 msgid "— tables that will be synced. Dependencies (via foreign keys) are auto-selected."
 msgstr "— tabelid, mida sünkroonitakse. Sõltuvused (välisvõtmete kaudu) valitakse automaatselt."
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2364
+#: lib/phoenix_kit_sync/web/connections_live.ex:2381
 #, elixir-autogen, elixir-format
 msgid "Bulk Transfer"
 msgstr "Hulgiedastus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1831
+#: lib/phoenix_kit_sync/web/connections_live.ex:1843
 #, elixir-autogen, elixir-format
 msgid "Incoming"
 msgstr "Sissetulevad"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2728
+#: lib/phoenix_kit_sync/web/connections_live.ex:2750
 #, elixir-autogen, elixir-format
 msgid "New"
 msgstr "Uus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:1787
+#: lib/phoenix_kit_sync/web/connections_live.ex:1791
 #, elixir-autogen, elixir-format
 msgid "Outgoing"
 msgstr "Väljuvad"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2367
+#: lib/phoenix_kit_sync/web/connections_live.ex:2384
 #, elixir-autogen, elixir-format
 msgid "Precise Transfer"
 msgstr "Täpne edastus"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3424
+#: lib/phoenix_kit_sync/web/connections_live.ex:3462
 #, elixir-autogen, elixir-format
 msgid "large"
 msgstr "suur"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2110
+#: lib/phoenix_kit_sync/web/connections_live.ex:2130
 #, elixir-autogen, elixir-format
 msgid "Records per request"
 msgstr "Kirjeid päringu kohta"
@@ -1856,22 +1856,22 @@ msgstr "Kirjeid päringu kohta"
 msgid "Table only partly pulled: its key is of type %{type}, which the sender cannot continue from once it stops at its max_records_per_request limit. Have the source site's admin raise that limit for this connection"
 msgstr "Tabel tõmmati ainult osaliselt: selle võti on tüüpi %{type}, millelt saatja ei saa pärast oma max_records_per_request limiidi juures peatumist jätkata. Palu lähtesaidi administraatoril selle ühenduse limiiti tõsta"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2115
+#: lib/phoenix_kit_sync/web/connections_live.ex:2135
 #, elixir-autogen, elixir-format
 msgid "The most rows the remote site gets in one answer. A table whose key has no cursor can only be pulled whole when it fits in this limit"
 msgstr "Suurim ridade arv, mille kaugsait ühe vastusega saab. Tabelit, mille võtmel pole kursorit, saab tervikuna tõmmata ainult siis, kui see mahub sellesse limiiti"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2419
+#: lib/phoenix_kit_sync/web/connections_live.ex:2436
 #, elixir-autogen, elixir-format
 msgid "Continue"
 msgstr "Jätka"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2408
+#: lib/phoenix_kit_sync/web/connections_live.ex:2425
 #, elixir-autogen, elixir-format
 msgid "Download password"
 msgstr "Allalaadimise parool"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2422
+#: lib/phoenix_kit_sync/web/connections_live.ex:2439
 #, elixir-autogen, elixir-format
 msgid "Set on the sending site for this connection. It is used for this page only and is not stored"
 msgstr "Määratud saatval saidil selle ühenduse jaoks. Seda kasutatakse ainult sellel lehel ja seda ei salvestata"
@@ -1907,7 +1907,7 @@ msgstr "Selle ühenduse praegune olek ei luba seda muudatust"
 msgid "To replace a connection token, delete the connection and create it again"
 msgstr "Ühenduse tokeni asendamiseks kustuta ühendus ja loo see uuesti"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3107
+#: lib/phoenix_kit_sync/web/connections_live.ex:3140
 #, elixir-autogen, elixir-format
 msgid "A preview counts as one download on the sending site."
 msgstr "Eelvaade loetakse saatval saidil üheks allalaadimiseks."
@@ -1917,12 +1917,12 @@ msgstr "Eelvaade loetakse saatval saidil üheks allalaadimiseks."
 msgid "Connection created. It is pending: approve it in the list before the other site can use it"
 msgstr "Ühendus loodud. See ootab kinnitamist: kinnitage see loendis, enne kui teine sait saab seda kasutada"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3104
+#: lib/phoenix_kit_sync/web/connections_live.ex:3137
 #, elixir-autogen, elixir-format
 msgid "Preview rows"
 msgstr "Kuva ridade eelvaade"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:2377
+#: lib/phoenix_kit_sync/web/connections_live.ex:2394
 #, elixir-autogen, elixir-format
 msgid "Rate limited by the sender, retrying in %{seconds} s"
 msgstr "Saatja piirab päringute arvu, uus katse %{seconds} s pärast"
@@ -1937,17 +1937,17 @@ msgstr "Liiga palju päringuid saatvale saidile; see palus oodata ja ooteaeg sai
 msgid "Too many requests; try again in %{seconds} s"
 msgstr "Liiga palju päringuid; proovige uuesti %{seconds} s pärast"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3253
+#: lib/phoenix_kit_sync/web/connections_live.ex:3291
 #, elixir-autogen, elixir-format
 msgid "Edit %{name}"
 msgstr "Muuda %{name}"
 
-#: lib/phoenix_kit_sync/web/connections_live.ex:3248
+#: lib/phoenix_kit_sync/web/connections_live.ex:3286
 #, elixir-autogen, elixir-format
 msgid "Untitled"
 msgstr "Pealkirjata"
 
-#: lib/phoenix_kit_sync/web/sender.ex:201
+#: lib/phoenix_kit_sync/web/sender.ex:195
 #, elixir-autogen, elixir-format
 msgid "Failed to generate code. Please try again."
 msgstr "Koodi loomine ebaõnnestus. Palun proovi uuesti."
@@ -1961,3 +1961,8 @@ msgstr "Ühenduse loomine ebaõnnestus. Palun kontrolli URL-i ja koodi."
 #, elixir-autogen, elixir-format
 msgid "Sync failed. See the server log for details."
 msgstr "Sünkroonimine ebaõnnestus. Vaata üksikasju serveri logist."
+
+#: lib/phoenix_kit_sync/errors.ex:288
+#, elixir-autogen, elixir-format
+msgid "Unexpected error. See the server log for details."
+msgstr "Ootamatu viga. Vaata üksikasju serveri logist."

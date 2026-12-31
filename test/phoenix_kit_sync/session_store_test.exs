@@ -199,6 +199,19 @@ defmodule PhoenixKitSync.SessionStoreTest do
     end
   end
 
+  # The Send page says that closing it disconnects its receiver.
+  test "the receiver's socket is told to close when the owner dies" do
+    owner = spawn(fn -> receive(do: (:stop -> :ok)) end)
+    session = make_session(%{owner_pid: owner})
+    :ok = SessionStore.create(session)
+    {:ok, _} = SessionStore.merge(session.code, %{channel_pid: self()})
+
+    send(owner, :stop)
+
+    assert_receive {:sync, :disconnect}
+    assert {:error, :not_found} = SessionStore.get(session.code)
+  end
+
   # ===========================================
   # LIST_ACTIVE TESTS
   # ===========================================

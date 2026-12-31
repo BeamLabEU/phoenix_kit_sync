@@ -1766,8 +1766,12 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
               phx-change="filter"
               name="direction"
             >
-              <option value="" selected={@direction_filter == nil}>{gettext("All Connections")}</option>
-              <option value="sender" selected={@direction_filter == "sender"}>{gettext("Outgoing Only")}</option>
+              <option value="" selected={@direction_filter == nil}>
+                {gettext("All Connections")}
+              </option>
+              <option value="sender" selected={@direction_filter == "sender"}>
+                {gettext("Outgoing Only")}
+              </option>
               <option value="receiver" selected={@direction_filter == "receiver"}>
                 {gettext("Incoming Only")}
               </option>
@@ -1800,23 +1804,31 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                 <.table_default_header>
                   <.table_default_row>
                     <.table_default_header_cell lead>{gettext("Name")}</.table_default_header_cell>
-                    <.table_default_header_cell priority={1}>{gettext("Site URL")}</.table_default_header_cell>
+                    <.table_default_header_cell priority={1}>
+                      {gettext("Site URL")}
+                    </.table_default_header_cell>
                     <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
                     <.table_default_header_cell>{gettext("Actions")}</.table_default_header_cell>
                   </.table_default_row>
                 </.table_default_header>
                 <.table_default_body>
-                    <%= for conn <- @sender_connections do %>
-                      <.table_default_row>
-                        <.table_default_cell lead class="font-semibold">{conn.name}</.table_default_cell>
-                        <.table_default_cell class="text-sm font-mono">{conn.site_url}</.table_default_cell>
-                        <.table_default_cell><.connection_status_badge status={conn.status} /></.table_default_cell>
-                        <.table_default_cell>
-                          <.connection_actions connection={conn} />
-                        </.table_default_cell>
-                      </.table_default_row>
-                    <% end %>
-                  </.table_default_body>
+                  <%= for conn <- @sender_connections do %>
+                    <.table_default_row>
+                      <.table_default_cell lead class="font-semibold">
+                        <div class="truncate" title={conn.name}>{conn.name}</div>
+                      </.table_default_cell>
+                      <.table_default_cell class="text-sm font-mono">
+                        {conn.site_url}
+                      </.table_default_cell>
+                      <.table_default_cell>
+                        <.connection_status_badge status={conn.status} />
+                      </.table_default_cell>
+                      <.table_default_cell>
+                        <.connection_actions connection={conn} />
+                      </.table_default_cell>
+                    </.table_default_row>
+                  <% end %>
+                </.table_default_body>
               </.table_default>
             <% end %>
           </div>
@@ -1843,33 +1855,37 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
               <.table_default id="sync-incoming" fit wrapper_class="overflow-x-auto">
                 <.table_default_header>
                   <.table_default_row>
-                    <.table_default_header_cell lead>{gettext("Site URL")}</.table_default_header_cell>
+                    <.table_default_header_cell lead>
+                      {gettext("Site URL")}
+                    </.table_default_header_cell>
                     <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
                     <.table_default_header_cell>{gettext("Actions")}</.table_default_header_cell>
                   </.table_default_row>
                 </.table_default_header>
                 <.table_default_body>
-                    <%= for conn <- @receiver_connections do %>
-                      <.table_default_row>
-                        <.table_default_cell lead class="text-sm font-mono">{conn.site_url}</.table_default_cell>
-                        <.table_default_cell>
-                          <%!-- An active connection shows what the sender reports; any
+                  <%= for conn <- @receiver_connections do %>
+                    <.table_default_row>
+                      <.table_default_cell lead class="text-sm font-mono">
+                        <div class="truncate" title={conn.site_url}>{conn.site_url}</div>
+                      </.table_default_cell>
+                      <.table_default_cell>
+                        <%!-- An active connection shows what the sender reports; any
                                other shows its own status here, which is what gates it --%>
-                          <.connection_status_badge status={
-                            if conn.status == "active",
-                              do: Map.get(@sender_statuses, conn.uuid, "loading"),
-                              else: conn.status
-                          } />
-                        </.table_default_cell>
-                        <.table_default_cell>
-                          <.connection_actions
-                            connection={conn}
-                            sender_status={Map.get(@sender_statuses, conn.uuid)}
-                          />
-                        </.table_default_cell>
-                      </.table_default_row>
-                    <% end %>
-                  </.table_default_body>
+                        <.connection_status_badge status={
+                          if conn.status == "active",
+                            do: Map.get(@sender_statuses, conn.uuid, "loading"),
+                            else: conn.status
+                        } />
+                      </.table_default_cell>
+                      <.table_default_cell>
+                        <.connection_actions
+                          connection={conn}
+                          sender_status={Map.get(@sender_statuses, conn.uuid)}
+                        />
+                      </.table_default_cell>
+                    </.table_default_row>
+                  <% end %>
+                </.table_default_body>
               </.table_default>
             <% end %>
           </div>
@@ -1969,7 +1985,11 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
             do: gettext("Sever connection"),
             else: gettext("Delete connection")
         }
-        data-confirm={gettext("Are you sure you want to delete this connection? You will need to set it up again.")}
+        data-confirm={
+          gettext(
+            "Are you sure you want to delete this connection? You will need to set it up again."
+          )
+        }
       >
         <.icon name="hero-trash" class="w-4 h-4 hidden sm:inline" />
         <span class="sm:hidden whitespace-nowrap">
@@ -2126,9 +2146,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
             <div>
               <label class="block text-sm font-medium mb-2">{gettext("Default Conflict Strategy")}</label>
               <label class="select w-full">
-                <select
-                  name="connection[default_conflict_strategy]"
-                >
+                <select name="connection[default_conflict_strategy]">
                   <option
                     value="skip"
                     selected={
@@ -2295,7 +2313,6 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
           <% end %>
 
           <%= if @connection.status not in ["revoked"] do %>
-
             <button
               type="button"
               phx-click="revoke_connection"
@@ -2440,7 +2457,9 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
               <div class="flex flex-col items-center justify-center py-12">
                 <%= if has_errors do %>
                   <div class="text-6xl mb-4">⚠️</div>
-                  <h3 class="text-2xl font-bold text-warning mb-4">{gettext("Sync Completed with Errors")}</h3>
+                  <h3 class="text-2xl font-bold text-warning mb-4">
+                    {gettext("Sync Completed with Errors")}
+                  </h3>
                 <% else %>
                   <div class="text-6xl mb-4">🎉</div>
                   <h3 class="text-2xl font-bold text-success mb-4">{gettext("Sync Complete!")}</h3>
@@ -2563,13 +2582,16 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                     <div class="flex flex-wrap gap-x-6 gap-y-1 items-center">
                       <span class="text-base-content/70">{gettext("Record counts:")}</span>
                       <span>
-                        <span class="font-semibold text-primary">{gettext("Sender")}</span> = {gettext("remote data")}
+                        <span class="font-semibold text-primary">{gettext("Sender")}</span>
+                        = {gettext("remote data")}
                       </span>
                       <span>
-                        <span class="font-semibold text-success">{gettext("Local")}</span> = {gettext("your database")}
+                        <span class="font-semibold text-success">{gettext("Local")}</span>
+                        = {gettext("your database")}
                       </span>
                       <span class="badge badge-warning badge-sm gap-1">
-                        <.icon name="hero-exclamation-triangle" class="w-3 h-3" /> = {gettext("differs")}
+                        <.icon name="hero-exclamation-triangle" class="w-3 h-3" />
+                        = {gettext("differs")}
                       </span>
                     </div>
                   </div>
@@ -2725,7 +2747,9 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                               <%= cond do %>
                                 <% local_count == nil -> %>
                                   <span class="badge badge-info badge-sm gap-1">
-                                    <.icon name="hero-plus-circle-mini" class="w-3 h-3" /> {gettext("New")}
+                                    <.icon name="hero-plus-circle-mini" class="w-3 h-3" /> {gettext(
+                                      "New"
+                                    )}
                                   </span>
                                 <% data_matches -> %>
                                   <span class="badge badge-success badge-sm gap-1">
@@ -2737,7 +2761,9 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                                   <span class="badge badge-warning badge-sm gap-1">
                                     <.icon name="hero-exclamation-triangle-mini" class="w-3 h-3" />
                                     <%= if local_count != sender_count do %>
-                                      {gettext("%{count} diff", count: abs(sender_count - local_count))}
+                                      {gettext("%{count} diff",
+                                        count: abs(sender_count - local_count)
+                                      )}
                                     <% else %>
                                       {gettext("Modified")}
                                     <% end %>
@@ -2820,10 +2846,14 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
               <div class="flex flex-col items-center justify-center py-12">
                 <%= if has_errors do %>
                   <div class="text-6xl mb-4">⚠️</div>
-                  <h3 class="text-2xl font-bold text-warning mb-4">{gettext("Transfer Completed with Errors")}</h3>
+                  <h3 class="text-2xl font-bold text-warning mb-4">
+                    {gettext("Transfer Completed with Errors")}
+                  </h3>
                 <% else %>
                   <div class="text-6xl mb-4">🎉</div>
-                  <h3 class="text-2xl font-bold text-success mb-4">{gettext("Transfer Complete!")}</h3>
+                  <h3 class="text-2xl font-bold text-success mb-4">
+                    {gettext("Transfer Complete!")}
+                  </h3>
                 <% end %>
 
                 <%!-- Per-table results --%>
@@ -2889,8 +2919,8 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                 </div>
 
                 <button type="button" phx-click="cancel" class="btn btn-primary">
-                    {gettext("Done")}
-                  </button>
+                  {gettext("Done")}
+                </button>
               </div>
             <% else %>
               <div class="space-y-4">
@@ -2902,7 +2932,8 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                     <select name="table">
                       <option value="">{gettext("-- Select a table --")}</option>
                       <%= for table <- @tables do %>
-                        <% table_name = if is_map(table), do: get_table_field(table, :name), else: table %>
+                        <% table_name =
+                          if is_map(table), do: get_table_field(table, :name), else: table %>
                         <% sender_count =
                           if is_map(table), do: table.row_count || table["row_count"] || 0, else: 0 %>
                         <option value={table_name} selected={@selected_detail_table == table_name}>
@@ -3009,7 +3040,9 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
                           disabled={@creating_table or is_nil(@detail_table_schema)}
                         >
                           <%= if @creating_table do %>
-                            <span class="loading loading-spinner loading-xs"></span> {gettext("Creating…")}
+                            <span class="loading loading-spinner loading-xs"></span> {gettext(
+                              "Creating…"
+                            )}
                           <% else %>
                             <.icon name="hero-plus" class="w-4 h-4" /> {gettext("Create Table")}
                           <% end %>
@@ -3223,6 +3256,11 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
   # value that is not a number renders as a dash instead of raising.
   def format_bytes(bytes) when is_nil(bytes) or bytes == 0, do: "0 B"
 
+  # Past a Postgres bigint it is no table's size, and past a float's range the
+  # division into units raises.
+  def format_bytes(bytes) when is_integer(bytes) and bytes > 9_223_372_036_854_775_807,
+    do: "—"
+
   def format_bytes(bytes), do: Format.bytes(bytes, unknown: "—")
 
   # Header bar: `Sync / Connections`, and under that `New connection`,
@@ -3307,7 +3345,7 @@ defmodule PhoenixKitSync.Web.ConnectionsLive do
     "#{Routes.path(base_path, locale: socket.assigns.current_locale)}?#{query_string}"
   end
 
-  defp format_number(num) when is_integer(num), do: Number.format(num, [])
+  defp format_number(num) when is_integer(num), do: Number.format(num, locale: :current)
 
   defp format_number(num), do: "#{num}"
 

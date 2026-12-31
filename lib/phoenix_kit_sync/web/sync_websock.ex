@@ -78,7 +78,15 @@ defmodule PhoenixKitSync.Web.SyncWebsock do
       case auth_type do
         :session ->
           code = Keyword.get(opts, :code)
-          session = Keyword.get(opts, :session)
+
+          # The code is used up from here on, joined or not. With the socket on
+          # the session, its owner's page knows whose goodbye it gets, and a page
+          # that closes takes the socket with it.
+          session =
+            case PhoenixKitSync.update_session(code, %{channel_pid: self()}) do
+              {:ok, session} -> session
+              {:error, :not_found} -> Keyword.get(opts, :session)
+            end
 
           Logger.info("Sync.Websock: Session connection initialized")
 
