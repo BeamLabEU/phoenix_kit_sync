@@ -1,3 +1,24 @@
+## 0.6.0 - 2027-01-01
+
+No migration.
+
+### Changed
+
+- **Requires `phoenix_kit >= 3.15.0 and < 4.0.0`** (was `>= 3.10.0`). Update core together with this release (`mix deps.update phoenix_kit`); a host on an older core stays on the previous version.
+- **`jason` is no longer a dependency of the module**, which uses Elixir's built-in `JSON`. A host that calls `Jason` itself lists it in its own `mix.exs`.
+- The connection edit page names the connection in its header and tab (#36).
+- Connection tables, the transfer history and its dialog are core's components, with times in the viewer's time zone (#40).
+
+### Fixed
+
+- **Ending access on the Send page ends it for the receiver too** (#38). The receiver's socket is closed when the code is revoked or the page closes, a join for an ended session is refused, and the page goes back to its start when a receiver leaves.
+- **The Receive page no longer stays on a dead transfer** after its connection closes.
+- **Errors on the Send, Receive and connection sync pages are sentences** (#37). They printed raw Elixir terms, and a refused connection read as an offline site.
+- A revoked code, or an old error, no longer stays on the Send page beside the next code (#37).
+- A connection name of spaces only, or over 255 characters, is refused on the edit page, which crashed.
+- A table size that no table can have, sent by the other site, shows a dash; the page crashed.
+- **`mix phoenix_kit.update` no longer takes an unreadable database for a missing installation.** The migration version is read through core's `ModuleChain`, which raises when it cannot read it. A failed read used to count as "not installed", which could produce a migration whose rollback drops the module's tables. (#40)
+
 ## 0.5.0 - 2026-12-05
 
 **Upgrade note:** requires `phoenix_kit` 3.10.0 or later; core 2.x and
